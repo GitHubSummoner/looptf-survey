@@ -4,8 +4,9 @@ LoopTF Survey is a living research workspace for tracking Loop Transformer and r
 
 ## Shared board
 
-The project board is maintained on GitHub:
+The shared research dashboard is published on GitHub Pages:
 
+- [中文网页看板](https://githubsummoner.github.io/looptf-survey/)
 - [LoopTF Survey 共享研究看板](board/README.md)
 - [实验任务与进度（GitHub Issues）](https://github.com/GitHubSummoner/looptf-survey/issues)
 - [Agent 必读入口](AGENTS.md)
@@ -15,7 +16,10 @@ The project board is maintained on GitHub:
 
 If the project board URL changes, update this file and `board/README.md`.
 
-当前看板采用版本化 Markdown + GitHub Issues，支持跨服务器领取、反馈与审阅。
+网页看板通过公开 GitHub API 在打开页面或手动刷新时获取最新 Issue 标签与进度入口。
+GitHub Issues 是任务状态、领取、进度和审阅的唯一来源；网页不维护独立状态，Markdown 保存协议和报告入口。
+API 请求失败时明确显示静态备用链接，不将静态计划当作实时状态；禁用 JavaScript 仍可访问全部导航。
+网页源码位于 `docs/`，通过 GitHub Pages 的 `main` 分支 `/docs` 目录发布。
 原生 GitHub Projects 尚未创建：当前 GitHub 授权缺少 `project` scope。
 
 ## Research questions

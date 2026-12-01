@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LoopTF 共享研究看板：循环深度研究、实验协议、GitHub Issue 最新状态与报告入口。">
+  <title>LoopTF Survey · 共享研究看板</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="mark">↻</span> LoopTF <span> / Survey</span></a>
+    <nav aria-label="主导航"><a href="#research">研究</a><a href="#plan">实验计划</a><a href="#issues">任务进度</a><a href="#reports">报告与规则</a></nav>
+    <a class="repo" href="https://github.com/GitHubSummoner/looptf-survey">GitHub ↗</a>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div><p class="eyebrow">OPEN RESEARCH / RECURRENT DEPTH</p>
+        <h1>让深度循环，<br><span>让证据前进。</span></h1>
+        <p class="intro">从共享权重到有效计算：探索 Loop Transformer 的推理能力、跨轮结构与系统加速，用可复现实验连接假设与结论。</p>
+        <div class="actions"><a class="button" href="#issues">查看任务进度 ↗</a><a class="button secondary" href="https://github.com/GitHubSummoner/looptf-survey/blob/main/AGENTS.md">开始协作 →</a></div>
+      </div>
+      <aside class="loop-art" aria-label="研究流程：假设、实验、证据与下一步">
+        <div class="orbit"><span>假设</span><strong>Loop<br><small>Observe · Verify · Iterate</small></strong><span>实验 → 证据 → 下一步</span></div>
+        <p>质量 × 延迟 × 吞吐 × 内存流量</p>
+      </aside>
+    </section>
+    <div class="principle"><strong>一个状态来源，一条证据链。</strong><span>GitHub Issues 是领取、状态、进度与审阅的唯一来源。网页提供入口与读取结果，计划文件保存实验协议。</span></div>
+    <section id="research">
+      <div class="section-head"><div><p class="eyebrow">01 / RESEARCH</p><h2>研究导航</h2></div><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/survey/README.md">完整文献索引 ↗</a></div>
+      <div class="grid three">
+        <article class="card"><span class="serial">R01</span><h3>循环深度与潜在推理</h3><p>共享变换能否带来有效推理深度？区分训练后的 recurrent 模型与朴素零训练 loop 对照。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/8">文献核查与证据笔记 →</a></article>
+        <article class="card"><span class="serial">R02</span><h3>跨轮表示与复用</h3><p>测量差分的低秩、稀疏性，以及 MoE 路由与注意力索引的稳定性；复用收益需要质量验证。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/2">跨轮统计实验 →</a></article>
+        <article class="card"><span class="serial">R03</span><h3>真实系统加速</h3><p>从 GEMM 与内存流量分析到合批和提前退出，以端到端延迟和吞吐检验计算节省。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/4">性能分析实验 →</a></article>
+      </div>
+      <p class="note">文献索引为待复核候选书目；假设不代表已验证结论。数字与结论须回到原始证据核查。</p>
+    </section>
+    <section id="plan">
+      <div class="section-head"><div><p class="eyebrow">02 / EXPERIMENTS</p><h2>从基线到加速</h2></div><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-plan.md">完整实验协议 ↗</a></div>
+      <p class="note">以下为静态计划与依赖导航，不表示当前任务状态。先验证原模型与 K=1 一致，再进行最小 smoke test。</p>
+      <div class="plan-list">
+        <a href="https://github.com/GitHubSummoner/looptf-survey/issues/1"><code>EXP-000</code><strong>基线与环境准入</strong><span>起点 · 一致性与 smoke test</span><b>↗</b></a>
+        <a href="https://github.com/GitHubSummoner/looptf-survey/issues/2"><code>EXP-001</code><strong>跨轮表示差分统计</strong><span>依赖 EXP-000</span><b>↗</b></a>
+        <a href="https://github.com/GitHubSummoner/looptf-survey/issues/3"><code>EXP-002</code><strong>MoE 与注意力复用</strong><span>依赖 EXP-001</span><b>↗</b></a>
+        <a href="https://github.com/GitHubSummoner/looptf-survey/issues/4"><code>EXP-003</code><strong>GEMM / Roofline 性能分析</strong><span>依赖 EXP-001</span><b>↗</b></a>
+        <a href="https://github.com/GitHubSummoner/looptf-survey/issues/5"><code>EXP-004</code><strong>跨请求、跨轮合批</strong><span>依赖 EXP-003</span><b>↗</b></a>
+        <a href="https://github.com/GitHubSummoner/looptf-survey/issues/6"><code>EXP-005</code><strong>差分与低秩第二轮计算</strong><span>依赖 EXP-001 / 003</span><b>↗</b></a>
+        <a href="https://github.com/GitHubSummoner/looptf-survey/issues/7"><code>EXP-006</code><strong>安全提前退出</strong><span>依赖 EXP-001</span><b>↗</b></a>
+      </div>
+    </section>
+    <section id="issues">
+      <div class="section-head"><div><p class="eyebrow">03 / LIVE ISSUES</p><h2>任务与最新进度</h2></div><button id="refresh" type="button" hidden>刷新状态 ↻</button></div>
+      <p id="sync-status" role="status" aria-live="polite">静态入口模式：尚未获取实时状态，请进入 GitHub Issues 查看最新标签与评论。</p>
+      <div id="issue-list" class="grid three"></div>
+      <div id="fallback" class="fallback">
+        <strong>静态备用导航 · 不代表实时状态</strong>
+        <p>网络、API 限流或浏览器设置可能影响读取。以下链接直接打开 GitHub 的当前任务列表。</p>
+        <div class="filter-links">
+          <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aopen+label%3Astatus%3Aready">待领取 ↗</a>
+          <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aopen+label%3Astatus%3Aplanned">计划中 ↗</a>
+          <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aopen+label%3Astatus%3Arunning">运行中 ↗</a>
+          <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aopen+label%3Astatus%3Areview">待审阅 ↗</a>
+          <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aopen+label%3Astatus%3Ablocked">阻塞 ↗</a>
+        </div>
+      </div>
+      <noscript><p class="note">JavaScript 已禁用，无法自动获取状态。请使用上述静态入口。</p></noscript>
+      <p class="note">显示最近更新的最多 100 条 Issues / PR 记录中的 Issue（含已关闭）；不含 PR，不代表全部任务。打开页面或点击刷新时读取，后续变化以 GitHub 为准。<a href="https://github.com/GitHubSummoner/looptf-survey/issues">查看全部 Issues ↗</a></p>
+    </section>
+    <section id="reports">
+      <div class="section-head"><div><p class="eyebrow">04 / EVIDENCE & COLLABORATION</p><h2>报告与协作规则</h2></div></div>
+      <div class="grid two">
+        <article class="card"><h3>把结果留在证据里</h3><p>每次运行提交独立报告，通过 PR 回链原 Issue。审阅决定、失败记录和下一步都应可追溯。</p><div class="link-stack"><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅后报告索引与模板 ↗</a><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">运行报告目录 ↗</a><a href="https://github.com/GitHubSummoner/looptf-survey/pulls">报告与代码 PR ↗</a></div></article>
+        <article class="card"><h3>领取前，先阅读规则</h3><p>先读 Issue 全部评论，再按规则领取，避免重复执行。缺少资源时记录阻塞；只发布开放数据和脱敏结果。</p><div class="link-stack"><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/AGENTS.md">Agent 必读入口 ↗</a><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/CONTRIBUTING.md">协作与证据规则 ↗</a><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/README.md">Markdown 看板与交接协议 ↗</a></div></article>
+      </div>
+    </section>
+  </main>
+  <footer><span>LoopTF Survey · 开放研究，共享证据</span><span>公开 API · 无登录 · 无追踪脚本</span></footer>
+</body>
+</html>

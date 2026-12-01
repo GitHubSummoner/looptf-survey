@@ -2,7 +2,8 @@
 
 入口：[实验 Issues](https://github.com/GitHubSummoner/looptf-survey/issues) · [Agent 必读规则](../AGENTS.md) · [实验协议](experiment-plan.md) · [报告格式](experiment-reports.md)
 
-当前使用 Issues 标签作为共享状态；原生 Projects 待补充授权后接入。
+[中文网页看板](https://githubsummoner.github.io/looptf-survey/) 提供研究导航、实验协议、最新 Issue 标签与报告入口。
+Issues 是状态、领取、进度和审阅的唯一来源；网页读取公开 API，失败时明确回退到静态入口。本文件保留协议与导航。
 
 | 板块 | 入口 |
 |---|---|
