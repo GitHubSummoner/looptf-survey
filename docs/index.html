@@ -12,22 +12,49 @@
   <header class="topbar">
     <a class="brand" href="./">LoopTF <span>/ 研究看板</span></a>
     <nav aria-label="主导航">
-      <a href="#issues">任务进度</a><a href="https://github.com/GitHubSummoner/looptf-survey/issues/8">文献核查</a><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">报告索引</a>
+      <a href="#report">进度报告</a><a href="#plan">实验计划</a><a href="#issues">任务状态</a><a href="#agent">Agent 交接</a>
     </nav>
   </header>
   <main id="main">
-    <h1>Qwen3-4B 循环深度实验</h1>
-    <p>4 × A800 80G · 单卡起步 · 无硬性时限</p>
+    <h1>让 Qwen3-4B 多算一轮，推理会更好吗？</h1>
+    <p>原模型依次执行 36 层。实验让它走完中间 12 层后，用同一组权重再走一遍，再进入最后 12 层。这样仍只存 36 层权重，每个 token 实际经过 48 次层计算。</p>
+    <div class="grid two">
+      <article class="card"><h2>多算一轮，能否答对更多题？</h2><p>对同一批题比较原模型和直接重复中间层的模型。训练预算确定后，再对照经过相同训练 token 数、可训练参数量相同的两个版本。看逐题正确率差及置信区间，同时记录生成长度和截断率。</p></article>
+      <article class="card"><h2>共用权重，能否缩短等待时间？</h2><p>两轮矩阵乘法（GEMM）使用相同权重，输入却会改变。先测输入差异和耗时，再试合并不同请求的乘法。与原模型、精确执行两轮的模型在同负载下比较首 token 时延、每 token 时延、吞吐与显存。</p></article>
+    </div>
+    <section id="report">
+      <h2>进度报告 · <time datetime="2026-12-01">2026-12-01</time> 核查快照</h2>
+      <p>已完成实验协议与任务拆分。公开记录中有 7 项实验、1 项文献核查；尚无可报告的推理分数或加速比。<a href="#issues">查看本次打开时的任务状态</a></p>
+      <div class="grid three">
+        <article class="card"><h3>已完成 · 实验准备</h3><p>已固定模型版本、单卡起步方式，以及从基线正确性到系统计时的验收条件。</p><a href="protocol.html#g0">查看基线与验收协议</a></article>
+        <article class="card"><h3>进行中 · 无公开执行记录</h3><p>8 张卡均开放，评论共 0 条，无运行中或待审标签。报告目录仅有说明，全部状态的 PR 共 0 个。</p><a href="#sources">查看报告依据</a></article>
+        <article class="card"><h3>待开展 · 从单卡基线开始</h3><p>基线校验和文献核查可领取。其余 5 项实验在计划中；专家混合模型（MoE）因缺少独立模型、预算与协议而阻塞。</p><a href="#plan">查看顺序与放行条件</a></article>
+      </div>
+      <p class="note" id="sources">快照依据（仓库版本 7d37c83） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/7d37c83/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/7d37c83/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
+    </section>
+    <section id="plan">
+      <h2>下一步实验与判断标准</h2>
+      <ol class="roadmap">
+        <li><strong>先确认基线可复现（EXP-000）</strong><p>在一张 A800 上锁定环境，用同一输入比较原模型与仅走一遍中间层的实现。提交环境清单、逐 token 输出误差和首选 token 分歧。超出预先登记的容差就定位偏差并重跑。</p></li>
+        <li><strong>验证第二轮计算可信（EXP-000）</strong><p>打印 48 次调用顺序，对比独立缓存与无缓存输出。用两个独立副本核对共享权重的梯度和，再比对恢复训练前后的下一步更新。逐项审阅通过后再采集质量数据。</p></li>
+        <li><strong>测推理质量和两轮输入差异（EXP-001）</strong><p>在开发题比较原模型、直接重复和减弱第二轮更新的版本，记录配对得分、长度和失败样本。同步采集相同位置的真实输入，报告差分范数、能量秩与矩阵形状。冻结评分协议后才放行五项正式评测；训练对照先锁定数据、适配器秩与预算。</p></li>
+        <li><strong>找出耗时，再决定优化方式（EXP-003 至 006）</strong><p>按采得的形状分别测提示词处理和逐 token 生成，预热、同步并重复计时，记录 p50/p95 和显存流量。依据瓶颈尝试精确合批；若输入差异可压缩，再评估低秩近似或提前退出。把排队与搬运计入端到端时延，同时报告质量损失，再决定是否保留。</p></li>
+      </ol>
+      <a href="protocol.html#handoff">查看各任务依赖与完整协议</a>
+    </section>
+    <section id="agent">
+    <h2>Agent 领取、执行与报告</h2>
     <div class="grid two">
       <article class="card"><h2>领取任务</h2><p>阅读已有评论，留言 <code>CLAIM EXP-XXX</code>，附环境与 commit。复查领取冲突后标记 running。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aopen+label%3Astatus%3Aready">查看可领取任务</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/AGENTS.md">Agent 规则</a></article>
       <article class="card"><h2>按协议执行</h2><p>从 EXP-000 校验原模与 K=1，再查第二轮缓存、反传与恢复。五项正式评测延后。</p><a href="protocol.html#g0">从 G0 阅读协议</a> · <a href="protocol.html#handoff">任务依赖</a></article>
       <article class="card"><h2>提交报告 PR</h2><p>每次运行独立提交配置、日志和误差。把 PR 链接贴回领取 Issue，标记 review。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/experiments/reports/README.md">报告格式</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls">报告 PR</a></article>
       <article class="card"><h2>审阅与反馈</h2><p>协调端核对门槛与证据，在原 Issue 记录接受、重跑或阻塞及下一步。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aopen+label%3Astatus%3Areview">待审阅任务</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/issues">讨论与反馈</a></article>
     </div>
+    </section>
     <section id="issues">
       <div class="section-head"><h2>任务与最新进度</h2><button id="refresh" type="button" hidden>刷新状态</button></div>
-      <p id="sync-status" role="status" aria-live="polite">请进入 GitHub Issues 查看最新标签与评论。</p>
-      <div id="fallback" class="fallback"><a href="https://github.com/GitHubSummoner/looptf-survey/issues">在 GitHub 查看任务状态</a></div>
+      <p id="sync-status" role="status" aria-live="polite">实时标签尚未读取。</p>
+      <div id="fallback" class="fallback"><a href="#report">阅读最近核查的进度快照</a></div>
       <div id="issue-list" class="grid three"></div>
     </section>
   </main>

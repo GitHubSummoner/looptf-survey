@@ -70,7 +70,7 @@ async function loadIssues() {
     fallback.hidden = false;
     const reason = error.name === 'AbortError' ? '请求超时' :
       /^HTTP \d{3}$/.test(error.message) ? error.message : '网络不可用或响应异常';
-    statusLine.textContent = `实时状态读取失败（${reason}）。当前为静态备用导航，未显示实时标签；请到 GitHub 查看最新进度，或点击刷新重试。`;
+    statusLine.textContent = `实时状态读取失败（${reason}）。可阅读带日期的进度快照，或刷新重试。`;
   } finally {
     clearTimeout(timeout);
     refresh.disabled = false;

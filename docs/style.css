@@ -12,3 +12,12 @@ h2 { font-size: 21px; }
 .card p { margin: 6px 0 10px; }
 section#issues { padding-top: 28px; }
 #issues .section-head { align-items: center; margin-bottom: 4px; }
+main { max-width: 1060px; }
+main > p { max-width: 78ch; }
+main section:not(.hero) { padding-top: 34px; }
+#agent > h2, #plan > h2 { margin-bottom: 14px; }
+.card h3 { margin-top: 0; }
+.roadmap { margin: 0 0 10px; padding: 0 0 0 1.8em; }
+.roadmap li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.roadmap p { margin: 3px 0; color: var(--muted); }
+nav { flex-wrap: wrap; }
