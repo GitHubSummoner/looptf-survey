@@ -5,10 +5,10 @@
 ## 唯一状态来源与领取
 
 - 实验 Issue 是任务状态、领取、进度和审阅的唯一来源；计划文件保存协议，看板保存入口。
-- 执行前留言 `CLAIM EXP-XXX`，附 agent 标识、环境、预计时间和执行 commit，再设置 `status:running`。
+- 执行前留言 `CLAIM EXP-XXX`，附 agent 标识、环境、执行 commit 和下次反馈节点，复查领取后设置 `status:running`。无硬性时限。
 - 发送领取后重新读取评论；若已有执行者，不重复启动，先协调。评论领取不是原子锁。
 - 缺少模型、数据、硬件、预算或基线定义时设置 `status:blocked`，不要自行租赁资源或启动大规模训练。
-- 初次运行先做最小 smoke test，报告可行性再扩展。用户已有授权的预算范围内可继续。
+- 使用[现行 G0–G4 协议](board/experiment-plan.md)固定的原始 Qwen3-4B revision 与已有 4×A800 80G，单卡起步，按门提交报告。数据、rank 和 token 预算待定。MoE 延后。
 
 ## 双地交接
 

@@ -3,3 +3,12 @@
 @media(max-width:850px){.hero{gap:25px}.orbit{width:220px;height:220px}.three{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{flex-wrap:wrap;padding-top:20px;padding-bottom:20px}nav{order:3;width:100%;justify-content:space-between}.principle{flex-direction:column;gap:6px}.plan-list>a{grid-template-columns:90px 1fr 20px}.plan-list span{grid-column:2;grid-row:2}.plan-list b{grid-column:3;grid-row:1}}
 @media(max-width:600px){.topbar,main,footer{padding-left:20px;padding-right:20px}.hero{grid-template-columns:1fr;padding:46px 0 34px}.loop-art{display:none}.three,.two{grid-template-columns:1fr}.section-head{align-items:start;flex-wrap:wrap}section:not(.hero){padding-top:42px}.plan-list>a{padding:16px 12px;gap:8px}.card{padding:22px}footer{flex-direction:column}.brand{font-size:20px}nav{gap:10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.topbar { min-height: 66px; }
+main { padding-top: 28px; padding-bottom: 40px; }
+h1 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 4px; }
+h2 { font-size: 21px; }
+.card { padding: 16px 20px; }
+.card p { margin: 6px 0 10px; }
+section#issues { padding-top: 28px; }
+#issues .section-head { align-items: center; margin-bottom: 4px; }
