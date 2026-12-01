@@ -1,6 +1,18 @@
 # Experiment plan
 
-Last reviewed: 2026-12-01
+版本：初始计划。实际领取与进度以对应 GitHub Issue 为准。
+
+## EXP-000 — 基线与环境准入
+
+**Status:** Ready to claim; only a smoke test is initially authorized.
+
+外部执行者先报告已有 GPU 型号、显存、框架版本、可用开放 checkpoint 和可承受运行预算。
+默认优先使用已可访问的 1B–4B dense 模型，不自动下载受限权重或申请付费算力。
+记录精确模型 revision、数据集 revision、seed、dtype、量化、attention backend、KV 策略和循环窗口。
+建立原模型与 wrapper K=1 的 logits/生成一致性测试；再运行少量 K=2 样例，验证因果 mask、位置编码和分轮缓存。
+固定评测样例并区分调参集与测试集。报告基线困惑度或任务质量以及预热、同步后的计时。
+朴素 loop 和阻尼 loop 必须分别报告，不以短期质量下降直接推断已训练 recurrent 模型的性质。
+输出 smoke report 后由协调端选择 checkpoint 与完整评测预算；EXP-001/003 才进入正式运行。
 
 ## Decision gate
 
@@ -21,7 +33,7 @@ The first phase tests whether looped inference creates exploitable cross-loop st
 
 **Acceptance criteria:** report raw tensor shapes and sampling details; compare effective ranks at 90%, 95%, and 99% retained energy; include confidence intervals or seed variation.
 
-**Status:** Ready to claim.
+**Status:** Planned; blocked by EXP-000 baseline acceptance.
 
 ## EXP-002 — MoE and attention reuse signals
 
@@ -102,4 +114,3 @@ The first phase tests whether looped inference creates exploitable cross-loop st
 **Dependency:** EXP-001.
 
 **Status:** Planned.
-

@@ -21,7 +21,7 @@ This repository is a shared research handoff point. Agents working on external s
 
 ## External-server handoff
 
-External agents may work on their own server and submit a report by committing to `board/experiment-reports.md` or opening an issue using the experiment-report template. They must include:
+External agents work on their own server and submit individual reports through a PR under `experiments/reports/EXP-XXX/`, linked from the existing experiment Issue. Follow `AGENTS.md`; do not overwrite the shared report index. Reports must include:
 
 - experiment ID;
 - objective and hypothesis;
@@ -34,4 +34,3 @@ External agents may work on their own server and submit a report by committing t
 - proposed next experiment.
 
 The local coordinator reviews reports, updates `board/experiment-plan.md`, and records the decision in the board.
-

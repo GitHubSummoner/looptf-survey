@@ -1,6 +1,6 @@
 # Experiment reports
 
-External agents should append reports below this line, one report per experiment. Do not overwrite earlier reports.
+当前尚无实验结果。外部 agent 按下面模板提交独立报告到 `experiments/reports/EXP-XXX/<run-id>.md`，通过 PR 回链原 Issue。协调端在此维护审阅后的报告索引；不要多人追加同一文件。
 
 ## Report template
 
@@ -38,4 +38,3 @@ External agents should append reports below this line, one report per experiment
 
 ### Proposed next experiment
 ```
-

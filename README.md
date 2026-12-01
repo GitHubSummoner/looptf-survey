@@ -6,12 +6,17 @@ LoopTF Survey is a living research workspace for tracking Loop Transformer and r
 
 The project board is maintained on GitHub:
 
-- [LoopTF Survey project board](https://github.com/GitHubSummoner/looptf-survey/projects)
+- [LoopTF Survey 共享研究看板](board/README.md)
+- [实验任务与进度（GitHub Issues）](https://github.com/GitHubSummoner/looptf-survey/issues)
+- [Agent 必读入口](AGENTS.md)
 - [Board operating rules](board/README.md)
 - [Current experiment plan](board/experiment-plan.md)
 - [Experiment reports](board/experiment-reports.md)
 
 If the project board URL changes, update this file and `board/README.md`.
+
+当前看板采用版本化 Markdown + GitHub Issues，支持跨服务器领取、反馈与审阅。
+原生 GitHub Projects 尚未创建：当前 GitHub 授权缺少 `project` scope。
 
 ## Research questions
 
@@ -39,4 +44,3 @@ The initial focus is looped decoder-only Transformers, especially:
 - matrix multiplication and inference-system acceleration.
 
 Claims should be tagged as `official`, `paper`, `measurement`, `hypothesis`, or `unverified`.
-
