@@ -10,6 +10,7 @@ The shared research dashboard is published on GitHub Pages:
 - [LoopTF Survey 共享研究看板](board/README.md)
 - [实验任务与进度（GitHub Issues）](https://github.com/GitHubSummoner/looptf-survey/issues)
 - [Agent 必读入口](AGENTS.md)
+- [可直接发送给外部服务器 Agent 的 Prompt](agent-prompt.md)
 - [Board operating rules](board/README.md)
 - [Current experiment plan](board/experiment-plan.md)
 - [Experiment reports](board/experiment-reports.md)
