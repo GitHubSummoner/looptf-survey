@@ -12,8 +12,8 @@
         "denom": 802.2282104492188,
         "value": 0.0
       },
-      "name": "bf16 original cache vs full L=1 chunks=[1]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=1 分块=[1]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.0,
@@ -23,8 +23,8 @@
         "denom": 547.2313842773438,
         "value": 0.0
       },
-      "name": "bf16 K=2 cache vs full L=1 chunks=[1]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=1 分块=[1]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.09375,
@@ -34,8 +34,8 @@
         "denom": 1779.540283203125,
         "value": 0.005325967473645551
       },
-      "name": "bf16 original cache vs full L=2 chunks=[2]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=2 分块=[2]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.09375,
@@ -45,8 +45,8 @@
         "denom": 1655.0418701171875,
         "value": 0.004826228559131761
       },
-      "name": "bf16 K=2 cache vs full L=2 chunks=[2]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=2 分块=[2]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.125,
@@ -56,8 +56,8 @@
         "denom": 1779.540283203125,
         "value": 0.0068406091657741116
       },
-      "name": "bf16 original cache vs full L=2 chunks=[1, 1]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=2 分块=[1, 1]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.140625,
@@ -67,8 +67,8 @@
         "denom": 1655.0418701171875,
         "value": 0.00798744784760818
       },
-      "name": "bf16 K=2 cache vs full L=2 chunks=[1, 1]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=2 分块=[1, 1]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.1875,
@@ -78,8 +78,8 @@
         "denom": 1655.0418701171875,
         "value": 0.008172094115968878
       },
-      "name": "bf16 K=2 exchanged-KV cache vs full L=2 chunks=[1, 1]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "BF16 K=2 交换 KV 后的缓存与全前向 L=2 分块=[1, 1]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.296875,
@@ -89,8 +89,8 @@
         "denom": 4861.953125,
         "value": 0.011916785852913647
       },
-      "name": "bf16 original cache vs full L=17 chunks=[17]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=17 分块=[17]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.25,
@@ -100,8 +100,8 @@
         "denom": 4773.25634765625,
         "value": 0.013433903780002289
       },
-      "name": "bf16 K=2 cache vs full L=17 chunks=[17]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=17 分块=[17]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.2880859375,
@@ -111,8 +111,8 @@
         "denom": 4861.953125,
         "value": 0.01391709759090836
       },
-      "name": "bf16 original cache vs full L=17 chunks=[1, 16]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=17 分块=[1, 16]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.36328125,
@@ -122,8 +122,8 @@
         "denom": 4773.25634765625,
         "value": 0.015189719505517242
       },
-      "name": "bf16 K=2 cache vs full L=17 chunks=[1, 16]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=17 分块=[1, 16]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.421875,
@@ -133,8 +133,8 @@
         "denom": 4773.25634765625,
         "value": 0.019287892497761524
       },
-      "name": "bf16 K=2 exchanged-KV cache vs full L=17 chunks=[1, 16]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "BF16 K=2 交换 KV 后的缓存与全前向 L=17 分块=[1, 16]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.46875,
@@ -144,8 +144,8 @@
         "denom": 4861.953125,
         "value": 0.013615708494187168
       },
-      "name": "bf16 original cache vs full L=17 chunks=[8, 9]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=17 分块=[8, 9]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.25,
@@ -155,8 +155,8 @@
         "denom": 4773.25634765625,
         "value": 0.011284643103272434
       },
-      "name": "bf16 K=2 cache vs full L=17 chunks=[8, 9]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=17 分块=[8, 9]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 1.359375,
@@ -166,8 +166,8 @@
         "denom": 4773.25634765625,
         "value": 0.052309386562235535
       },
-      "name": "bf16 K=2 exchanged-KV cache vs full L=17 chunks=[8, 9]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "BF16 K=2 交换 KV 后的缓存与全前向 L=17 分块=[8, 9]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.4375,
@@ -177,8 +177,8 @@
         "denom": 11161.05078125,
         "value": 0.014644475851865566
       },
-      "name": "bf16 original cache vs full L=128 chunks=[128]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=128 分块=[128]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.4375,
@@ -188,8 +188,8 @@
         "denom": 9535.29296875,
         "value": 0.01580641638690146
       },
-      "name": "bf16 K=2 cache vs full L=128 chunks=[128]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=128 分块=[128]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.625,
@@ -199,8 +199,8 @@
         "denom": 11161.05078125,
         "value": 0.016209800922939673
       },
-      "name": "bf16 original cache vs full L=128 chunks=[1, 127]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=128 分块=[1, 127]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.375,
@@ -210,8 +210,8 @@
         "denom": 9535.29296875,
         "value": 0.017015331419356954
       },
-      "name": "bf16 K=2 cache vs full L=128 chunks=[1, 127]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=128 分块=[1, 127]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.375,
@@ -221,8 +221,8 @@
         "denom": 9535.29296875,
         "value": 0.01746889158953067
       },
-      "name": "bf16 K=2 exchanged-KV cache vs full L=128 chunks=[1, 127]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "BF16 K=2 交换 KV 后的缓存与全前向 L=128 分块=[1, 127]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.625,
@@ -232,8 +232,8 @@
         "denom": 11161.05078125,
         "value": 0.01548984255155957
       },
-      "name": "bf16 original cache vs full L=128 chunks=[64, 64]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=128 分块=[64, 64]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.9375,
@@ -243,8 +243,8 @@
         "denom": 9535.29296875,
         "value": 0.022171904348462845
       },
-      "name": "bf16 K=2 cache vs full L=128 chunks=[64, 64]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=128 分块=[64, 64]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 2.5,
@@ -254,8 +254,8 @@
         "denom": 9535.29296875,
         "value": 0.10295857469270207
       },
-      "name": "bf16 K=2 exchanged-KV cache vs full L=128 chunks=[64, 64]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "BF16 K=2 交换 KV 后的缓存与全前向 L=128 分块=[64, 64]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.8125,
@@ -265,8 +265,8 @@
         "denom": 11161.05078125,
         "value": 0.020870829142938842
       },
-      "name": "bf16 original cache vs full L=128 chunks=[7, 13, 108]",
-      "notes": "no loop; same tokens and backend"
+      "name": "BF16 原模型缓存与全前向 L=128 分块=[7, 13, 108]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.625,
@@ -276,8 +276,8 @@
         "denom": 9535.29296875,
         "value": 0.019774898250127508
       },
-      "name": "bf16 K=2 cache vs full L=128 chunks=[7, 13, 108]",
-      "notes": "loop slots in execution order"
+      "name": "BF16 K=2 缓存与全前向 L=128 分块=[7, 13, 108]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 1.71875,
@@ -287,8 +287,8 @@
         "denom": 9535.29296875,
         "value": 0.052506832398961915
       },
-      "name": "bf16 K=2 exchanged-KV cache vs full L=128 chunks=[7, 13, 108]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "BF16 K=2 交换 KV 后的缓存与全前向 L=128 分块=[7, 13, 108]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.771484375,
@@ -298,11 +298,11 @@
         "denom": 7302.37255859375,
         "value": 0.019916081443323717
       },
-      "name": "bf16 K=2 unpadded batch=2 cache vs full L=17",
-      "notes": "two equal lengths, no padding"
+      "name": "BF16 K=2 无填充 batch=2 的缓存与全前向 L=17",
+      "notes": "两条序列等长，无填充"
     },
     {
-      "name": "bf16 K=2 right-pad [17, 2] same-shape cache vs no-cache",
+      "name": "BF16 K=2 右填充 [17, 2] 同形状缓存与无缓存",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -310,10 +310,10 @@
         "denom": 4520.5068359375,
         "value": 0.0
       },
-      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+      "notes": "同一填充张量的一次完整预填充；内核形状相同，因此预期接近 0"
     },
     {
-      "name": "bf16 K=2 right-pad [17, 2] chunked cache vs no-cache",
+      "name": "BF16 K=2 右填充 [17, 2] 分块缓存与无缓存",
       "max_abs": 0.25,
       "rel_l2": {
         "defined": true,
@@ -321,10 +321,10 @@
         "denom": 4520.5068359375,
         "value": 0.013680282848408479
       },
-      "notes": "chunks=[8, 9]; valid positions only; this split changes the kernel shape"
+      "notes": "分块=[8, 9]；只比较有效位置；这次切分改变了内核形状"
     },
     {
-      "name": "bf16 K=2 right-pad [17, 2] dropped-mask vs masked",
+      "name": "BF16 K=2 右填充 [17, 2] 去掉 mask 与保留 mask",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -332,10 +332,10 @@
         "denom": 4520.5068359375,
         "value": 0.0
       },
-      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+      "notes": "不是填充对照：只有 position id、没有 attention mask 时，后端会重建 packed mask，因此这个 0 不能说明填充被忽略"
     },
     {
-      "name": "bf16 K=2 left-pad [17, 2] same-shape cache vs no-cache",
+      "name": "BF16 K=2 左填充 [17, 2] 同形状缓存与无缓存",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -343,10 +343,10 @@
         "denom": 4520.5068359375,
         "value": 0.0
       },
-      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+      "notes": "同一填充张量的一次完整预填充；内核形状相同，因此预期接近 0"
     },
     {
-      "name": "bf16 K=2 left-pad [17, 2] chunked cache vs no-cache",
+      "name": "BF16 K=2 左填充 [17, 2] 分块缓存与无缓存",
       "max_abs": 0.28125,
       "rel_l2": {
         "defined": true,
@@ -354,10 +354,10 @@
         "denom": 4520.5068359375,
         "value": 0.013680282848408479
       },
-      "notes": "chunks=[8, 9]; valid positions only; this split changes the kernel shape"
+      "notes": "分块=[8, 9]；只比较有效位置；这次切分改变了内核形状"
     },
     {
-      "name": "bf16 K=2 left-pad [17, 2] dropped-mask vs masked",
+      "name": "BF16 K=2 左填充 [17, 2] 去掉 mask 与保留 mask",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -365,10 +365,10 @@
         "denom": 4520.5068359375,
         "value": 0.0
       },
-      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+      "notes": "不是填充对照：只有 position id、没有 attention mask 时，后端会重建 packed mask，因此这个 0 不能说明填充被忽略"
     },
     {
-      "name": "bf16 K=2 right-pad [128, 17] same-shape cache vs no-cache",
+      "name": "BF16 K=2 右填充 [128, 17] 同形状缓存与无缓存",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -376,10 +376,10 @@
         "denom": 11194.7236328125,
         "value": 0.0
       },
-      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+      "notes": "同一填充张量的一次完整预填充；内核形状相同，因此预期接近 0"
     },
     {
-      "name": "bf16 K=2 right-pad [128, 17] chunked cache vs no-cache",
+      "name": "BF16 K=2 右填充 [128, 17] 分块缓存与无缓存",
       "max_abs": 0.31640625,
       "rel_l2": {
         "defined": true,
@@ -387,10 +387,10 @@
         "denom": 11194.7236328125,
         "value": 0.012482793603850587
       },
-      "notes": "chunks=[64, 64]; valid positions only; this split changes the kernel shape"
+      "notes": "分块=[64, 64]；只比较有效位置；这次切分改变了内核形状"
     },
     {
-      "name": "bf16 K=2 right-pad [128, 17] dropped-mask vs masked",
+      "name": "BF16 K=2 右填充 [128, 17] 去掉 mask 与保留 mask",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -398,10 +398,10 @@
         "denom": 11194.7236328125,
         "value": 0.0
       },
-      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+      "notes": "不是填充对照：只有 position id、没有 attention mask 时，后端会重建 packed mask，因此这个 0 不能说明填充被忽略"
     },
     {
-      "name": "bf16 K=2 left-pad [128, 17] same-shape cache vs no-cache",
+      "name": "BF16 K=2 左填充 [128, 17] 同形状缓存与无缓存",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -409,10 +409,10 @@
         "denom": 11194.7236328125,
         "value": 0.0
       },
-      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+      "notes": "同一填充张量的一次完整预填充；内核形状相同，因此预期接近 0"
     },
     {
-      "name": "bf16 K=2 left-pad [128, 17] chunked cache vs no-cache",
+      "name": "BF16 K=2 左填充 [128, 17] 分块缓存与无缓存",
       "max_abs": 0.3359375,
       "rel_l2": {
         "defined": true,
@@ -420,10 +420,10 @@
         "denom": 11194.7236328125,
         "value": 0.012482793603850587
       },
-      "notes": "chunks=[64, 64]; valid positions only; this split changes the kernel shape"
+      "notes": "分块=[64, 64]；只比较有效位置；这次切分改变了内核形状"
     },
     {
-      "name": "bf16 K=2 left-pad [128, 17] dropped-mask vs masked",
+      "name": "BF16 K=2 左填充 [128, 17] 去掉 mask 与保留 mask",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -431,10 +431,10 @@
         "denom": 11194.7236328125,
         "value": 0.0
       },
-      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+      "notes": "不是填充对照：只有 position id、没有 attention mask 时，后端会重建 packed mask，因此这个 0 不能说明填充被忽略"
     },
     {
-      "name": "bf16 K=2 right-pad [1, 2] same-shape cache vs no-cache",
+      "name": "BF16 K=2 右填充 [1, 2] 同形状缓存与无缓存",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -442,10 +442,10 @@
         "denom": 511.15411376953125,
         "value": 0.0
       },
-      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+      "notes": "同一填充张量的一次完整预填充；内核形状相同，因此预期接近 0"
     },
     {
-      "name": "bf16 K=2 right-pad [1, 2] chunked cache vs no-cache",
+      "name": "BF16 K=2 右填充 [1, 2] 分块缓存与无缓存",
       "max_abs": 0.46875,
       "rel_l2": {
         "defined": true,
@@ -453,10 +453,10 @@
         "denom": 511.15411376953125,
         "value": 0.0630514717515713
       },
-      "notes": "chunks=[1, 1]; valid positions only; this split changes the kernel shape"
+      "notes": "分块=[1, 1]；只比较有效位置；这次切分改变了内核形状"
     },
     {
-      "name": "bf16 K=2 right-pad [1, 2] dropped-mask vs masked",
+      "name": "BF16 K=2 右填充 [1, 2] 去掉 mask 与保留 mask",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -464,10 +464,10 @@
         "denom": 511.15411376953125,
         "value": 0.0
       },
-      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+      "notes": "不是填充对照：只有 position id、没有 attention mask 时，后端会重建 packed mask，因此这个 0 不能说明填充被忽略"
     },
     {
-      "name": "bf16 K=2 left-pad [1, 2] same-shape cache vs no-cache",
+      "name": "BF16 K=2 左填充 [1, 2] 同形状缓存与无缓存",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -475,10 +475,10 @@
         "denom": 511.15411376953125,
         "value": 0.0
       },
-      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+      "notes": "同一填充张量的一次完整预填充；内核形状相同，因此预期接近 0"
     },
     {
-      "name": "bf16 K=2 left-pad [1, 2] chunked cache vs no-cache",
+      "name": "BF16 K=2 左填充 [1, 2] 分块缓存与无缓存",
       "max_abs": 0.46875,
       "rel_l2": {
         "defined": true,
@@ -486,10 +486,10 @@
         "denom": 511.15411376953125,
         "value": 0.0630514717515713
       },
-      "notes": "chunks=[1, 1]; valid positions only; this split changes the kernel shape"
+      "notes": "分块=[1, 1]；只比较有效位置；这次切分改变了内核形状"
     },
     {
-      "name": "bf16 K=2 left-pad [1, 2] dropped-mask vs masked",
+      "name": "BF16 K=2 左填充 [1, 2] 去掉 mask 与保留 mask",
       "max_abs": 0.0,
       "rel_l2": {
         "defined": true,
@@ -497,7 +497,7 @@
         "denom": 511.15411376953125,
         "value": 0.0
       },
-      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+      "notes": "不是填充对照：只有 position id、没有 attention mask 时，后端会重建 packed mask，因此这个 0 不能说明填充被忽略"
     },
     {
       "max_abs": 0.0,
@@ -507,8 +507,8 @@
         "denom": 759.2604370117188,
         "value": 0.0
       },
-      "name": "fp32 original cache vs full L=1 chunks=[1]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=1 分块=[1]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.0,
@@ -518,8 +518,8 @@
         "denom": 544.7056274414062,
         "value": 0.0
       },
-      "name": "fp32 K=2 cache vs full L=1 chunks=[1]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=1 分块=[1]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.0,
@@ -529,8 +529,8 @@
         "denom": 1769.677978515625,
         "value": 0.0
       },
-      "name": "fp32 original cache vs full L=2 chunks=[2]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=2 分块=[2]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.0,
@@ -540,8 +540,8 @@
         "denom": 1659.945068359375,
         "value": 0.0
       },
-      "name": "fp32 K=2 cache vs full L=2 chunks=[2]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=2 分块=[2]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 1.239776611328125e-05,
@@ -551,8 +551,8 @@
         "denom": 1769.677978515625,
         "value": 9.090381517908931e-07
       },
-      "name": "fp32 original cache vs full L=2 chunks=[1, 1]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=2 分块=[1, 1]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 1.049041748046875e-05,
@@ -562,8 +562,8 @@
         "denom": 1659.945068359375,
         "value": 7.353746187255547e-07
       },
-      "name": "fp32 K=2 cache vs full L=2 chunks=[1, 1]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=2 分块=[1, 1]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.04680180549621582,
@@ -573,8 +573,8 @@
         "denom": 1659.945068359375,
         "value": 0.00332142204486306
       },
-      "name": "fp32 K=2 exchanged-KV cache vs full L=2 chunks=[1, 1]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "FP32 K=2 交换 KV 后的缓存与全前向 L=2 分块=[1, 1]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.0,
@@ -584,8 +584,8 @@
         "denom": 4848.4208984375,
         "value": 0.0
       },
-      "name": "fp32 original cache vs full L=17 chunks=[17]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=17 分块=[17]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.0,
@@ -595,8 +595,8 @@
         "denom": 4774.5966796875,
         "value": 0.0
       },
-      "name": "fp32 K=2 cache vs full L=17 chunks=[17]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=17 分块=[17]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 6.103515625e-05,
@@ -606,8 +606,8 @@
         "denom": 4848.4208984375,
         "value": 1.8357824757290028e-06
       },
-      "name": "fp32 original cache vs full L=17 chunks=[1, 16]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=17 分块=[1, 16]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 4.863739013671875e-05,
@@ -617,8 +617,8 @@
         "denom": 4774.5966796875,
         "value": 1.7216974453047285e-06
       },
-      "name": "fp32 K=2 cache vs full L=17 chunks=[1, 16]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=17 分块=[1, 16]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.09288954734802246,
@@ -628,8 +628,8 @@
         "denom": 4774.5966796875,
         "value": 0.0034612289738815472
       },
-      "name": "fp32 K=2 exchanged-KV cache vs full L=17 chunks=[1, 16]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "FP32 K=2 交换 KV 后的缓存与全前向 L=17 分块=[1, 16]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 5.2928924560546875e-05,
@@ -639,8 +639,8 @@
         "denom": 4848.4208984375,
         "value": 1.715753907637999e-06
       },
-      "name": "fp32 original cache vs full L=17 chunks=[8, 9]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=17 分块=[8, 9]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 4.9591064453125e-05,
@@ -650,8 +650,8 @@
         "denom": 4774.5966796875,
         "value": 1.7313768011164468e-06
       },
-      "name": "fp32 K=2 cache vs full L=17 chunks=[8, 9]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=17 分块=[8, 9]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 1.3285531997680664,
@@ -661,8 +661,8 @@
         "denom": 4774.5966796875,
         "value": 0.04974322034522304
       },
-      "name": "fp32 K=2 exchanged-KV cache vs full L=17 chunks=[8, 9]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "FP32 K=2 交换 KV 后的缓存与全前向 L=17 分块=[8, 9]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.0,
@@ -672,8 +672,8 @@
         "denom": 11160.841796875,
         "value": 0.0
       },
-      "name": "fp32 original cache vs full L=128 chunks=[128]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=128 分块=[128]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.0,
@@ -683,8 +683,8 @@
         "denom": 9530.4619140625,
         "value": 0.0
       },
-      "name": "fp32 K=2 cache vs full L=128 chunks=[128]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=128 分块=[128]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 6.389617919921875e-05,
@@ -694,8 +694,8 @@
         "denom": 11160.841796875,
         "value": 1.6432292834708538e-06
       },
-      "name": "fp32 original cache vs full L=128 chunks=[1, 127]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=128 分块=[1, 127]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 0.00011348724365234375,
@@ -705,8 +705,8 @@
         "denom": 9530.4619140625,
         "value": 2.2568407352349646e-06
       },
-      "name": "fp32 K=2 cache vs full L=128 chunks=[1, 127]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=128 分块=[1, 127]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 0.10307908058166504,
@@ -716,8 +716,8 @@
         "denom": 9530.4619140625,
         "value": 0.003153309685800865
       },
-      "name": "fp32 K=2 exchanged-KV cache vs full L=128 chunks=[1, 127]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "FP32 K=2 交换 KV 后的缓存与全前向 L=128 分块=[1, 127]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 7.343292236328125e-05,
@@ -727,8 +727,8 @@
         "denom": 11160.841796875,
         "value": 2.0809260564287163e-06
       },
-      "name": "fp32 original cache vs full L=128 chunks=[64, 64]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=128 分块=[64, 64]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 6.580352783203125e-05,
@@ -738,8 +738,8 @@
         "denom": 9530.4619140625,
         "value": 2.2843858305734144e-06
       },
-      "name": "fp32 K=2 cache vs full L=128 chunks=[64, 64]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=128 分块=[64, 64]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 2.5618491172790527,
@@ -749,8 +749,8 @@
         "denom": 9530.4619140625,
         "value": 0.10121634160734397
       },
-      "name": "fp32 K=2 exchanged-KV cache vs full L=128 chunks=[64, 64]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "FP32 K=2 交换 KV 后的缓存与全前向 L=128 分块=[64, 64]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     },
     {
       "max_abs": 0.00010013580322265625,
@@ -760,8 +760,8 @@
         "denom": 11160.841796875,
         "value": 2.317593488955021e-06
       },
-      "name": "fp32 original cache vs full L=128 chunks=[7, 13, 108]",
-      "notes": "no loop; same tokens and backend"
+      "name": "FP32 原模型缓存与全前向 L=128 分块=[7, 13, 108]",
+      "notes": "无循环；token 与后端相同"
     },
     {
       "max_abs": 7.390975952148438e-05,
@@ -771,8 +771,8 @@
         "denom": 9530.4619140625,
         "value": 2.3162257468264674e-06
       },
-      "name": "fp32 K=2 cache vs full L=128 chunks=[7, 13, 108]",
-      "notes": "loop slots in execution order"
+      "name": "FP32 K=2 缓存与全前向 L=128 分块=[7, 13, 108]",
+      "notes": "循环槽按执行顺序"
     },
     {
       "max_abs": 1.7916975021362305,
@@ -782,11 +782,11 @@
         "denom": 9530.4619140625,
         "value": 0.050653240488224796
       },
-      "name": "fp32 K=2 exchanged-KV cache vs full L=128 chunks=[7, 13, 108]",
-      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+      "name": "FP32 K=2 交换 KV 后的缓存与全前向 L=128 分块=[7, 13, 108]",
+      "notes": "阴性对照：第一个分块后，交换已保存的两轮循环 KV"
     }
   ],
   "tokenizer_checked": true,
-  "deviations": "Only cuda:0 was used. The negative control swaps already-written loop KV after the first chunk. A one-token prefix swap is visible in FP32 and is not visible above the BF16 SDPA gap. Omitting the attention mask is not an independent padding control, because position ids still induce a packed mask. Chunked padding is the comparison that changes the kernel shape.",
-  "recommendation": "Do not accept the K=2 cache path on the BF16 10x tolerance. On FP32 the KV exchange is 4.7e-2 to 2.56, against a correct cache error near 1e-4. On BF16 a one-token-prefix exchange stays inside the original model's own cache-versus-full gap, and the correct K=2 error is about that same gap rather than a separate larger bug. The padded same-shape zero is one full prefill of one rectangle. Chunked padding is nonzero."
+  "deviations": "只用了 cuda:0。阴性对照在第一个分块之后交换已经写入的循环 KV。单 token 前缀的交换在 FP32 中可见，但没有超过 BF16 SDPA 自身的差距。去掉 attention mask 不是独立的填充对照，因为 position id 仍会生成 packed mask。分块填充才是改变内核形状的比较。",
+  "recommendation": "不要用 BF16 的 10 倍容差接受 K=2 缓存路径。FP32 上交换 KV 的误差是 4.7e-2 到 2.56，而正确缓存路径约为 1e-4。BF16 上单 token 前缀的交换仍落在原模型自身“缓存相对全前向”的差距内，正确 K=2 的误差也是同一量级，并不是另一个更大的错误。填充样本的同形状 0 来自同一矩形的一次完整预填充。分块填充的误差不是 0。"
 }

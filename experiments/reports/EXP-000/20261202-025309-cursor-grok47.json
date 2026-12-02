@@ -1,33 +1,33 @@
 {
   "agent": "cursor-grok-4.7",
   "date": "2026-12-02 02:49:46 +0800",
-  "hardware": "4x NVIDIA A800 80GB PCIe, PCIe gen4 x16, no NVLink; smoke test uses cuda:0 only",
+  "hardware": "4 张 NVIDIA A800 80GB PCIe，PCIe gen4 x16，无 NVLink；冒烟测试只用 cuda:0",
   "driver_cuda": "driver 570.133.20, CUDA 12.8",
   "repo_commit": "636a4ddb1f1bef7a5a013bfa4d6ca25e0cee5a09",
   "command": "CUDA_VISIBLE_DEVICES=0 python -m experiments.exp000.run_exp000 --output-dir experiments/reports/EXP-000",
   "results": [
     {
-      "name": "qwen-fp32-eager calibration",
+      "name": "FP32 eager 标定",
       "pass": true,
       "calibration": true,
       "max_abs": null,
       "rel_l2": null,
       "notes": "{\"measurements\": [{\"name\": \"repeat_short\", \"max_abs\": 0.0, \"rel_l2\": {\"defined\": true, \"numer\": 0.0, \"denom\": 5691.80126953125, \"value\": 0.0}, \"top1_mismatch\": 0}, {\"name\": \"repeat_long\", \"max_abs\": 0.0, \"rel_l2\": {\"defined\": true, \"numer\": 0.0, \"denom\": 11402.94921875, \"value\": 0.0}, \"top1_mismatch\": 0}, {\"name\": \"incremental_short\", \"max_abs\": 6.103515625e-05, \"rel_l2\": {\"defined\": true, \"numer\": 0.008912108838558197, \"denom\": 5691.80126953125, \"value\": 1.5657800433521032e-06}, \"top1_mismatch\": 0}, {\"name\": \"incremental_long\", \"max_abs\": 4.57763671875e-05, \"rel_l2\": {\"defined\": true, \"numer\": 0.015381548553705215, \"denom\": 11402.94921875, \"value\": 1.3489096775431709e-06}, \"top1_mismatch\": 0}, {\"name\": \"chunk_short\", \"max_abs\": 6.389617919921875e-05, \"rel_l2\": {\"defined\": true, \"numer\": 0.009289405308663845, \"denom\": 5691.80126953125, \"value\": 1.632067753031173e-06}, \"top1_mismatch\": 0}], \"tol_same\": {\"name\": \"same-op\", \"atol\": 0.0, \"rtol\": 0.0, \"basis\": \"REPEAT_FACTOR x original full-forward repeat, measured before wrapper comparisons\"}, \"tol_cache\": {\"name\": \"cache-op\", \"atol\": 0.0006389617919921875, \"rtol\": 1.632067753031173e-05, \"basis\": \"REPEAT_FACTOR x max(original repeat, original incremental/chunk vs full)\"}}",
       "tol_same": {
-        "name": "same-op",
+        "name": "同形运算",
         "atol": 0.0,
         "rtol": 0.0,
         "basis": "REPEAT_FACTOR x original full-forward repeat, measured before wrapper comparisons"
       },
       "tol_cache": {
-        "name": "cache-op",
+        "name": "缓存运算",
         "atol": 0.0006389617919921875,
         "rtol": 1.632067753031173e-05,
         "basis": "REPEAT_FACTOR x max(original repeat, original incremental/chunk vs full)"
       }
     },
     {
-      "name": "qwen-fp32-eager fixed original vs K=1 full forward",
+      "name": "FP32 eager 固定序列：原模型与 K=1 全前向",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -40,7 +40,7 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "loss_delta=0.000e+00 top1_mismatch=0",
+      "notes": "损失差=0.000e+00，top1 不一致数=0",
       "top1_mismatch": 0,
       "loss_delta": 0.0,
       "per_position_max_abs": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "qwen-fp32-eager fixed original vs K=1 per-layer hidden",
+      "name": "FP32 eager 固定序列：原模型与 K=1 逐层隐藏状态",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -80,10 +80,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "worst_layer=35 n_layers=36"
+      "notes": "最差层=35，层数=36"
     },
     {
-      "name": "qwen-fp32-eager fixed original vs K=1 decode",
+      "name": "FP32 eager 固定序列：原模型与 K=1 解码",
       "pass": true,
       "blocking": true,
       "max_abs": 7.152557373046875e-05,
@@ -96,11 +96,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill 1 token then decode the rest, compared with the original full forward",
+      "notes": "先预填充 1 个 token，再解码其余部分，并与原模型全前向比较",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager fixed K=1 decode vs original decode",
+      "name": "FP32 eager 固定序列：K=1 解码与原模型解码",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -113,10 +113,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "both paths are prefill+decode"
+      "notes": "两条路径都是预填充加解码"
     },
     {
-      "name": "qwen-fp32-eager L17 original vs K=1 full forward",
+      "name": "FP32 eager 长度 17：原模型与 K=1 全前向",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -129,7 +129,7 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "loss_delta=0.000e+00 top1_mismatch=0",
+      "notes": "损失差=0.000e+00，top1 不一致数=0",
       "top1_mismatch": 0,
       "loss_delta": 0.0,
       "per_position_max_abs": [
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "qwen-fp32-eager L17 original vs K=1 per-layer hidden",
+      "name": "FP32 eager 长度 17：原模型与 K=1 逐层隐藏状态",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -166,10 +166,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "worst_layer=35 n_layers=36"
+      "notes": "最差层=35，层数=36"
     },
     {
-      "name": "qwen-fp32-eager L17 original vs K=1 decode",
+      "name": "FP32 eager 长度 17：原模型与 K=1 解码",
       "pass": true,
       "blocking": true,
       "max_abs": 6.103515625e-05,
@@ -182,11 +182,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill 1 token then decode the rest, compared with the original full forward",
+      "notes": "先预填充 1 个 token，再解码其余部分，并与原模型全前向比较",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager L17 K=1 decode vs original decode",
+      "name": "FP32 eager 长度 17：K=1 解码与原模型解码",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -199,10 +199,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "both paths are prefill+decode"
+      "notes": "两条路径都是预填充加解码"
     },
     {
-      "name": "qwen-fp32-eager K=1 prefix-recompute vs full L=1",
+      "name": "FP32 eager K=1 前缀重算与全前向 L=1",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -215,14 +215,14 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         0.0
       ]
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [1] vs no-cache L=1",
+      "name": "FP32 eager K=1 缓存 [1] 与无缓存 L=1",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -235,11 +235,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 prefix-recompute vs full L=2",
+      "name": "FP32 eager K=1 前缀重算与全前向 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 1.2159347534179688e-05,
@@ -252,7 +252,7 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         1.2159347534179688e-05,
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [2] vs no-cache L=2",
+      "name": "FP32 eager K=1 缓存 [2] 与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -273,11 +273,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [1, 1] vs no-cache L=2",
+      "name": "FP32 eager K=1 缓存 [1, 1] 与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 2.1696090698242188e-05,
@@ -290,11 +290,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 prefix-recompute vs full L=17",
+      "name": "FP32 eager K=1 前缀重算与全前向 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 4.482269287109375e-05,
@@ -307,7 +307,7 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         3.4332275390625e-05,
@@ -330,7 +330,7 @@
       ]
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [17] vs no-cache L=17",
+      "name": "FP32 eager K=1 缓存 [17] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -343,11 +343,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [1, 16] vs no-cache L=17",
+      "name": "FP32 eager K=1 缓存 [1, 16] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 4.1961669921875e-05,
@@ -360,11 +360,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [8, 9] vs no-cache L=17",
+      "name": "FP32 eager K=1 缓存 [8, 9] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 4.291534423828125e-05,
@@ -377,11 +377,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 prefix-recompute vs full L=128",
+      "name": "FP32 eager K=1 前缀重算与全前向 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 5.14984130859375e-05,
@@ -394,12 +394,12 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": null
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [128] vs no-cache L=128",
+      "name": "FP32 eager K=1 缓存 [128] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -412,11 +412,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [1, 127] vs no-cache L=128",
+      "name": "FP32 eager K=1 缓存 [1, 127] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 3.4809112548828125e-05,
@@ -429,11 +429,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [64, 64] vs no-cache L=128",
+      "name": "FP32 eager K=1 缓存 [64, 64] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 4.291534423828125e-05,
@@ -446,11 +446,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=1 cache [7, 13, 108] vs no-cache L=128",
+      "name": "FP32 eager K=1 缓存 [7, 13, 108] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 5.14984130859375e-05,
@@ -463,11 +463,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 prefix-recompute vs full L=1",
+      "name": "FP32 eager K=2 前缀重算与全前向 L=1",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -480,14 +480,14 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         0.0
       ]
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [1] vs no-cache L=1",
+      "name": "FP32 eager K=2 缓存 [1] 与无缓存 L=1",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -500,11 +500,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 prefix-recompute vs full L=2",
+      "name": "FP32 eager K=2 前缀重算与全前向 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 1.239776611328125e-05,
@@ -517,7 +517,7 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         1.239776611328125e-05,
@@ -525,7 +525,7 @@
       ]
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [2] vs no-cache L=2",
+      "name": "FP32 eager K=2 缓存 [2] 与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -538,11 +538,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [1, 1] vs no-cache L=2",
+      "name": "FP32 eager K=2 缓存 [1, 1] 与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 1.239776611328125e-05,
@@ -555,11 +555,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 prefix-recompute vs full L=17",
+      "name": "FP32 eager K=2 前缀重算与全前向 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 5.14984130859375e-05,
@@ -572,7 +572,7 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         1.7642974853515625e-05,
@@ -595,7 +595,7 @@
       ]
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [17] vs no-cache L=17",
+      "name": "FP32 eager K=2 缓存 [17] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -608,11 +608,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [1, 16] vs no-cache L=17",
+      "name": "FP32 eager K=2 缓存 [1, 16] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 4.863739013671875e-05,
@@ -625,11 +625,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [8, 9] vs no-cache L=17",
+      "name": "FP32 eager K=2 缓存 [8, 9] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 4.57763671875e-05,
@@ -642,11 +642,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 prefix-recompute vs full L=128",
+      "name": "FP32 eager K=2 前缀重算与全前向 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 4.0531158447265625e-05,
@@ -659,12 +659,12 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": null
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [128] vs no-cache L=128",
+      "name": "FP32 eager K=2 缓存 [128] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -677,11 +677,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [1, 127] vs no-cache L=128",
+      "name": "FP32 eager K=2 缓存 [1, 127] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 3.4809112548828125e-05,
@@ -694,11 +694,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [64, 64] vs no-cache L=128",
+      "name": "FP32 eager K=2 缓存 [64, 64] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 7.343292236328125e-05,
@@ -711,11 +711,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 cache [7, 13, 108] vs no-cache L=128",
+      "name": "FP32 eager K=2 缓存 [7, 13, 108] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 6.437301635742188e-05,
@@ -728,11 +728,11 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager K=2 right-pad mixed [17, 2] vs solo",
+      "name": "FP32 eager K=2 右填充混合批 [17, 2] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 5.435943603515625e-05,
@@ -745,10 +745,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-fp32-eager K=2 right-pad mixed [17, 2] cache vs no-cache",
+      "name": "FP32 eager K=2 右填充混合批 [17, 2] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -761,10 +761,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-fp32-eager K=2 left-pad mixed [17, 2] vs solo",
+      "name": "FP32 eager K=2 左填充混合批 [17, 2] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 5.435943603515625e-05,
@@ -777,10 +777,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-fp32-eager K=2 left-pad mixed [17, 2] cache vs no-cache",
+      "name": "FP32 eager K=2 左填充混合批 [17, 2] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -793,10 +793,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-fp32-eager K=2 right-pad mixed [128, 17] vs solo",
+      "name": "FP32 eager K=2 右填充混合批 [128, 17] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 5.447864532470703e-05,
@@ -809,10 +809,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-fp32-eager K=2 right-pad mixed [128, 17] cache vs no-cache",
+      "name": "FP32 eager K=2 右填充混合批 [128, 17] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -825,10 +825,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-fp32-eager K=2 left-pad mixed [128, 17] vs solo",
+      "name": "FP32 eager K=2 左填充混合批 [128, 17] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 5.447864532470703e-05,
@@ -841,10 +841,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-fp32-eager K=2 left-pad mixed [128, 17] cache vs no-cache",
+      "name": "FP32 eager K=2 左填充混合批 [128, 17] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -857,10 +857,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-fp32-eager K=2 right-pad mixed [1, 2] vs solo",
+      "name": "FP32 eager K=2 右填充混合批 [1, 2] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 1.6987323760986328e-05,
@@ -873,10 +873,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-fp32-eager K=2 right-pad mixed [1, 2] cache vs no-cache",
+      "name": "FP32 eager K=2 右填充混合批 [1, 2] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -889,10 +889,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-fp32-eager K=2 left-pad mixed [1, 2] vs solo",
+      "name": "FP32 eager K=2 左填充混合批 [1, 2] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 1.6987323760986328e-05,
@@ -905,10 +905,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-fp32-eager K=2 left-pad mixed [1, 2] cache vs no-cache",
+      "name": "FP32 eager K=2 左填充混合批 [1, 2] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -921,10 +921,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-fp32-eager K=2 interleaved request A",
+      "name": "FP32 eager K=2 交错请求 A",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -937,10 +937,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "A slot unchanged by B=True"
+      "notes": "请求 B 没有改变请求 A 的槽：是"
     },
     {
-      "name": "qwen-fp32-eager K=2 interleaved request B",
+      "name": "FP32 eager K=2 交错请求 B",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -953,10 +953,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "separate cache object"
+      "notes": "使用单独的缓存对象"
     },
     {
-      "name": "qwen-fp32-eager K=2 clear cache then new request",
+      "name": "FP32 eager K=2 清空缓存后的新请求",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -969,10 +969,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "LoopDynamicCache.clear"
+      "notes": "调用 LoopDynamicCache.clear"
     },
     {
-      "name": "qwen-fp32-eager K=2 weight sharing and KV isolation",
+      "name": "FP32 eager K=2 权重共享与 KV 隔离",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -985,10 +985,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "same_module=True tied_embed=True extra_aliases=1 loop_unique=True distinct_slots=True prefix_kept=True passes_not_equal=True weights_unchanged=True n_params=399 n_unique=398"
+      "notes": "同一模块=是，嵌入绑定=是，额外别名=1，循环权重唯一=是，槽彼此不同=是，前缀保留=是，两轮不相等=是，权重未变=是，参数数=399，独立参数数=398"
     },
     {
-      "name": "qwen-fp32-eager K=2 no future leak",
+      "name": "FP32 eager K=2 无未来信息泄漏",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1001,10 +1001,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "last-position max abs after mutating the final token=9.200e+00"
+      "notes": "改动最后一个 token 后，此前末位置的最大绝对误差=9.200e+00"
     },
     {
-      "name": "qwen-fp32-eager K=2 EOS stop",
+      "name": "FP32 eager K=2 EOS 停止",
       "pass": true,
       "blocking": true,
       "max_abs": 3.719329833984375e-05,
@@ -1017,10 +1017,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "produced=[6, 7, 151645] forwards=4 stopped_before_token_after_eos=True"
+      "notes": "生成=[6, 7, 151645]，前向次数=4，遇到 EOS 后停止=是"
     },
     {
-      "name": "qwen-fp32-eager K=3 cache vs no-cache L=2",
+      "name": "FP32 eager K=3 缓存与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 1.2636184692382812e-05,
@@ -1033,10 +1033,10 @@
       "atol": 0.0006389617919921875,
       "rtol": 1.632067753031173e-05,
       "tolerance": "cache-op",
-      "notes": "calls=60 schedule_ok=True"
+      "notes": "调用次数=60，调度正确=是"
     },
     {
-      "name": "qwen-fp32-eager K=2 save/load",
+      "name": "FP32 eager K=2 保存与加载",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1049,11 +1049,11 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "in-memory state_dict clone; weight_max_abs=0.000e+00; full_max_abs=0.000e+00; resume_max_abs=0.000e+00; worse=full; top1_mismatch=0; rope_inv_freq_dtype=float32",
+      "notes": "内存中的 state_dict 克隆；权重最大绝对误差=0.000e+00；全前向最大绝对误差=0.000e+00；续跑最大绝对误差=0.000e+00；较差者=全前向；top1 不一致数=0；RoPE inv_freq 类型=float32",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-fp32-eager grad repeat",
+      "name": "FP32 eager 梯度重复",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1071,7 +1071,7 @@
       "calibration": true
     },
     {
-      "name": "qwen-fp32-eager shared grad equals pass1+pass2",
+      "name": "FP32 eager 共享梯度等于第 1 轮加第 2 轮",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1084,10 +1084,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "qwen-fp32-eager grad repeat",
-      "notes": "unshared_loss=16.213326 shared_loss=16.213326 missing=[]"
+      "notes": "不共享损失=16.213326，共享损失=16.213326，缺失=[]"
     },
     {
-      "name": "qwen-fp32-eager SGD resume weight match",
+      "name": "FP32 eager SGD 恢复后权重一致",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1100,10 +1100,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "qwen-fp32-eager grad repeat",
-      "notes": "loss_before=16.213326 loss_restored=16.213326"
+      "notes": "恢复前损失=16.213326，恢复后损失=16.213326"
     },
     {
-      "name": "qwen-fp32-eager checkpoint grad vs plain",
+      "name": "FP32 eager 激活检查点梯度与普通反传",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1116,10 +1116,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "qwen-fp32-eager grad repeat",
-      "notes": "missing=[] logit_max_abs=0.000e+00"
+      "notes": "缺失=[]，logits 最大绝对误差=0.000e+00"
     },
     {
-      "name": "qwen-fp32-eager checkpoint logits vs plain",
+      "name": "FP32 eager 激活检查点 logits 与普通前向",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1132,30 +1132,30 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "qwen-fp32-eager grad repeat",
-      "notes": "same sample, use_cache False"
+      "notes": "同一样本，use_cache 为 False"
     },
     {
-      "name": "qwen-bf16-sdpa calibration",
+      "name": "BF16 SDPA 标定",
       "pass": true,
       "calibration": true,
       "max_abs": null,
       "rel_l2": null,
       "notes": "{\"measurements\": [{\"name\": \"repeat_short\", \"max_abs\": 0.0, \"rel_l2\": {\"defined\": true, \"numer\": 0.0, \"denom\": 5690.85693359375, \"value\": 0.0}, \"top1_mismatch\": 0}, {\"name\": \"repeat_long\", \"max_abs\": 0.0, \"rel_l2\": {\"defined\": true, \"numer\": 0.0, \"denom\": 11371.31640625, \"value\": 0.0}, \"top1_mismatch\": 0}, {\"name\": \"incremental_short\", \"max_abs\": 0.4375, \"rel_l2\": {\"defined\": true, \"numer\": 82.61444091796875, \"denom\": 5690.85693359375, \"value\": 0.014517047587382962}, \"top1_mismatch\": 1}, {\"name\": \"incremental_long\", \"max_abs\": 0.375, \"rel_l2\": {\"defined\": true, \"numer\": 167.46240234375, \"denom\": 11371.31640625, \"value\": 0.014726738432122764}, \"top1_mismatch\": 1}, {\"name\": \"chunk_short\", \"max_abs\": 0.453125, \"rel_l2\": {\"defined\": true, \"numer\": 65.413818359375, \"denom\": 5690.85693359375, \"value\": 0.011494546273555057}, \"top1_mismatch\": 0}], \"tol_same\": {\"name\": \"same-op\", \"atol\": 0.0, \"rtol\": 0.0, \"basis\": \"REPEAT_FACTOR x original full-forward repeat, measured before wrapper comparisons\"}, \"tol_cache\": {\"name\": \"cache-op\", \"atol\": 4.53125, \"rtol\": 0.14726738432122766, \"basis\": \"REPEAT_FACTOR x max(original repeat, original incremental/chunk vs full)\"}}",
       "tol_same": {
-        "name": "same-op",
+        "name": "同形运算",
         "atol": 0.0,
         "rtol": 0.0,
         "basis": "REPEAT_FACTOR x original full-forward repeat, measured before wrapper comparisons"
       },
       "tol_cache": {
-        "name": "cache-op",
+        "name": "缓存运算",
         "atol": 4.53125,
         "rtol": 0.14726738432122766,
         "basis": "REPEAT_FACTOR x max(original repeat, original incremental/chunk vs full)"
       }
     },
     {
-      "name": "qwen-bf16-sdpa fixed original vs K=1 full forward",
+      "name": "BF16 SDPA 固定序列：原模型与 K=1 全前向",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1168,7 +1168,7 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "loss_delta=0.000e+00 top1_mismatch=0",
+      "notes": "损失差=0.000e+00，top1 不一致数=0",
       "top1_mismatch": 0,
       "loss_delta": 0.0,
       "per_position_max_abs": [
@@ -1195,7 +1195,7 @@
       ]
     },
     {
-      "name": "qwen-bf16-sdpa fixed original vs K=1 per-layer hidden",
+      "name": "BF16 SDPA 固定序列：原模型与 K=1 逐层隐藏状态",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1208,10 +1208,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "worst_layer=35 n_layers=36"
+      "notes": "最差层=35，层数=36"
     },
     {
-      "name": "qwen-bf16-sdpa fixed original vs K=1 decode",
+      "name": "BF16 SDPA 固定序列：原模型与 K=1 解码",
       "pass": true,
       "blocking": true,
       "max_abs": 0.53125,
@@ -1224,11 +1224,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill 1 token then decode the rest, compared with the original full forward",
+      "notes": "先预填充 1 个 token，再解码其余部分，并与原模型全前向比较",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa fixed K=1 decode vs original decode",
+      "name": "BF16 SDPA 固定序列：K=1 解码与原模型解码",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1241,10 +1241,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "both paths are prefill+decode"
+      "notes": "两条路径都是预填充加解码"
     },
     {
-      "name": "qwen-bf16-sdpa L17 original vs K=1 full forward",
+      "name": "BF16 SDPA 长度 17：原模型与 K=1 全前向",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1257,7 +1257,7 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "loss_delta=0.000e+00 top1_mismatch=0",
+      "notes": "损失差=0.000e+00，top1 不一致数=0",
       "top1_mismatch": 0,
       "loss_delta": 0.0,
       "per_position_max_abs": [
@@ -1281,7 +1281,7 @@
       ]
     },
     {
-      "name": "qwen-bf16-sdpa L17 original vs K=1 per-layer hidden",
+      "name": "BF16 SDPA 长度 17：原模型与 K=1 逐层隐藏状态",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1294,10 +1294,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "worst_layer=35 n_layers=36"
+      "notes": "最差层=35，层数=36"
     },
     {
-      "name": "qwen-bf16-sdpa L17 original vs K=1 decode",
+      "name": "BF16 SDPA 长度 17：原模型与 K=1 解码",
       "pass": true,
       "blocking": true,
       "max_abs": 0.4375,
@@ -1310,11 +1310,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill 1 token then decode the rest, compared with the original full forward",
+      "notes": "先预填充 1 个 token，再解码其余部分，并与原模型全前向比较",
       "top1_mismatch": 1
     },
     {
-      "name": "qwen-bf16-sdpa L17 K=1 decode vs original decode",
+      "name": "BF16 SDPA 长度 17：K=1 解码与原模型解码",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1327,10 +1327,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "both paths are prefill+decode"
+      "notes": "两条路径都是预填充加解码"
     },
     {
-      "name": "qwen-bf16-sdpa K=1 prefix-recompute vs full L=1",
+      "name": "BF16 SDPA K=1 前缀重算与全前向 L=1",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1343,14 +1343,14 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         0.0
       ]
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [1] vs no-cache L=1",
+      "name": "BF16 SDPA K=1 缓存 [1] 与无缓存 L=1",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1363,11 +1363,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=1 prefix-recompute vs full L=2",
+      "name": "BF16 SDPA K=1 前缀重算与全前向 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.03125,
@@ -1380,7 +1380,7 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         0.03125,
@@ -1388,7 +1388,7 @@
       ]
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [2] vs no-cache L=2",
+      "name": "BF16 SDPA K=1 缓存 [2] 与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.25,
@@ -1401,11 +1401,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [1, 1] vs no-cache L=2",
+      "name": "BF16 SDPA K=1 缓存 [1, 1] 与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.20703125,
@@ -1418,11 +1418,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=1 prefix-recompute vs full L=17",
+      "name": "BF16 SDPA K=1 前缀重算与全前向 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.28125,
@@ -1435,7 +1435,7 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 1,
       "per_position_max_abs": [
         0.125,
@@ -1458,7 +1458,7 @@
       ]
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [17] vs no-cache L=17",
+      "name": "BF16 SDPA K=1 缓存 [17] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.1875,
@@ -1471,11 +1471,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [1, 16] vs no-cache L=17",
+      "name": "BF16 SDPA K=1 缓存 [1, 16] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.25,
@@ -1488,11 +1488,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 2
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [8, 9] vs no-cache L=17",
+      "name": "BF16 SDPA K=1 缓存 [8, 9] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.26953125,
@@ -1505,11 +1505,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=1 prefix-recompute vs full L=128",
+      "name": "BF16 SDPA K=1 前缀重算与全前向 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.34765625,
@@ -1522,12 +1522,12 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 1,
       "per_position_max_abs": null
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [128] vs no-cache L=128",
+      "name": "BF16 SDPA K=1 缓存 [128] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.203125,
@@ -1540,11 +1540,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 1
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [1, 127] vs no-cache L=128",
+      "name": "BF16 SDPA K=1 缓存 [1, 127] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.375,
@@ -1557,11 +1557,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [64, 64] vs no-cache L=128",
+      "name": "BF16 SDPA K=1 缓存 [64, 64] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.375,
@@ -1574,11 +1574,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 1
     },
     {
-      "name": "qwen-bf16-sdpa K=1 cache [7, 13, 108] vs no-cache L=128",
+      "name": "BF16 SDPA K=1 缓存 [7, 13, 108] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.365234375,
@@ -1591,11 +1591,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=2 prefix-recompute vs full L=1",
+      "name": "BF16 SDPA K=2 前缀重算与全前向 L=1",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1608,14 +1608,14 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         0.0
       ]
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [1] vs no-cache L=1",
+      "name": "BF16 SDPA K=2 缓存 [1] 与无缓存 L=1",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1628,11 +1628,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=2 prefix-recompute vs full L=2",
+      "name": "BF16 SDPA K=2 前缀重算与全前向 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.109375,
@@ -1645,7 +1645,7 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 0,
       "per_position_max_abs": [
         0.109375,
@@ -1653,7 +1653,7 @@
       ]
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [2] vs no-cache L=2",
+      "name": "BF16 SDPA K=2 缓存 [2] 与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.125,
@@ -1666,11 +1666,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [1, 1] vs no-cache L=2",
+      "name": "BF16 SDPA K=2 缓存 [1, 1] 与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.15625,
@@ -1683,11 +1683,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=2 prefix-recompute vs full L=17",
+      "name": "BF16 SDPA K=2 前缀重算与全前向 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.46875,
@@ -1700,7 +1700,7 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 1,
       "per_position_max_abs": [
         0.46875,
@@ -1723,7 +1723,7 @@
       ]
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [17] vs no-cache L=17",
+      "name": "BF16 SDPA K=2 缓存 [17] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.1875,
@@ -1736,11 +1736,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 1
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [1, 16] vs no-cache L=17",
+      "name": "BF16 SDPA K=2 缓存 [1, 16] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.46875,
@@ -1753,11 +1753,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 1
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [8, 9] vs no-cache L=17",
+      "name": "BF16 SDPA K=2 缓存 [8, 9] 与无缓存 L=17",
       "pass": true,
       "blocking": true,
       "max_abs": 0.21875,
@@ -1770,11 +1770,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 0
     },
     {
-      "name": "qwen-bf16-sdpa K=2 prefix-recompute vs full L=128",
+      "name": "BF16 SDPA K=2 前缀重算与全前向 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.2744140625,
@@ -1787,12 +1787,12 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "notes": "每个前缀都不带 KV 重新计算；序列长度不同可能改变内核",
       "top1_mismatch": 1,
       "per_position_max_abs": null
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [128] vs no-cache L=128",
+      "name": "BF16 SDPA K=2 缓存 [128] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.1875,
@@ -1805,11 +1805,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill",
+      "notes": "预填充",
       "top1_mismatch": 3
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [1, 127] vs no-cache L=128",
+      "name": "BF16 SDPA K=2 缓存 [1, 127] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.2421875,
@@ -1822,11 +1822,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "prefill+decode",
+      "notes": "预填充加解码",
       "top1_mismatch": 1
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [64, 64] vs no-cache L=128",
+      "name": "BF16 SDPA K=2 缓存 [64, 64] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.25,
@@ -1839,11 +1839,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 4
     },
     {
-      "name": "qwen-bf16-sdpa K=2 cache [7, 13, 108] vs no-cache L=128",
+      "name": "BF16 SDPA K=2 缓存 [7, 13, 108] 与无缓存 L=128",
       "pass": true,
       "blocking": true,
       "max_abs": 0.328125,
@@ -1856,11 +1856,11 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "chunked",
+      "notes": "分块",
       "top1_mismatch": 2
     },
     {
-      "name": "qwen-bf16-sdpa K=2 right-pad mixed [17, 2] vs solo",
+      "name": "BF16 SDPA K=2 右填充混合批 [17, 2] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 0.34375,
@@ -1873,10 +1873,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 right-pad mixed [17, 2] cache vs no-cache",
+      "name": "BF16 SDPA K=2 右填充混合批 [17, 2] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1889,10 +1889,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 left-pad mixed [17, 2] vs solo",
+      "name": "BF16 SDPA K=2 左填充混合批 [17, 2] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 0.34375,
@@ -1905,10 +1905,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 left-pad mixed [17, 2] cache vs no-cache",
+      "name": "BF16 SDPA K=2 左填充混合批 [17, 2] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1921,10 +1921,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 right-pad mixed [128, 17] vs solo",
+      "name": "BF16 SDPA K=2 右填充混合批 [128, 17] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 0.625,
@@ -1937,10 +1937,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 right-pad mixed [128, 17] cache vs no-cache",
+      "name": "BF16 SDPA K=2 右填充混合批 [128, 17] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1953,10 +1953,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 left-pad mixed [128, 17] vs solo",
+      "name": "BF16 SDPA K=2 左填充混合批 [128, 17] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 0.625,
@@ -1969,10 +1969,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 left-pad mixed [128, 17] cache vs no-cache",
+      "name": "BF16 SDPA K=2 左填充混合批 [128, 17] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -1985,10 +1985,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 right-pad mixed [1, 2] vs solo",
+      "name": "BF16 SDPA K=2 右填充混合批 [1, 2] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 0.46875,
@@ -2001,10 +2001,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 right-pad mixed [1, 2] cache vs no-cache",
+      "name": "BF16 SDPA K=2 右填充混合批 [1, 2] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -2017,10 +2017,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 left-pad mixed [1, 2] vs solo",
+      "name": "BF16 SDPA K=2 左填充混合批 [1, 2] 与单独序列",
       "pass": true,
       "blocking": true,
       "max_abs": 0.46875,
@@ -2033,10 +2033,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid positions only"
+      "notes": "只比较有效位置"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 left-pad mixed [1, 2] cache vs no-cache",
+      "name": "BF16 SDPA K=2 左填充混合批 [1, 2] 缓存与无缓存",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -2049,10 +2049,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+      "notes": "相对 L2 使用第 0 个有效行；最大绝对误差覆盖两行"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 interleaved request A",
+      "name": "BF16 SDPA K=2 交错请求 A",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -2065,10 +2065,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "A slot unchanged by B=True"
+      "notes": "请求 B 没有改变请求 A 的槽：是"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 interleaved request B",
+      "name": "BF16 SDPA K=2 交错请求 B",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -2081,10 +2081,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "separate cache object"
+      "notes": "使用单独的缓存对象"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 clear cache then new request",
+      "name": "BF16 SDPA K=2 清空缓存后的新请求",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -2097,10 +2097,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "LoopDynamicCache.clear"
+      "notes": "调用 LoopDynamicCache.clear"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 weight sharing and KV isolation",
+      "name": "BF16 SDPA K=2 权重共享与 KV 隔离",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -2113,10 +2113,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "same_module=True tied_embed=True extra_aliases=1 loop_unique=True distinct_slots=True prefix_kept=True passes_not_equal=True weights_unchanged=True n_params=399 n_unique=398"
+      "notes": "同一模块=是，嵌入绑定=是，额外别名=1，循环权重唯一=是，槽彼此不同=是，前缀保留=是，两轮不相等=是，权重未变=是，参数数=399，独立参数数=398"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 no future leak",
+      "name": "BF16 SDPA K=2 无未来信息泄漏",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -2129,10 +2129,10 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "last-position max abs after mutating the final token=9.250e+00"
+      "notes": "改动最后一个 token 后，此前末位置的最大绝对误差=9.250e+00"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 EOS stop",
+      "name": "BF16 SDPA K=2 EOS 停止",
       "pass": true,
       "blocking": true,
       "max_abs": 0.25,
@@ -2145,10 +2145,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "produced=[6, 7, 151645] forwards=4 stopped_before_token_after_eos=True"
+      "notes": "生成=[6, 7, 151645]，前向次数=4，遇到 EOS 后停止=是"
     },
     {
-      "name": "qwen-bf16-sdpa K=3 cache vs no-cache L=2",
+      "name": "BF16 SDPA K=3 缓存与无缓存 L=2",
       "pass": true,
       "blocking": true,
       "max_abs": 0.25,
@@ -2161,10 +2161,10 @@
       "atol": 4.53125,
       "rtol": 0.14726738432122766,
       "tolerance": "cache-op",
-      "notes": "calls=60 schedule_ok=True"
+      "notes": "调用次数=60，调度正确=是"
     },
     {
-      "name": "qwen-bf16-sdpa K=2 save/load",
+      "name": "BF16 SDPA K=2 保存与加载",
       "pass": true,
       "blocking": true,
       "max_abs": 0.0,
@@ -2177,14 +2177,14 @@
       "atol": 0.0,
       "rtol": 0.0,
       "tolerance": "same-op",
-      "notes": "torch.save bytes=8822981049; weight_max_abs=0.000e+00; full_max_abs=0.000e+00; resume_max_abs=0.000e+00; worse=full; top1_mismatch=0; rope_inv_freq_dtype=float32",
+      "notes": "torch.save 字节数=8822981049；权重最大绝对误差=0.000e+00；全前向最大绝对误差=0.000e+00；续跑最大绝对误差=0.000e+00；较差者=全前向；top1 不一致数=0；RoPE inv_freq 类型=float32",
       "top1_mismatch": 0
     }
   ],
-  "deviations": "The default base environment has torch 2.13.0+cu130, which refuses to initialize on driver 570.133.20 (reported driver CUDA 12.8). Measurements used the existing relay-opd environment: Python 3.12.15, torch 2.10.0+cu128, transformers 4.57.6. Only cuda:0 was requested. FP32 eager runs on that GPU when more than 20 GiB is free, and on CPU otherwise; BF16 is skipped below 9 GiB free. This run used fp32 on cuda:0. Multi-GPU restore was not run. The gradient and single SGD resume check train only the shared loop-block parameters; this is not a training experiment. DynamicCache.reset() zeroes a DynamicLayer but keeps its sequence axis, so the wrapper clears slots by dropping tensors. K=3 was checked on length 2 for the 60-call schedule and cache alignment, not on the full length matrix. The 16-token thinking sample is a generate() smoke, not an alignment or quality result. No speedup is claimed from the smoke timings. Same-shape K=1 comparisons use the repeat tolerance. Prefill, decode, chunk, and padding comparisons use the cache tolerance, 10 times the original model's own incremental or chunk error. Save/load copies the source model's fp32 RoPE inv_freq buffer after the dtype cast. from_pretrained leaves that non-persistent buffer in fp32; casting it to bf16, or recomputing the formula on CUDA, changes positions even when every weight matches.",
-  "artifacts": "Weight shards were not copied into the repository. The bf16 state_dict written for the save/load test was deleted after reload. Per-case numbers are in the JSON file beside this report.",
-  "recommendation": "K=1 matches the original model and K=2 cache matches the no-cache reference on the tested shapes. FP32 eager shared gradients match the sum of two untied passes. Ready for coordinator review. EXP-001 should wait for that review.",
-  "attention_backends": "fp32 eager on cuda:0; bf16 sdpa on cuda:0",
+  "deviations": "默认 base 环境是 torch 2.13.0+cu130，它在驱动 570.133.20（驱动报告 CUDA 12.8）上拒绝初始化。测量使用已有的 relay-opd 环境：Python 3.12.15、torch 2.10.0+cu128、transformers 4.57.6。只申请了 cuda:0。空闲显存超过 20 GiB 时，FP32 eager 在该 GPU 上运行，否则在 CPU 上运行；空闲显存低于 9 GiB 时跳过 BF16。本次 fp32 在 cuda:0 上运行。没有做多卡恢复。梯度和单步 SGD 恢复只更新共享循环块参数，这不是训练实验。DynamicCache.reset() 会把 DynamicLayer 置零，但保留序列轴，因此包装器通过丢弃张量来清空槽。K=3 只在长度 2 上检查了 60 次调用的调度和缓存对齐，没有覆盖全部长度。16 个 token 的 thinking 样本是 generate() 冒烟，不是对齐或质量结果。冒烟计时不声称加速。同形状的 K=1 比较使用重复运行容差。预填充、解码、分块和填充比较使用缓存容差，即原模型自身增量或分块误差的 10 倍。保存与加载在数据类型转换之后，复制源模型的 fp32 RoPE inv_freq 缓冲。from_pretrained 让这个非持久缓冲保持 fp32；把它转成 bf16，或在 CUDA 上重算公式，即使每个权重都一致，位置也会变化。",
+  "artifacts": "权重分片没有复制进仓库。保存与加载测试写出的 bf16 state_dict 在重新加载后已删除。各用例数字在本报告旁边的 JSON 文件中。",
+  "recommendation": "在已测形状上，K=1 与原模型一致，K=2 缓存与无缓存参考一致。FP32 eager 的共享梯度等于两个不共享轮次之和。可以交给协调端审阅。EXP-001 应等这次审阅结束后再开始。",
+  "attention_backends": "cuda:0 上的 fp32 eager，以及 cuda:0 上的 bf16 SDPA",
   "environment": {
     "python": "3.12.15 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:20:25) [GCC 14.3.0]",
     "platform": "Linux-5.15.0-124-generic-x86_64-with-glibc2.31",
