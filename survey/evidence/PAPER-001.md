@@ -25,8 +25,28 @@ Training regime is one of: from scratch, continued training of a pretrained mode
 
 - Citation: Nikunj Saunshi, Nishanth Dikkala, Zhiyuan Li, Sanjiv Kumar, Sashank J. Reddi. arXiv:2502.17416. HTML checked at https://arxiv.org/html/2502.17416
 - Regime: from scratch. Section 3 trains looped models with causal language modeling. Section 3.1 and Appendix A.2: a 24-layer 1B model and smaller looped variants are pretrained on 250B tokens of the Pile. This is not a frozen-checkpoint wrapper.
-- Claim located in the paper: Section 1 says a k-layer transformer looped L times nearly matches a kL-layer non-looped model on addition, p-hop induction, and math problems, and beats a k-layer model. Section 2 reports those synthetic comparisons. Section 3 says the looped models have worse perplexity but an inductive bias toward reasoning benchmarks. Downstream numbers are in Table 3, with per-group tables in Appendix A.3 (Tables 5–8).
-- Not claimed here: the cells of Table 3 were not re-copied.
+- Claim located in the paper: Section 1 says a k-layer transformer looped L times nearly matches a kL-layer non-looped model on addition, p-hop induction, and math problems, and beats a k-layer model. Section 2 reports those synthetic comparisons. Section 3 says the looped models have worse perplexity but an inductive bias toward reasoning benchmarks.
+- Table 3, Section 3.1, was read from the HTML. Models are trained on the Pile. The column printed as "Params / FLOPs" uses the paper's `(k ⊗ L)` notation; the HTML text is of the form `12x / 24x`. The caption says Loop rows are the iso-flop models `(k ⊗ 24/k)` and Base rows are the iso-param models `(k ⊗ 1)`. The % Gap is Equation 1, the fraction of the iso-param-to-iso-flop gap covered by the looped model. Task averages are closed-book QA (4), open-book QA (5), math word problems (6), all 15 tasks, and reasoning primitives (4). Perplexity is validation, lower better; the other columns are higher better.
+
+  | Setting | Params / FLOPs | Perplexity | Closed-book | Open-book | Math word | All 15 | Reasoning |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | 24-layer baseline | 24x / 24x | 7.40 | 11.2 | 33.9 | 29.3 | 26.0 | 47.5 |
+  | 12-layer base | 12x / 12x | 8.16 | 8.2 | 26.9 | 26.7 | 21.8 | 35.7 |
+  | 12-layer loop | 12x / 24x | 7.90 | 9.3 | 30.8 | 34.3 | 26.5 | 51.2 |
+  | 12-layer % gap |  | 34% | 37% | 56% | 282% | 110% | 131% |
+  | 12-layer middle loop | 12x / 24x | 7.81 | 11.0 | 32.3 | 28.3 | 25.0 | 56.5 |
+  | middle-loop % gap |  | 46% | 94% | 78% | 62% | 95% | 176% |
+  | 8-layer base | 8x / 8x | 8.75 | 6.3 | 22.7 | 17.1 | 16.1 | 33.0 |
+  | 8-layer loop | 8x / 24x | 8.19 | 8.5 | 30.8 | 28.4 | 23.9 | 55.3 |
+  | 8-layer % gap |  | 41% | 44% | 72% | 92% | 78% | 153% |
+  | 6-layer base | 6x / 6x | 9.25 | 4.0 | 19.3 | 17.7 | 14.6 | 24.1 |
+  | 6-layer loop | 6x / 24x | 8.42 | 8.2 | 28.7 | 29.8 | 23.7 | 56.1 |
+  | 6-layer % gap |  | 44% | 58% | 64% | 104% | 80% | 136% |
+  | 4-layer base | 4x / 4x | 10.12 | 1.8 | 13.8 | 9.7 | 9.0 | 19.4 |
+  | 4-layer loop | 4x / 24x | 8.79 | 6.7 | 26.2 | 24.8 | 20.4 | 56.9 |
+  | 4-layer % gap |  | 48% | 52% | 61% | 77% | 67% | 133% |
+
+  The caption's own summary matches these cells: looped models are worse on perplexity and closed-book QA, while the covered gap is larger on open-book QA and math word problems. On reasoning primitives the looped models are above the 24-layer baseline for every k in this table. Appendix A.3, Tables 5–8, break the same models out by task and were not re-copied.
 
 ## 3. Scaling up Test-Time Compute with Latent Reasoning
 
@@ -108,5 +128,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Saunshi et al. Table 3; Geiping et al. Tables 1–5; McLeish et al. GSM8K and MATH curves; Shapiro Tables 5–7. Chen et al. Table 3 is now transcribed. Appendix D, Table 6 of that paper is still unread.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 1–5; McLeish et al. GSM8K and MATH curves; Shapiro Tables 5–7; Saunshi et al. Appendix A.3 Tables 5–8; Chen et al. Appendix D Table 6. Saunshi et al. Table 3 and Chen et al. Table 3 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
