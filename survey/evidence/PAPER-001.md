@@ -77,14 +77,24 @@ Training regime is one of: from scratch, continued training of a pretrained mode
 - Page title, from the HTML metadata: "Toward Generalized Coding with Our First Loop Transformer".
 - The HTML shell is 1997 bytes and has an empty `<div id="root">`. The article text is in the script `https://z.ai/blog/assets/glm-5.4-BMkt6-kI.js`, fetched on 2026-12-02. The notes below are from that script. There is no PDF and no numbered section or table in the text. One comparison is an image, so its numeric cells were not read.
 - Regime: continued training, not from scratch and not zero-training. The page says looped models trained from scratch still lag unshared models at the same pre-training budget, so GLM-5.4 adapts an already pre-trained base model through continued training.
-- Architecture, in the page's own words:
-  - "GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations."
-  - A weight-shared group of layers runs for multiple iterations. Each ordinary layer still runs once in a standard Transformer.
-  - Gated progressive updates: directly overwriting hidden states blows up activation norms. Independent per-token gates write candidate updates back into the residual stream. The page says the first pass writes conservatively and the second pass opens the gates.
-  - Hybrid KV cache: a full KV cache per iteration is called the naive implementation. The second loop reuses the sparse KV selected in the first pass and keeps its own newly generated KV inside a sliding window. The page says an extra loop then costs one sliding window rather than a full context cache.
-  - Sparse attention index reuse: the second loop reuses the first loop's indexer indices. The page says this added no indexing overhead and performed nearly identically to recomputing the indices.
-- Scale statements that are prose, not a transcribed table: the loop was checked on 1B, 4B, 30B, and 750B base models. A 30B iso-parameter comparison used the same architecture as the 750B base, the same parameter count, and about 10% more total training compute. The caption under that comparison says it was evaluated on the 30B model after "200K long-context SFT", with thinking mode enabled. This note does not reinterpret "200K" as 200K training steps. The page also says that on GPQA-Diamond and MMLU-Pro, average output length drops by 10–14%. The accuracy deltas for that 30B comparison are in an image and are not copied here.
-- What this page does not support: it does not say that an unmodified Qwen3-4B with a plain second pass, separate KV slots, and no gates is a GLM-5.4 reproduction. The gates, the shared-plus-sliding-window KV, and the reused sparse indices are extra machinery. EXP-000 does not include them.
+- Architecture, from the page text and the architecture image `image.png`:
+  - The text says GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations.
+  - The image labels three regions. Prelude is L1–26. The loop block is L27–54, 28 layers, shared across pass 1 and pass 2. Coda is L55–78, 24 layers. That is not the 12/12/12 split used for Qwen3-4B in EXP-000.
+  - The drawn update is a damped gate, not a plain overwrite: pass 1 uses `x1 = x0 + β1 (h1 − x0)`, and pass 2 uses `x2 = x1 + β2 (h2 − x1)`. Each gate is a linear layer plus a sigmoid on an RMSNorm of the state. The text says the first pass writes conservatively and the second pass opens the gate.
+  - Pass 2 does not run its own indexer. It reuses the pass-1 top-k indices. The image labels `k = 2048` on the per-layer cache. The text says this added no indexing overhead and performed nearly identically to recomputing the indices.
+  - The image shows a two-bank cache for pass 2: the pass-1 sparse prefix, plus a pass-2 local sliding window of 128 tokens. The text says an extra loop then costs one sliding window rather than a full context cache. EXP-000 instead keeps a separate full KV slot per loop iteration and does not share or window it.
+- The 30B comparison image was read on 2026-12-02. The page says this is an iso-parameter comparison against the same architecture as the 750B base, with about 10% more total training compute, evaluated after "200K long-context SFT" with thinking mode enabled. This note does not reinterpret "200K" as 200K training steps. The image cells are:
+
+  | Benchmark | Baseline | + Loop | Improvement | Avg. length change |
+  |---|---:|---:|---:|---|
+  | AIME25 | 19.17 | 30.42 | 11.3 | −635 tokens (−2%) |
+  | GPQA-Diamond | 47.58 | 56.26 | 8.7 | −2,473 tokens (−11.7%) |
+  | AA-LCR | 40.33 | 47.67 | 7.3 | −539 tokens (−9.7%) |
+  | MMLU-Pro | 71.65 | 75.05 | 3.4 | −863 tokens (−14.9%) |
+  | IFBench | 50.20 | 53.47 | 3.3 | −763 tokens (−13.0%) |
+
+  The prose also says that on GPQA-Diamond and MMLU-Pro the average output length drops by 10–14%. The table rows for those two benchmarks are inside that range. These numbers are for that 30B continued-training comparison, not for the frozen Qwen3-4B checkpoint in EXP-000.
+- What this page does not support: an unmodified Qwen3-4B with a plain second pass and separate full KV slots is not a GLM-5.4 reproduction. The gates, the 128-token local window, the top-k index reuse, and the continued training are extra machinery. EXP-000 does not include them.
 
 ## What is safe to carry into EXP-001
 
@@ -99,5 +109,4 @@ These distinctions are supported by the sources above:
 ## Open checks
 
 - Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Saunshi et al. Table 3; Geiping et al. Tables 1–5; McLeish et al. GSM8K and MATH curves; Chen et al. Table 3 beyond the abstract's Qwen3-4B-Instruct MMLU-Pro sentence; Shapiro Tables 5–7.
-- The GLM-5.4 30B comparison graphic. Its accuracy numbers are not in the script text.
-- Issue 8 stays `status:running` until those cells are read or explicitly waived.
+- Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
