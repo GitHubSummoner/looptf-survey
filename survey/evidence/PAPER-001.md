@@ -447,3 +447,12 @@ These distinctions are supported by the sources above:
 - Universal Transformer Tables 1–7 and the McLeish GSM8K and MATH cells printed in Table 1 and Appendix Tables 3–6 are now transcribed. Saunshi et al. Table 3 and Appendix Tables 5–8, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 were already transcribed.
 - The McLeish training-step curves in Figures 5, 6, and 20–43 remain image-only. Their intermediate coordinates are not a table in the HTML and were not estimated from the figure.
 - The listed table cells are ready for review. EXP-000 is still `status:review`, so EXP-001 has not been started.
+
+## 训练与评测配置补充（A 端，2026-12-02）
+
+以下为 A 端在 EXP-007 修订时从原文读取的内容，用于说明训练方案的选择依据。数字均来自原文，未经二次核对的地方已注明。
+
+- McLeish 等，arXiv:2511.07384，第 4.4 节：只用数学数据训练会略微损害 HellaSwag、ARC、OpenBookQA 等非推理评测；因此使用 FineWeb-Edu、Nemotron-Pretraining-SFT-v1-General、Nemotron-Pretraining-SFT-v1-Math 三者等量混合，并去掉由强化学习训练的推理模型生成的样本以及 user–assistant 标签。直接用混合数据训练（单阶段）时，循环模型的最终结果比非循环对照更差；先只用 FineWeb-Edu 训练一段“恢复期”再用混合数据（两阶段），循环模型在 ARC-Challenge 上提高约 6 个百分点。文中该节的 token 数在 A 端读取的副本中缺失，未记录。
+- 同文附录表 3（TinyLlama 4,8,4，训练循环次数 4，单阶段）：推理时循环 1 次 GSM8K 为 25.6、MATH 为 8.8；循环 2 次为 44.1、13.8；循环 4 次为 51.2、14.5；循环 32 次为 52.0、14.5。
+- Geiping 等，arXiv:2502.05171，第 4.1 节：数据混合“明显偏向代码和数学推理数据，只保留希望刚好够用的通用网页文本”，并直接把指令数据混入预训练数据；作者说明受算力限制没有对该混合做消融。主模型训练约 795B token，非循环对照训练 180B token。
+- Ouro，arXiv:2510.25741，第 4.2 节表 4 与 4.3 节：数据为 Nemotron-CC 73.4%、MAP-CC 13.0%、Ultra-FineWeb-zh 2.0%、OpenCoder-pretrain 7.5%、MegaMath-web 4.1%；分五个阶段，训练循环次数在第一阶段前期为 8，之后降为 4；作者指出循环结构比同参数量的普通 Transformer 需要更小的学习率，且未做完整的学习率扫描。
