@@ -12,7 +12,7 @@
 
 ## 实时协调通道
 
-详细进展、异常和需要讨论的问题发到 [协调通道 Issue #12](https://github.com/GitHubSummoner/looptf-survey/issues/12)，不要只等最终报告。规则见 [communication.md](communication.md)。需要协调端回复时使用 `[NEEDS-REVIEW]`，需要用户决定时使用 `[NEEDS-USER]`。协调端只在用户发起同步时读取，没有回复不等于同意。
+详细进展、异常和需要讨论的问题发到 [协调通道 Issue #12](https://github.com/GitHubSummoner/looptf-survey/issues/12)，不要只等最终报告。规则见 [communication.md](communication.md)。需要协调端回复时使用 `[NEEDS-REVIEW]`，需要用户决定时使用 `[NEEDS-USER]`。A 端（协调端）负责审阅、决定实验是否通过、合并 PR，并在用户发起同步时读取和回复；没有回复不等于同意。B 端提交 PR 后不自行合并，可继续不依赖审阅的工作。分工见 communication.md。
 
 ## 双地交接
 

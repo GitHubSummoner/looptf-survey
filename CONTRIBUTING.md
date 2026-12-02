@@ -33,4 +33,4 @@ External agents work on their own server and submit individual reports through a
 - interpretation;
 - proposed next experiment.
 
-The local coordinator reviews reports, updates `board/experiment-plan.md`, and records the decision in the board.
+The A-side coordinator reviews reports, merges accepted pull requests, updates `board/experiment-plan.md`, and records the decision on the board and in the coordination channel (issue #12). The B-side executor submits reports and pull requests but does not merge its own pull requests.
