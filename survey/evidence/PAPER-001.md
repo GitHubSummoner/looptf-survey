@@ -64,7 +64,27 @@ Training regime is one of: from scratch, continued training of a pretrained mode
   | Ours, r=32 | 0.8T | 69.91 | 38.23 | 65.21 | 31.38 | 38.80 | 76.22 | 93.50 | 59.43 | 34.80/42.08 |
   | Ours, r=1 | 0.8T | 34.89 | 24.06 | 29.34 | 23.60 | 26.80 | 55.33 | 47.10 | 49.41 | 0.00/0.00 |
 
-  At the same 0.18T tokens, r=32 beats the fixed-depth baseline on every column in this table, and r=1 is worse on all of them except WinoGrande. Tables 1–3 and 5, and Figure 6, were not re-copied.
+  At the same 0.18T tokens, r=32 beats the fixed-depth baseline on every column in this table, and r=1 is worse on all of them except WinoGrande.
+- Table 1, Section 4, was read from the HTML. It is zero-shot lm-eval-harness accuracy for the trained recurrent model against other open-source models. The caption says normalized accuracy is reported when the harness provides it. The r=32 row matches Table 4's 0.8T r=32 row on the eight shared columns. Among the four "Ours" rows, r=32 is highest on every column except SciQ, where r=16 is 93.90 and r=32 is 93.50. These rows are the from-scratch 3.5B model, not a frozen Qwen3-4B checkpoint.
+
+  | Model | Param | Tokens | ARC-E | ARC-C | HellaSwag | MMLU | OBQA | PiQA | SciQ | WinoGrande |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+  | random |  |  | 25.0 | 25.0 | 25.0 | 25.0 | 25.0 | 50.0 | 25.0 | 50.0 |
+  | Amber | 7B | 1.2T | 65.70 | 37.20 | 72.54 | 26.77 | 41.00 | 78.73 | 88.50 | 63.22 |
+  | Pythia-2.8b | 2.8B | 0.3T | 58.00 | 32.51 | 59.17 | 25.05 | 35.40 | 73.29 | 83.60 | 57.85 |
+  | Pythia-6.9b | 6.9B | 0.3T | 60.48 | 34.64 | 63.32 | 25.74 | 37.20 | 75.79 | 82.90 | 61.40 |
+  | Pythia-12b | 12B | 0.3T | 63.22 | 34.64 | 66.72 | 24.01 | 35.40 | 75.84 | 84.40 | 63.06 |
+  | OLMo-1B | 1B | 3T | 57.28 | 30.72 | 63.00 | 24.33 | 36.40 | 75.24 | 78.70 | 59.19 |
+  | OLMo-7B | 7B | 2.5T | 68.81 | 40.27 | 75.52 | 28.39 | 42.20 | 80.03 | 88.50 | 67.09 |
+  | OLMo-7B-0424 | 7B | 2.05T | 75.13 | 45.05 | 77.24 | 47.46 | 41.60 | 80.09 | 96.00 | 68.19 |
+  | OLMo-7B-0724 | 7B | 2.75T | 74.28 | 43.43 | 77.76 | 50.18 | 41.60 | 80.69 | 95.70 | 67.17 |
+  | OLMo-2-1124 | 7B | 4T | 82.79 | 57.42 | 80.50 | 60.56 | 46.20 | 81.18 | 96.40 | 74.74 |
+  | Ours, r=4 | 3.5B | 0.8T | 49.07 | 27.99 | 43.46 | 23.39 | 28.20 | 64.96 | 80.00 | 55.24 |
+  | Ours, r=8 | 3.5B | 0.8T | 65.11 | 35.15 | 58.54 | 25.29 | 35.40 | 73.45 | 92.10 | 55.64 |
+  | Ours, r=16 | 3.5B | 0.8T | 69.49 | 37.71 | 64.67 | 31.25 | 37.60 | 75.79 | 93.90 | 57.77 |
+  | Ours, r=32 | 3.5B | 0.8T | 69.91 | 38.23 | 65.21 | 31.38 | 38.80 | 76.22 | 93.50 | 59.43 |
+
+  Tables 2, 3, and 5, and Figure 6, were not re-copied.
 
 ## 4. Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence
 
@@ -185,5 +205,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 1–3 and 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Table 4, and Shapiro Tables 5–7 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 2, 3, and 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1 and 4, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
