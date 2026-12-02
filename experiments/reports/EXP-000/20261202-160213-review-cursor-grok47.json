@@ -1,0 +1,792 @@
+{
+  "agent": "cursor-grok-4.7",
+  "date": "2026-12-02 16:02:13 +0800",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "backend": "bf16 sdpa and fp32 eager on cuda:0",
+  "rows": [
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 802.2282104492188,
+        "value": 0.0
+      },
+      "name": "bf16 original cache vs full L=1 chunks=[1]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 547.2313842773438,
+        "value": 0.0
+      },
+      "name": "bf16 K=2 cache vs full L=1 chunks=[1]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.09375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 9.477773666381836,
+        "denom": 1779.540283203125,
+        "value": 0.005325967473645551
+      },
+      "name": "bf16 original cache vs full L=2 chunks=[2]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.09375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 7.987610340118408,
+        "denom": 1655.0418701171875,
+        "value": 0.004826228559131761
+      },
+      "name": "bf16 K=2 cache vs full L=2 chunks=[2]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 12.173139572143555,
+        "denom": 1779.540283203125,
+        "value": 0.0068406091657741116
+      },
+      "name": "bf16 original cache vs full L=2 chunks=[1, 1]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.140625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 13.219560623168945,
+        "denom": 1655.0418701171875,
+        "value": 0.00798744784760818
+      },
+      "name": "bf16 K=2 cache vs full L=2 chunks=[1, 1]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.1875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 13.525157928466797,
+        "denom": 1655.0418701171875,
+        "value": 0.008172094115968878
+      },
+      "name": "bf16 K=2 exchanged-KV cache vs full L=2 chunks=[1, 1]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.296875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 57.9388542175293,
+        "denom": 4861.953125,
+        "value": 0.011916785852913647
+      },
+      "name": "bf16 original cache vs full L=17 chunks=[17]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.25,
+      "rel_l2": {
+        "defined": true,
+        "numer": 64.12346649169922,
+        "denom": 4773.25634765625,
+        "value": 0.013433903780002289
+      },
+      "name": "bf16 K=2 cache vs full L=17 chunks=[17]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.2880859375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 67.66427612304688,
+        "denom": 4861.953125,
+        "value": 0.01391709759090836
+      },
+      "name": "bf16 original cache vs full L=17 chunks=[1, 16]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.36328125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 72.50442504882812,
+        "denom": 4773.25634765625,
+        "value": 0.015189719505517242
+      },
+      "name": "bf16 K=2 cache vs full L=17 chunks=[1, 16]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.421875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 92.06605529785156,
+        "denom": 4773.25634765625,
+        "value": 0.019287892497761524
+      },
+      "name": "bf16 K=2 exchanged-KV cache vs full L=17 chunks=[1, 16]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.46875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 66.19893646240234,
+        "denom": 4861.953125,
+        "value": 0.013615708494187168
+      },
+      "name": "bf16 original cache vs full L=17 chunks=[8, 9]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.25,
+      "rel_l2": {
+        "defined": true,
+        "numer": 53.86449432373047,
+        "denom": 4773.25634765625,
+        "value": 0.011284643103272434
+      },
+      "name": "bf16 K=2 cache vs full L=17 chunks=[8, 9]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 1.359375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 249.6861114501953,
+        "denom": 4773.25634765625,
+        "value": 0.052309386562235535
+      },
+      "name": "bf16 K=2 exchanged-KV cache vs full L=17 chunks=[8, 9]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.4375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 163.44773864746094,
+        "denom": 11161.05078125,
+        "value": 0.014644475851865566
+      },
+      "name": "bf16 original cache vs full L=128 chunks=[128]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.4375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 150.71881103515625,
+        "denom": 9535.29296875,
+        "value": 0.01580641638690146
+      },
+      "name": "bf16 K=2 cache vs full L=128 chunks=[128]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 180.9184112548828,
+        "denom": 11161.05078125,
+        "value": 0.016209800922939673
+      },
+      "name": "bf16 original cache vs full L=128 chunks=[1, 127]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 162.2461700439453,
+        "denom": 9535.29296875,
+        "value": 0.017015331419356954
+      },
+      "name": "bf16 K=2 cache vs full L=128 chunks=[1, 127]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 166.5709991455078,
+        "denom": 9535.29296875,
+        "value": 0.01746889158953067
+      },
+      "name": "bf16 K=2 exchanged-KV cache vs full L=128 chunks=[1, 127]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 172.88291931152344,
+        "denom": 11161.05078125,
+        "value": 0.01548984255155957
+      },
+      "name": "bf16 original cache vs full L=128 chunks=[64, 64]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.9375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 211.4156036376953,
+        "denom": 9535.29296875,
+        "value": 0.022171904348462845
+      },
+      "name": "bf16 K=2 cache vs full L=128 chunks=[64, 64]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 2.5,
+      "rel_l2": {
+        "defined": true,
+        "numer": 981.7401733398438,
+        "denom": 9535.29296875,
+        "value": 0.10295857469270207
+      },
+      "name": "bf16 K=2 exchanged-KV cache vs full L=128 chunks=[64, 64]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.8125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 232.9403839111328,
+        "denom": 11161.05078125,
+        "value": 0.020870829142938842
+      },
+      "name": "bf16 original cache vs full L=128 chunks=[7, 13, 108]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 188.5594482421875,
+        "denom": 9535.29296875,
+        "value": 0.019774898250127508
+      },
+      "name": "bf16 K=2 cache vs full L=128 chunks=[7, 13, 108]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 1.71875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 500.66802978515625,
+        "denom": 9535.29296875,
+        "value": 0.052506832398961915
+      },
+      "name": "bf16 K=2 exchanged-KV cache vs full L=128 chunks=[7, 13, 108]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.771484375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 145.4346466064453,
+        "denom": 7302.37255859375,
+        "value": 0.019916081443323717
+      },
+      "name": "bf16 K=2 unpadded batch=2 cache vs full L=17",
+      "notes": "two equal lengths, no padding"
+    },
+    {
+      "name": "bf16 K=2 right-pad [17, 2] same-shape cache vs no-cache",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4520.5068359375,
+        "value": 0.0
+      },
+      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+    },
+    {
+      "name": "bf16 K=2 right-pad [17, 2] chunked cache vs no-cache",
+      "max_abs": 0.25,
+      "rel_l2": {
+        "defined": true,
+        "numer": 61.84181213378906,
+        "denom": 4520.5068359375,
+        "value": 0.013680282848408479
+      },
+      "notes": "chunks=[8, 9]; valid positions only; this split changes the kernel shape"
+    },
+    {
+      "name": "bf16 K=2 right-pad [17, 2] dropped-mask vs masked",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4520.5068359375,
+        "value": 0.0
+      },
+      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+    },
+    {
+      "name": "bf16 K=2 left-pad [17, 2] same-shape cache vs no-cache",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4520.5068359375,
+        "value": 0.0
+      },
+      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+    },
+    {
+      "name": "bf16 K=2 left-pad [17, 2] chunked cache vs no-cache",
+      "max_abs": 0.28125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 61.84181213378906,
+        "denom": 4520.5068359375,
+        "value": 0.013680282848408479
+      },
+      "notes": "chunks=[8, 9]; valid positions only; this split changes the kernel shape"
+    },
+    {
+      "name": "bf16 K=2 left-pad [17, 2] dropped-mask vs masked",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4520.5068359375,
+        "value": 0.0
+      },
+      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+    },
+    {
+      "name": "bf16 K=2 right-pad [128, 17] same-shape cache vs no-cache",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11194.7236328125,
+        "value": 0.0
+      },
+      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+    },
+    {
+      "name": "bf16 K=2 right-pad [128, 17] chunked cache vs no-cache",
+      "max_abs": 0.31640625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 139.74142456054688,
+        "denom": 11194.7236328125,
+        "value": 0.012482793603850587
+      },
+      "notes": "chunks=[64, 64]; valid positions only; this split changes the kernel shape"
+    },
+    {
+      "name": "bf16 K=2 right-pad [128, 17] dropped-mask vs masked",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11194.7236328125,
+        "value": 0.0
+      },
+      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+    },
+    {
+      "name": "bf16 K=2 left-pad [128, 17] same-shape cache vs no-cache",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11194.7236328125,
+        "value": 0.0
+      },
+      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+    },
+    {
+      "name": "bf16 K=2 left-pad [128, 17] chunked cache vs no-cache",
+      "max_abs": 0.3359375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 139.74142456054688,
+        "denom": 11194.7236328125,
+        "value": 0.012482793603850587
+      },
+      "notes": "chunks=[64, 64]; valid positions only; this split changes the kernel shape"
+    },
+    {
+      "name": "bf16 K=2 left-pad [128, 17] dropped-mask vs masked",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11194.7236328125,
+        "value": 0.0
+      },
+      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+    },
+    {
+      "name": "bf16 K=2 right-pad [1, 2] same-shape cache vs no-cache",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 511.15411376953125,
+        "value": 0.0
+      },
+      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+    },
+    {
+      "name": "bf16 K=2 right-pad [1, 2] chunked cache vs no-cache",
+      "max_abs": 0.46875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 32.22901916503906,
+        "denom": 511.15411376953125,
+        "value": 0.0630514717515713
+      },
+      "notes": "chunks=[1, 1]; valid positions only; this split changes the kernel shape"
+    },
+    {
+      "name": "bf16 K=2 right-pad [1, 2] dropped-mask vs masked",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 511.15411376953125,
+        "value": 0.0
+      },
+      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+    },
+    {
+      "name": "bf16 K=2 left-pad [1, 2] same-shape cache vs no-cache",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 511.15411376953125,
+        "value": 0.0
+      },
+      "notes": "one full prefill of the same padded tensor; expected near 0 because the kernel shape matches"
+    },
+    {
+      "name": "bf16 K=2 left-pad [1, 2] chunked cache vs no-cache",
+      "max_abs": 0.46875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 32.22901916503906,
+        "denom": 511.15411376953125,
+        "value": 0.0630514717515713
+      },
+      "notes": "chunks=[1, 1]; valid positions only; this split changes the kernel shape"
+    },
+    {
+      "name": "bf16 K=2 left-pad [1, 2] dropped-mask vs masked",
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 511.15411376953125,
+        "value": 0.0
+      },
+      "notes": "not a padding control: with position ids and no attention mask, the backend rebuilds a packed mask, so this zero does not show that padding is ignored"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 759.2604370117188,
+        "value": 0.0
+      },
+      "name": "fp32 original cache vs full L=1 chunks=[1]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 544.7056274414062,
+        "value": 0.0
+      },
+      "name": "fp32 K=2 cache vs full L=1 chunks=[1]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 1769.677978515625,
+        "value": 0.0
+      },
+      "name": "fp32 original cache vs full L=2 chunks=[2]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 1659.945068359375,
+        "value": 0.0
+      },
+      "name": "fp32 K=2 cache vs full L=2 chunks=[2]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 1.239776611328125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0016087047988548875,
+        "denom": 1769.677978515625,
+        "value": 9.090381517908931e-07
+      },
+      "name": "fp32 original cache vs full L=2 chunks=[1, 1]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 1.049041748046875e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0012206814717501402,
+        "denom": 1659.945068359375,
+        "value": 7.353746187255547e-07
+      },
+      "name": "fp32 K=2 cache vs full L=2 chunks=[1, 1]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.04680180549621582,
+      "rel_l2": {
+        "defined": true,
+        "numer": 5.513378143310547,
+        "denom": 1659.945068359375,
+        "value": 0.00332142204486306
+      },
+      "name": "fp32 K=2 exchanged-KV cache vs full L=2 chunks=[1, 1]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4848.4208984375,
+        "value": 0.0
+      },
+      "name": "fp32 original cache vs full L=17 chunks=[17]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4774.5966796875,
+        "value": 0.0
+      },
+      "name": "fp32 K=2 cache vs full L=17 chunks=[17]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 6.103515625e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.00890064612030983,
+        "denom": 4848.4208984375,
+        "value": 1.8357824757290028e-06
+      },
+      "name": "fp32 original cache vs full L=17 chunks=[1, 16]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 4.863739013671875e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.008220410905778408,
+        "denom": 4774.5966796875,
+        "value": 1.7216974453047285e-06
+      },
+      "name": "fp32 K=2 cache vs full L=17 chunks=[1, 16]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.09288954734802246,
+      "rel_l2": {
+        "defined": true,
+        "numer": 16.525972366333008,
+        "denom": 4774.5966796875,
+        "value": 0.0034612289738815472
+      },
+      "name": "fp32 K=2 exchanged-KV cache vs full L=17 chunks=[1, 16]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 5.2928924560546875e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.008318697102367878,
+        "denom": 4848.4208984375,
+        "value": 1.715753907637999e-06
+      },
+      "name": "fp32 original cache vs full L=17 chunks=[8, 9]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 4.9591064453125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.008266625925898552,
+        "denom": 4774.5966796875,
+        "value": 1.7313768011164468e-06
+      },
+      "name": "fp32 K=2 cache vs full L=17 chunks=[8, 9]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 1.3285531997680664,
+      "rel_l2": {
+        "defined": true,
+        "numer": 237.50381469726562,
+        "denom": 4774.5966796875,
+        "value": 0.04974322034522304
+      },
+      "name": "fp32 K=2 exchanged-KV cache vs full L=17 chunks=[8, 9]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11160.841796875,
+        "value": 0.0
+      },
+      "name": "fp32 original cache vs full L=128 chunks=[128]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 9530.4619140625,
+        "value": 0.0
+      },
+      "name": "fp32 K=2 cache vs full L=128 chunks=[128]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 6.389617919921875e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.018339822068810463,
+        "denom": 11160.841796875,
+        "value": 1.6432292834708538e-06
+      },
+      "name": "fp32 original cache vs full L=128 chunks=[1, 127]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 0.00011348724365234375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.021508734673261642,
+        "denom": 9530.4619140625,
+        "value": 2.2568407352349646e-06
+      },
+      "name": "fp32 K=2 cache vs full L=128 chunks=[1, 127]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 0.10307908058166504,
+      "rel_l2": {
+        "defined": true,
+        "numer": 30.05249786376953,
+        "denom": 9530.4619140625,
+        "value": 0.003153309685800865
+      },
+      "name": "fp32 K=2 exchanged-KV cache vs full L=128 chunks=[1, 127]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 7.343292236328125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.023224886506795883,
+        "denom": 11160.841796875,
+        "value": 2.0809260564287163e-06
+      },
+      "name": "fp32 original cache vs full L=128 chunks=[64, 64]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 6.580352783203125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.021771252155303955,
+        "denom": 9530.4619140625,
+        "value": 2.2843858305734144e-06
+      },
+      "name": "fp32 K=2 cache vs full L=128 chunks=[64, 64]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 2.5618491172790527,
+      "rel_l2": {
+        "defined": true,
+        "numer": 964.6384887695312,
+        "denom": 9530.4619140625,
+        "value": 0.10121634160734397
+      },
+      "name": "fp32 K=2 exchanged-KV cache vs full L=128 chunks=[64, 64]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    },
+    {
+      "max_abs": 0.00010013580322265625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.025866294279694557,
+        "denom": 11160.841796875,
+        "value": 2.317593488955021e-06
+      },
+      "name": "fp32 original cache vs full L=128 chunks=[7, 13, 108]",
+      "notes": "no loop; same tokens and backend"
+    },
+    {
+      "max_abs": 7.390975952148438e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.022074701264500618,
+        "denom": 9530.4619140625,
+        "value": 2.3162257468264674e-06
+      },
+      "name": "fp32 K=2 cache vs full L=128 chunks=[7, 13, 108]",
+      "notes": "loop slots in execution order"
+    },
+    {
+      "max_abs": 1.7916975021362305,
+      "rel_l2": {
+        "defined": true,
+        "numer": 482.748779296875,
+        "denom": 9530.4619140625,
+        "value": 0.050653240488224796
+      },
+      "name": "fp32 K=2 exchanged-KV cache vs full L=128 chunks=[7, 13, 108]",
+      "notes": "negative control: after the first chunk, swap stored loop-iteration KV"
+    }
+  ],
+  "tokenizer_checked": true,
+  "deviations": "Only cuda:0 was used. The negative control swaps already-written loop KV after the first chunk. A one-token prefix swap is visible in FP32 and is not visible above the BF16 SDPA gap. Omitting the attention mask is not an independent padding control, because position ids still induce a packed mask. Chunked padding is the comparison that changes the kernel shape.",
+  "recommendation": "Do not accept the K=2 cache path on the BF16 10x tolerance. On FP32 the KV exchange is 4.7e-2 to 2.56, against a correct cache error near 1e-4. On BF16 a one-token-prefix exchange stays inside the original model's own cache-versus-full gap, and the correct K=2 error is about that same gap rather than a separate larger bug. The padded same-shape zero is one full prefill of one rectangle. Chunked padding is nonzero."
+}
