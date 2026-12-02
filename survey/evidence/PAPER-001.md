@@ -82,8 +82,45 @@ Training regime is one of: from scratch, continued training of a pretrained mode
 - Regime: zero-training retrofit. The abstract says a wrapper loops a contiguous mid-stack block of a frozen checkpoint with no fine-tuning, no continued training, and no architectural change to the checkpoint.
 - Method: Section 2 and Figure 1. The paper treats a pre-norm block as one forward-Euler step and replaces a naive reapplication `x ← g(x)` with smaller damped steps. Table 1 lists the iteration strategies. Algorithms 1–3 are the block-mode and layer-mode integrators. Appendix C, Algorithms 4 and 5, are the decode-time versions with a KV cache. Appendix G.1 records catastrophic collapse for naive K=4 looping.
 - Qwen3-4B is in the experiment, and it is not the same object as this repository's base checkpoint. The paper evaluates Qwen3-4B-Instruct and Qwen3-4B-Base, plus other families (Section 1 and Figure 3). This repository's EXP-000 checkpoint is the base Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c`, and EXP-000 does not apply this paper's damping, Runge–Kutta step, or KV policy.
-- Table 3, Section 3.4, was read from the HTML. It is the out-of-the-box frozen-checkpoint table. Values are the paper's accuracy fractions, and the last column is percentage points. Per-cell settings are in Appendix D, Table 6, which was not re-copied. The Qwen3-4B-Instruct rows are MMLU-Pro 5-shot 0.5714 to 0.5979 (+2.64), GPQA-Main 0-shot 0.3371 to 0.3571 (+2.01), and CommonsenseQA 7-shot 0.7887 to 0.7993 (+1.06). The +2.64 cell is the abstract's MMLU-Pro sentence. Other rows in the same table: Llama-3.2-3B-Instruct GPQA-Main 0.2991 to 0.3103 (+1.12), MMLU-Pro 0.3164 to 0.3236 (+0.71), MMLU 0-shot 0.5966 to 0.6039 (+0.72); Llama-3.2-1B-Instruct GPQA-Main 0.2790 to 0.2969 (+1.79); Qwen1.5-MoE-A2.7B ARC-Challenge 25-shot 0.4829 to 0.5060 (+2.30), CommonsenseQA 0.7961 to 0.8133 (+1.72), OpenBookQA 0-shot 0.3160 to 0.3320 (+1.60); Moonlight-16B-A3B MMLU 0.6786 to 0.6860 (+0.74), OpenBookQA 0.3160 to 0.3280 (+1.20); DeepSeek-V2-Lite-Chat ARC-Challenge 0.5794 to 0.5879 (+0.85). Figure 4 shows the K sweep on a 16-task macro average. Figure 5 compares other loop methods on Llama-3.2-3B-Instruct and Moonlight-16B-A3B-Instruct. Figure cells were not re-copied.
-- Consequence for this project: a K=2 reapplication of unmodified Qwen3 layers is the naive loop this paper says usually degrades. EXP-000 correctly treats K=2 as a correctness smoke test, not as a quality result.
+- Table 3, Section 3.4, was read from the HTML. It is the out-of-the-box frozen-checkpoint table. Values are the paper's accuracy fractions, and the last column is percentage points. The Qwen3-4B-Instruct rows are MMLU-Pro 5-shot 0.5714 to 0.5979 (+2.64), GPQA-Main 0-shot 0.3371 to 0.3571 (+2.01), and CommonsenseQA 7-shot 0.7887 to 0.7993 (+1.06). The +2.64 cell is the abstract's MMLU-Pro sentence. Other rows in the same table: Llama-3.2-3B-Instruct GPQA-Main 0.2991 to 0.3103 (+1.12), MMLU-Pro 0.3164 to 0.3236 (+0.71), MMLU 0-shot 0.5966 to 0.6039 (+0.72); Llama-3.2-1B-Instruct GPQA-Main 0.2790 to 0.2969 (+1.79); Qwen1.5-MoE-A2.7B ARC-Challenge 25-shot 0.4829 to 0.5060 (+2.30), CommonsenseQA 0.7961 to 0.8133 (+1.72), OpenBookQA 0-shot 0.3160 to 0.3320 (+1.60); Moonlight-16B-A3B MMLU 0.6786 to 0.6860 (+0.74), OpenBookQA 0.3160 to 0.3280 (+1.20); DeepSeek-V2-Lite-Chat ARC-Challenge 0.5794 to 0.5879 (+0.85). Figure 4 shows the K sweep on a 16-task macro average. Figure 5 compares other loop methods on Llama-3.2-3B-Instruct and Moonlight-16B-A3B-Instruct. Figure cells were not re-copied.
+- Appendix D, Table 6, was read from the HTML. The caption says it logs the per-cell loop configuration. The appendix paragraph says the table keeps cells with Δ ≥ −0.3 percentage points, so it is a filtered list. Scores in this table are printed on a 0–100 scale. The three Qwen3-4B-Instruct rows that also appear in Table 3 match after dividing by 100. Bibliography brackets in the benchmark column were omitted below. The last HTML header is "cache / mode"; each cell has three slash-separated fields, and the caption defines decode as bypass or full, so the third field is recorded as decode.
+
+  | Model | Benchmark | Baseline | Loop | Δ pp | Window / K / strategy | cache / mode / decode |
+  |---|---|---:|---:|---:|---|---|
+  | Qwen3-4B-Instruct | MMLU-Pro 5-shot CoT | 57.14 | 59.79 | +2.64 | [15–18] K=3 Euler | first / block / full |
+  | Qwen3-4B-Instruct | GPQA-Main 0-shot | 33.71 | 35.71 | +2.01 | [15–18] K=3 Euler | first / block / full |
+  | Qwen3-4B-Instruct | SciQ 0-shot | 93.30 | 95.10 | +1.80 | [15–18] K=3 Euler | first / block / full |
+  | Qwen3-4B-Instruct | MMLU 0-shot | 68.15 | 69.45 | +1.30 | [15–18] K=3 Euler | first / block / full |
+  | Qwen3-4B-Instruct | CommonsenseQA 7-shot | 78.87 | 79.93 | +1.06 | [15–18] K=3 Euler | first / block / full |
+  | Qwen3-4B-Instruct | MedMCQA 0-shot | 53.40 | 54.13 | +0.73 | [11–14] K=3 Euler | first / block / full |
+  | Qwen3-4B-Instruct | ARC-Challenge 25-shot | 62.54 | 63.14 | +0.60 | [15–18] K=3 damped Euler α=0.5, halt τ=0.05 | first / block / full |
+  | Qwen3-4B-Instruct | C-Eval 5-shot | 72.21 | 72.73 | +0.52 | [15–18] K=3 Euler | first / block / full |
+  | Qwen3-4B-Instruct | OpenBookQA 0-shot | 40.20 | 40.60 | +0.40 | [11–14] K=3 Euler | first / block / full |
+  | Qwen3-4B-Base | MMLU 5-shot | 73.27 | 73.61 | +0.34 | [15–18] K=3 Euler | first / block / – |
+  | Qwen3-4B-Base | 16-task macro | 63.98 | 65.03 | +1.05 | [15–18] K=3 Euler | first / block / – |
+  | Qwen3-1.7B-Base | MMLU 5-shot | 62.68 | 63.01 | +0.34 | [12–15] K=2 damped Euler | last / block / – |
+  | Qwen3-1.7B-Base | 16-task macro | 55.60 | 56.11 | +0.51 | [12–15] K=2 damped Euler | last / block / – |
+  | Qwen3-0.6B-Base | 16-task macro | 47.87 | 48.43 | +0.56 | [12–15] K=2 heavy-ball α=0.5, β=0.5 | last / layer / – |
+  | Llama-3.2-3B-Inst | MMLU-Pro 5-shot CoT | – | – | +0.71 | [12–15] K=2 Euler | first / block / full |
+  | Llama-3.2-3B-Inst | GPQA-Main 0-shot | – | – | +0.67 | [12–15] K=2 Euler | first / block / full |
+  | Llama-3.2-3B-Inst | MMLU 5-shot | – | – | +0.72 | [16–19] K=2 Euler | last / layer / bypass |
+  | Llama-3.2-3B-Inst | OpenBookQA 0-shot | – | – | +0.40 | [20–23] K=3 Euler | last / block / bypass |
+  | Qwen1.5-MoE-A2.7B | ARC-Challenge 25-shot | 48.29 | 50.59 | +2.30 | [13–16] K=3 Euler | first / block / full |
+  | Qwen1.5-MoE-A2.7B | CommonsenseQA 7-shot | 79.61 | 81.33 | +1.72 | [10–13] K=2 Euler | first / block / full |
+  | Qwen1.5-MoE-A2.7B | OpenBookQA 0-shot | 31.60 | 33.20 | +1.60 | [14–17] K=3 Euler | first / block / full |
+  | Qwen1.5-MoE-A2.7B | SciQ 0-shot | 94.80 | 95.10 | +0.30 | [14–17] K=3 Euler | first / block / full |
+  | DeepSeek-V2-Lite | ARC-Challenge 25-shot | 57.94 | 58.79 | +0.85 | [13–16] K=2 Euler | first / layer / bypass |
+  | DeepSeek-V2-Lite | OpenBookQA 0-shot | 35.80 | 36.60 | +0.80 | [13–16] K=2 Euler | first / block / bypass |
+  | DeepSeek-V2-Lite | MMLU (1500) | – | – | +0.56 | [10–13] K=3 Euler | first / block / bypass |
+  | DeepSeek-V2-Lite | CommonsenseQA 7-shot | 75.43 | 75.92 | +0.49 | [11–14] K=2 Euler | first / block / bypass |
+  | Moonlight-16B-A3B | OpenBookQA 0-shot | – | – | +1.20 | [8–11] K=3 Euler | first / block / bypass |
+  | Moonlight-16B-A3B | GPQA-Main 0-shot | – | – | +0.89 | [15–18] K=2 Euler | first / layer / bypass |
+  | Moonlight-16B-A3B | ARC-Challenge 25-shot | – | – | +0.51 | [11–14] K=2 Euler | first / layer / bypass |
+  | Moonlight-16B-A3B | CommonsenseQA 7-shot | – | – | +0.49 | [11–14] K=2 Euler | first / layer / bypass |
+  | Qwen3-30B-A3B-Inst | CommonsenseQA 7-shot | 78.71 | 79.85 | +1.14 | [22–24] K=2 Euler | first / block / bypass |
+
+  Two source-internal conflicts stay unresolved. Section 3.1 says the recipe is 3-stage Runge–Kutta on the middle 4 layers, with no per-cell search over position, K, or strategy. The Appendix D paragraph calls the same recipe "K=2-stage Runge–Kutta" and then says each row is "the best loop configuration found for that cell." No printed Table 6 cell says Runge–Kutta. The cells are Euler, damped Euler, or heavy-ball, at K=2 or K=3. On the same Qwen3-4B-Instruct checkpoint the printed window is [15–18] for seven rows, [11–14] for MedMCQA and OpenBookQA, and the ARC-Challenge row adds damping and a halt threshold. Layer count does not explain that split. Table 3's Llama-3.2-3B-Instruct GPQA-Main cell is 0.2991 to 0.3103 (+1.12). Table 6 prints +0.67 for that model and benchmark and leaves both scores blank. Table 3's Llama MMLU row is 0-shot; Table 6 labels a Llama MMLU row as 5-shot, prints the same +0.72, and leaves the scores blank.
+- Consequence for this project: a K=2 reapplication of unmodified Qwen3 layers is the naive loop this paper says usually degrades. The Table 6 cells that match Table 3's Qwen3-4B-Instruct gains use a 4-layer window [15–18], K=3, Euler, cache first, block mode, and full decode. That is not EXP-000's undamped second pass over layers [12, 24). EXP-000 correctly treats K=2 as a correctness smoke test, not as a quality result.
 
 ## 6. Retrofitting Recurrent Depth into a Pretrained Language Model
 
@@ -148,5 +185,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 1–3 and 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8; Chen et al. Appendix D Table 6. Saunshi et al. Table 3, Chen et al. Table 3, Geiping et al. Table 4, and Shapiro Tables 5–7 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 1–3 and 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Table 4, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
