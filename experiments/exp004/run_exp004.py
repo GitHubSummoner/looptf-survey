@@ -274,21 +274,27 @@ def step_pair(model, left: Group, left_iteration: int, right: Group, right_itera
     right.visits += 1
 
 
-def run_schedule(model, left: Group, right: Group, mode: str, log: GemmLog):
-    for physical in PRELUDE:
-        step_plain(model, left, physical, 0)
-        step_plain(model, right, physical, 0)
+def run_schedule(model, left: Group, right: Group, mode: str, log: GemmLog, phases=None):
+    def section(name: str, fn):
+        if phases is None:
+            fn()
+        else:
+            phases.wrap(name, fn)
+
+    def run_range(group: Group, layers, iteration: int):
+        for physical in layers:
+            step_plain(model, group, physical, iteration)
+
+    section("prelude", lambda: (run_range(left, PRELUDE, 0), run_range(right, PRELUDE, 0)))
     if mode in {"separate", "cross"}:
-        for physical in LOOP:
-            step_plain(model, left, physical, 0)
-        for physical in LOOP:
-            step_pair(model, left, 1, right, 0, physical, mode == "cross", log)
-        for physical in CODA:
-            step_plain(model, left, physical, 0)
-        for physical in LOOP:
-            step_plain(model, right, physical, 1)
-        for physical in CODA:
-            step_plain(model, right, physical, 0)
+        section("loop-a-round1", lambda: run_range(left, LOOP, 0))
+        section(
+            "paired-loop",
+            lambda: [step_pair(model, left, 1, right, 0, physical, mode == "cross", log) for physical in LOOP],
+        )
+        section("coda-a", lambda: run_range(left, CODA, 0))
+        section("loop-b-round2", lambda: run_range(right, LOOP, 1))
+        section("coda-b", lambda: run_range(right, CODA, 0))
     elif mode == "same":
         for physical in LOOP:
             step_pair(model, left, 0, right, 0, physical, True, log)
