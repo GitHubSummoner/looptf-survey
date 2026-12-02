@@ -91,7 +91,17 @@ Training regime is one of: from scratch, continued training of a pretrained mode
 - Regime: continued training on top of a frozen or unfrozen pretrained model. It is not zero-training. The base model is Qwen2.5-0.5B-Instruct, 24 layers, hidden 896, not Qwen3-4B.
 - Architecture, Section 3.1 and Figure 1: split at layers a=6 and b=18, so Prelude is the first 6 layers, the Recurrent Block is the next 12, and Coda is the last 6. Loop 1 bypasses the bridge and is designed to reproduce the base computation. Loops 2 through T use a split re-entry bridge with an identity-biased gate.
 - Budgets, Section 3.5, Section 6, and Table 2: full-block training is 180.6M forward-active parameters. The rank-16 adapter budget is 6.01M forward-active parameters with base weights frozen. Section 6.1 reports active-label accuracy 1.000, 0.984, 0.984, and 0.922 at depths 1 through 4 after 6,000 steps for the full-block lineage.
-- The abstract's 83.8% versus 84.0% adapter-versus-full-block comparison, the 79–86% verbal range, and the 18.6-point verbal-transfer gap are abstract statements. They were not re-read against a single table cell in this pass. Loop-1 non-inferiority on a preregistered ARC battery is stated in the abstract and Section 1. Tables 5–7 in Section 9 are the registered dense-baseline comparison. Their cells were not re-copied.
+- Tables 5–7 in Section 9 were read from the HTML. Table 5 names the five Phase A systems: A is the recurrent Qwen2.5-0.5B full block with forced-depth same-reader evaluation; B is dense 0.5B direct-answer SFT; C is dense 0.5B serialized-scratchpad SFT; D is dense 1.5B direct-answer scale control; E is the rank-16 adapter plus bridge, 6.0M forward-active, on the same training protocol as A. Table 6 is the frozen 1,792-row family:
+
+  | Arm | Correct / 1,792 | Accuracy | Depths 11–14 | Tail accuracy |
+  |---|---:|---:|---:|---:|
+  | A, recurrent 0.5B full block | 1,506 | 84.04% | 272/512 | 53.13% |
+  | E, adapter 0.5B, 6.0M | 1,501 | 83.76% | 247/512 | 48.24% |
+  | B, dense 0.5B direct | 496 | 27.68% | 60/512 | 11.72% |
+  | C, dense 0.5B scratchpad | 1,292 | 72.10% | 13/512 | 2.54% |
+  | D, dense 1.5B direct | 656 | 36.61% | 58/512 | 11.33% |
+
+  The abstract's 83.8% versus 84.0% is this 83.76 versus 84.04 comparison. Table 7 pairs rows: A versus B helps 1,048, hurts 38, ties 706, net +1,010, two-sided exact p = 5.72e-257. A versus C helps 262, hurts 48, ties 1,482, net +214, p = 7.81e-37. Loop-1 non-inferiority on a preregistered ARC battery is stated in the abstract and Section 1; those ARC cells are not in Tables 5–7. The 79–86% verbal range and the 18.6-point verbal-transfer gap remain abstract statements and were not matched to a table cell in this pass.
 - Consequence: the Prelude / Loop / Coda split and the identity-at-one-loop requirement are the same design idea as this repository. The bridge, the gate, and the extra training are exactly the pieces EXP-000 is not allowed to add.
 
 ## 7. GLM-5 technical report
@@ -138,5 +148,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 1–3 and 5; McLeish et al. GSM8K and MATH curves; Shapiro Tables 5–7; Saunshi et al. Appendix A.3 Tables 5–8; Chen et al. Appendix D Table 6. Saunshi et al. Table 3, Chen et al. Table 3, and Geiping et al. Table 4 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 1–3 and 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8; Chen et al. Appendix D Table 6. Saunshi et al. Table 3, Chen et al. Table 3, Geiping et al. Table 4, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
