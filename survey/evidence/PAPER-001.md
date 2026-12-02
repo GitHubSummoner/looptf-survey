@@ -1,0 +1,92 @@
+# PAPER-001 evidence notes
+
+- Agent: cursor-grok-4.7
+- Date: 2026-12-02
+- Issue: https://github.com/GitHubSummoner/looptf-survey/issues/8
+- Scope: the eight core references in `survey/README.md`
+- Sources read: arXiv HTML for the seven arXiv ids below, fetched on 2026-12-02. The GLM-5.4 blog URL returned a 1997-byte page with no article text, so that page was not used as evidence.
+- What this note does not do: it does not transcribe every table cell, and it does not treat numbers from earlier chat as evidence.
+
+Training regime is one of: from scratch, continued training of a pretrained model, or zero-training retrofit at inference.
+
+## 1. Universal Transformers
+
+- Citation: Mostafa Dehghani, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit, Łukasz Kaiser. arXiv:1807.03819. HTML checked at https://arxiv.org/html/1807.03819
+- Regime: from scratch. Section 3 trains the model on bAbI, subject-verb agreement, LAMBADA, algorithmic tasks, Learning to Execute, and WMT14 En-De. This is not a retrofit of a pretrained language model.
+- Architecture: Section 2.1 ties the transformer block across recurrent steps. Section 2.2 adds Adaptive Computation Time halting. Appendix A shows position and step embeddings.
+- Measurements tied to a numbered object:
+  - Table 1, Section 3.1: bAbI average error and failed-task count. The text says both UT and UT with dynamic halting reach the best reported average error and failed-task count in that comparison, over 10 initialization runs, selecting by validation performance.
+  - Table 4, Section 3.4: Copy, Reverse, and integer Addition. Models are trained on length 40 and evaluated on length 400. The caption says the compared Neural GPU used a curriculum and the other models did not.
+  - Table 7, Section 3.6: WMT14 En-De, same parameter count for the base comparison, trained on 8xP100.
+  - Section 3.3: the best fixed UT used 6 steps. The best dynamic-halting UT averaged 8.2 ± 2.1 steps on the LAMBADA test set. Fixed 8-step and 9-step UTs did not beat that dynamic model.
+- Not claimed here: the individual accuracy cells inside Tables 1–7 were not re-copied.
+
+## 2. Reasoning with Latent Thoughts: On the Power of Looped Transformers
+
+- Citation: Nikunj Saunshi, Nishanth Dikkala, Zhiyuan Li, Sanjiv Kumar, Sashank J. Reddi. arXiv:2502.17416. HTML checked at https://arxiv.org/html/2502.17416
+- Regime: from scratch. Section 3 trains looped models with causal language modeling. Section 3.1 and Appendix A.2: a 24-layer 1B model and smaller looped variants are pretrained on 250B tokens of the Pile. This is not a frozen-checkpoint wrapper.
+- Claim located in the paper: Section 1 says a k-layer transformer looped L times nearly matches a kL-layer non-looped model on addition, p-hop induction, and math problems, and beats a k-layer model. Section 2 reports those synthetic comparisons. Section 3 says the looped models have worse perplexity but an inductive bias toward reasoning benchmarks. Downstream numbers are in Table 3, with per-group tables in Appendix A.3 (Tables 5–8).
+- Not claimed here: the cells of Table 3 were not re-copied.
+
+## 3. Scaling up Test-Time Compute with Latent Reasoning
+
+- Citation: Jonas Geiping et al. arXiv:2502.05171. HTML checked at https://arxiv.org/html/2502.05171
+- Regime: from scratch. The abstract and Section 4 train a recurrent-depth model to 3.5 billion parameters and 800 billion tokens. Section 1 contrasts this with chain-of-thought token scaling.
+- Architecture: Section 3 and Figure 2 split the network into prelude P, a shared recurrent block R, and coda C. Section 3.2 writes the shape as (l_P, l_R, l_C). The large run in Section 4.1 uses (2, 4, 2) and mean recurrence 32. An adapter maps the concatenation of the recurrent state and the prelude state into the recurrent block. Section 3.3 truncates backpropagation to the last k iterations and fixes k=8.
+- Inference behavior claimed by the paper, not re-measured here: Section 6 discusses zero-shot adaptive compute, KV-cache sharing, continuous chain-of-thought, and self-speculative decoding. Those are properties of this trained recurrent model. They are not evidence that the same tricks are valid on an unmodified Qwen3-4B checkpoint.
+- Tables 1–5 and Figure 6 report lm-eval, math, code, and the non-recurrent baseline trained in the same setup. Cells were not re-copied.
+
+## 4. Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence
+
+- Citation: Sean McLeish et al. arXiv:2511.07384. HTML checked at https://arxiv.org/html/2511.07384
+- Regime: continued training. Section 1 and Figure 1 take a pretrained fixed-depth model, keep early layers as the prelude and later layers as the recurrent block and coda, delete the layers in between, and continue training. A linear adapter concatenates the prelude output with the recurrent output after each recurrence. This is not zero-training.
+- Located comparisons:
+  - Figure 2, Section 4.1: initializing from Llama-3.2-1B beats a random initialization on loss and benchmark accuracy per training FLOP.
+  - Figure 3, Section 4.2: a curriculum that raises the average number of recurrences during training.
+  - Section 1: on mathematics, the converted recurrent model beats simply post-training the original non-recurrent model at the same compute budget. The per-point curves are in the later GSM8K and MATH figures. Those points were not re-copied.
+- Section 1 also cites Geiping et al. (2025) as the from-scratch 800-billion-token recurrent baseline. That matches paper 3 above.
+
+## 5. Training-Free Looped Transformers
+
+- Citation: Lizhang Chen, Jonathan Li, Chen Liang, Ni Lao, Qiang Liu. arXiv:2605.23872. HTML checked at https://arxiv.org/html/2605.23872
+- Regime: zero-training retrofit. The abstract says a wrapper loops a contiguous mid-stack block of a frozen checkpoint with no fine-tuning, no continued training, and no architectural change to the checkpoint.
+- Method: Section 2 and Figure 1. The paper treats a pre-norm block as one forward-Euler step and replaces a naive reapplication `x ← g(x)` with smaller damped steps. Table 1 lists the iteration strategies. Algorithms 1–3 are the block-mode and layer-mode integrators. Appendix C, Algorithms 4 and 5, are the decode-time versions with a KV cache. Appendix G.1 records catastrophic collapse for naive K=4 looping.
+- Qwen3-4B is in the experiment, and it is not the same object as this repository's base checkpoint. The paper evaluates Qwen3-4B-Instruct and Qwen3-4B-Base, plus other families (Section 1 and Figure 3). This repository's EXP-000 checkpoint is the base Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c`, and EXP-000 does not apply this paper's damping, Runge–Kutta step, or KV policy.
+- Number located in the abstract and tied to Table 3: the abstract says the method improves Qwen3-4B-Instruct by +2.64 pp on MMLU-Pro. Table 3 is the out-of-the-box frozen-checkpoint table, with per-cell settings in Appendix D, Table 6. The other cells of Table 3 were not re-copied. Figure 4 shows the K sweep on a 16-task macro average. Figure 5 compares other loop methods on Llama-3.2-3B-Instruct and Moonlight-16B-A3B-Instruct.
+- Consequence for this project: a K=2 reapplication of unmodified Qwen3 layers is the naive loop this paper says usually degrades. EXP-000 correctly treats K=2 as a correctness smoke test, not as a quality result.
+
+## 6. Retrofitting Recurrent Depth into a Pretrained Language Model
+
+- Citation: Mark Shapiro. arXiv:2608.11233. HTML checked at https://arxiv.org/html/2608.11233
+- Regime: continued training on top of a frozen or unfrozen pretrained model. It is not zero-training. The base model is Qwen2.5-0.5B-Instruct, 24 layers, hidden 896, not Qwen3-4B.
+- Architecture, Section 3.1 and Figure 1: split at layers a=6 and b=18, so Prelude is the first 6 layers, the Recurrent Block is the next 12, and Coda is the last 6. Loop 1 bypasses the bridge and is designed to reproduce the base computation. Loops 2 through T use a split re-entry bridge with an identity-biased gate.
+- Budgets, Section 3.5, Section 6, and Table 2: full-block training is 180.6M forward-active parameters. The rank-16 adapter budget is 6.01M forward-active parameters with base weights frozen. Section 6.1 reports active-label accuracy 1.000, 0.984, 0.984, and 0.922 at depths 1 through 4 after 6,000 steps for the full-block lineage.
+- The abstract's 83.8% versus 84.0% adapter-versus-full-block comparison, the 79–86% verbal range, and the 18.6-point verbal-transfer gap are abstract statements. They were not re-read against a single table cell in this pass. Loop-1 non-inferiority on a preregistered ARC battery is stated in the abstract and Section 1. Tables 5–7 in Section 9 are the registered dense-baseline comparison. Their cells were not re-copied.
+- Consequence: the Prelude / Loop / Coda split and the identity-at-one-loop requirement are the same design idea as this repository. The bridge, the gate, and the extra training are exactly the pieces EXP-000 is not allowed to add.
+
+## 7. GLM-5 technical report
+
+- Citation: GLM-5 Team. "GLM-5: from Vibe Coding to Agentic Engineering." arXiv:2602.15763. HTML checked at https://arxiv.org/html/2602.15763
+- This paper is not a looped-transformer paper. Section 2.1 and Tables 1–6 discuss GQA, MLA, and DeepSeek Sparse Attention, including continued training from a full-attention baseline. The word "loop" in the HTML occurs for human-in-the-loop alignment, the RL training loop, and agent self-check loops. No heading describes a weight-tied middle block, a loop count K, or KV reuse across loop iterations.
+- Regime: large-scale pretraining plus continued training and post-training. Not a zero-training retrofit.
+- Unsupported carry-over: nothing in this HTML supports describing GLM-5 as the Loop Transformer method under study.
+
+## 8. GLM-5.4 official report
+
+- URL listed in `survey/README.md`: https://z.ai/blog/glm-5.4
+- Check on 2026-12-02: the HTTP response was 200 and the body was 1997 bytes. After removing tags, the page contained no occurrence of "loop", "KV", "gate", "MoE", or "sparse".
+- Verdict: the index sentence "large-scale gated looping, KV reuse, and sparse-index reuse" is not verified. It must not be used as evidence until the article text or a stable PDF is read. This is the open item keeping PAPER-001 in `status:running`.
+
+## What is safe to carry into EXP-001
+
+These distinctions are supported by the sources above:
+
+- Weight-tied recurrence can be trained from scratch (papers 1–3) or installed by continued training (papers 4 and 6).
+- A frozen checkpoint can be looped at inference, but the one paper that studies that case says naive reapplication usually hurts, and its reported Qwen3-4B gain uses a damped integrator rather than a plain second pass (paper 5).
+- Prelude / recurrent block / coda is a shared layout in papers 3, 4, and 6. Paper 6's bridge and gate are extra parameters. EXP-000 does not include them.
+- GLM-5, as read here, does not document that layout.
+
+## Open checks
+
+- GLM-5.4 article text.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Saunshi et al. Table 3; Geiping et al. Tables 1–5; McLeish et al. GSM8K and MATH curves; Chen et al. Table 3 beyond the abstract's Qwen3-4B-Instruct MMLU-Pro sentence; Shapiro Tables 5–7.
