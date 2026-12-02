@@ -24,13 +24,13 @@
     </div>
     <section id="report">
       <h2>进度报告 · <time datetime="2026-12-02">2026-12-02</time> 协调端核查</h2>
-      <p>基线实现、文献核查和两轮输入差异测量已完成并合入主分支。尚无推理质量或加速结论。</p>
+      <p>基线实现、文献核查、两轮输入差异和耗时分析已完成并合入主分支。下一步验证跨请求合并计算。尚无推理质量或加速结论。</p>
       <div class="grid three">
         <article class="card"><h3>已完成 · 基线实现通过审阅</h3><p>K=1 与原模型一致，K=2 独立缓存与无缓存路径对齐，权重共享、梯度求和与保存恢复均通过；故意弄错缓存时误差明显变大，说明测试有效。BF16 缓存路径尚不能作为正确性证据，仅用于计时。代码和报告已合入主分支。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-000">查看实验报告</a></article>
         <article class="card"><h3>已完成 · 两轮输入差异很大（EXP-001）</h3><p>在未经训练的模型上，第二轮与第一轮喂给同一个矩阵的输入相差很大：相对差异中位数约 0.83，差异既不稀疏也不低秩。因此“只算两轮之间的变化”目前没有数据支持。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-001">查看 EXP-001 报告</a></article>
-        <article class="card"><h3>进行中 · 测量时间花在哪里（EXP-003）</h3><p>接下来测量多出来的一轮计算耗时集中在哪些环节，以及是受算力还是数据搬运限制，再据此选择值得尝试的加速方式。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/4">查看 EXP-003</a></article>
+        <article class="card"><article class="card"><h3>已完成 · 多一轮计算多花约三分之一时间（EXP-003）</h3><p>两轮计算的耗时是原模型的 1.33–1.35 倍，与层数比一致，目前没有任何节省。逐 token 生成阶段的时间主要花在读取权重上，且批量从 1 增加到 8 时单次耗时基本不变，说明有合并空间。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-003">查看 EXP-003 报告</a></article>
       </div>
-      <p class="note" id="sources">快照依据（主分支 da83937 及协调通道） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
+      <p class="note" id="sources">快照依据（主分支 3195865 及协调通道） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
     </section>
     <section id="plan">
       <h2>下一步实验与判断标准</h2>
@@ -40,7 +40,7 @@
         <li><strong>测推理质量和两轮输入差异（EXP-001）</strong><p>在开发题比较原模型、直接重复和减弱第二轮更新的版本，记录配对得分、长度和失败样本。同步采集相同位置的真实输入，报告差分范数、能量秩与矩阵形状。冻结评分协议后才放行五项正式评测；训练对照先锁定数据、适配器秩与预算。</p></li>
         <li><strong>找出耗时，再决定优化方式（EXP-003 至 006）</strong><p>按采得的形状分别测提示词处理和逐 token 生成，预热、同步并重复计时，记录 p50/p95 和显存流量。依据瓶颈尝试精确合批；若输入差异可压缩，再评估低秩近似或提前退出。把排队与搬运计入端到端时延，同时报告质量损失，再决定是否保留。</p></li>
       </ol>
-      <a href="protocol.html#handoff">查看各任务依赖与完整协议</a>
+      <a href="protocol.html#handoff">查看各任务依赖与完整协议</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/initial-task-tracking.md">对照初始任务的结论台账</a>
     </section>
     <section id="agent">
     <h2>Agent 领取、执行与报告</h2>
