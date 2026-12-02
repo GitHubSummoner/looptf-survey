@@ -4,7 +4,7 @@
 - Date: 2026-12-02
 - Issue: https://github.com/GitHubSummoner/looptf-survey/issues/8
 - Scope: the eight core references in `survey/README.md`
-- Sources read: arXiv HTML for the seven arXiv ids below, fetched on 2026-12-02. The GLM-5.4 blog URL returned a 1997-byte page with no article text, so that page was not used as evidence.
+- Sources read: arXiv HTML for the seven arXiv ids, plus the GLM-5.4 article text inside `https://z.ai/blog/assets/glm-5.4-BMkt6-kI.js`. Both were fetched on 2026-12-02. The blog HTML shell itself is empty.
 - What this note does not do: it does not transcribe every table cell, and it does not treat numbers from earlier chat as evidence.
 
 Training regime is one of: from scratch, continued training of a pretrained model, or zero-training retrofit at inference.
@@ -73,9 +73,18 @@ Training regime is one of: from scratch, continued training of a pretrained mode
 
 ## 8. GLM-5.4 official report
 
-- URL listed in `survey/README.md`: https://z.ai/blog/glm-5.4
-- Check on 2026-12-02: the HTTP response was 200 and the body was 1997 bytes. After removing tags, the page contained no occurrence of "loop", "KV", "gate", "MoE", or "sparse".
-- Verdict: the index sentence "large-scale gated looping, KV reuse, and sparse-index reuse" is not verified. It must not be used as evidence until the article text or a stable PDF is read. This is the open item keeping PAPER-001 in `status:running`.
+- URL: https://z.ai/blog/glm-5.4
+- Page title, from the HTML metadata: "Toward Generalized Coding with Our First Loop Transformer".
+- The HTML shell is 1997 bytes and has an empty `<div id="root">`. The article text is in the script `https://z.ai/blog/assets/glm-5.4-BMkt6-kI.js`, fetched on 2026-12-02. The notes below are from that script. There is no PDF and no numbered section or table in the text. One comparison is an image, so its numeric cells were not read.
+- Regime: continued training, not from scratch and not zero-training. The page says looped models trained from scratch still lag unshared models at the same pre-training budget, so GLM-5.4 adapts an already pre-trained base model through continued training.
+- Architecture, in the page's own words:
+  - "GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations."
+  - A weight-shared group of layers runs for multiple iterations. Each ordinary layer still runs once in a standard Transformer.
+  - Gated progressive updates: directly overwriting hidden states blows up activation norms. Independent per-token gates write candidate updates back into the residual stream. The page says the first pass writes conservatively and the second pass opens the gates.
+  - Hybrid KV cache: a full KV cache per iteration is called the naive implementation. The second loop reuses the sparse KV selected in the first pass and keeps its own newly generated KV inside a sliding window. The page says an extra loop then costs one sliding window rather than a full context cache.
+  - Sparse attention index reuse: the second loop reuses the first loop's indexer indices. The page says this added no indexing overhead and performed nearly identically to recomputing the indices.
+- Scale statements that are prose, not a transcribed table: the loop was checked on 1B, 4B, 30B, and 750B base models. A 30B iso-parameter comparison used the same architecture as the 750B base, the same parameter count, and about 10% more total training compute. The caption under that comparison says it was evaluated on the 30B model after "200K long-context SFT", with thinking mode enabled. This note does not reinterpret "200K" as 200K training steps. The page also says that on GPQA-Diamond and MMLU-Pro, average output length drops by 10–14%. The accuracy deltas for that 30B comparison are in an image and are not copied here.
+- What this page does not support: it does not say that an unmodified Qwen3-4B with a plain second pass, separate KV slots, and no gates is a GLM-5.4 reproduction. The gates, the shared-plus-sliding-window KV, and the reused sparse indices are extra machinery. EXP-000 does not include them.
 
 ## What is safe to carry into EXP-001
 
@@ -84,9 +93,11 @@ These distinctions are supported by the sources above:
 - Weight-tied recurrence can be trained from scratch (papers 1–3) or installed by continued training (papers 4 and 6).
 - A frozen checkpoint can be looped at inference, but the one paper that studies that case says naive reapplication usually hurts, and its reported Qwen3-4B gain uses a damped integrator rather than a plain second pass (paper 5).
 - Prelude / recurrent block / coda is a shared layout in papers 3, 4, and 6. Paper 6's bridge and gate are extra parameters. EXP-000 does not include them.
-- GLM-5, as read here, does not document that layout.
+- GLM-5, as read in arXiv:2602.15763, does not document that layout. GLM-5.4, as read in the blog script, does: 28 shared layers, two iterations, continued training, per-iteration gates, hybrid KV, and reused sparse indices.
+- Those GLM-5.4 mechanisms are not part of EXP-000. A plain K=2 wrapper is not a reproduction of that system.
 
 ## Open checks
 
-- GLM-5.4 article text.
 - Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Saunshi et al. Table 3; Geiping et al. Tables 1–5; McLeish et al. GSM8K and MATH curves; Chen et al. Table 3 beyond the abstract's Qwen3-4B-Instruct MMLU-Pro sentence; Shapiro Tables 5–7.
+- The GLM-5.4 30B comparison graphic. Its accuracy numbers are not in the script text.
+- Issue 8 stays `status:running` until those cells are read or explicitly waived.
