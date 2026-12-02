@@ -84,7 +84,26 @@ Training regime is one of: from scratch, continued training of a pretrained mode
   | Loop (4 ⊗ 6) | 4x / 24x | 22.0 | 32.4 | 20.1 | 15.8 | 40.7 | 26.2 |
   | Regularized (k=4) | 24x / 24x | 33.6 | 49.4 | 24.1 | 19.8 | 54.0 | 36.2 |
 
-  On every task in this table, each loop row is above its iso-param base and below the 24-layer baseline. The four regularized averages are 34.1, 34.4, 35.8, and 36.2, all above the baseline average 33.9. Tables 7–8 were not re-copied.
+  On every task in this table, each loop row is above its iso-param base and below the 24-layer baseline. The four regularized averages are 34.1, 34.4, 35.8, and 36.2, all above the baseline average 33.9.
+- Appendix A.3, Table 7, was read from the HTML. It is the math-word split of the same models. The HTML header breaks four MAWPS columns across two rows; they are joined below as printed. The average column matches Table 3's math-word column for the baseline, the base rows, and the loop rows.
+
+  | Setting | Params / FLOPs | ASDiv | MAWPS-AddSub | MAWPS-MultiArith | MAWPS-SingleEq | MAWPS-SingleOp | SVAMP | Average |
+  |---|---|---:|---:|---:|---:|---:|---:|---:|
+  | Baseline | 24x / 24x | 26.9 | 49.9 | 2.7 | 38.6 | 40.2 | 17.9 | 29.3 |
+  | Base (12 ⊗ 1) | 12x / 12x | 23.1 | 44.8 | 2.0 | 36.8 | 37.9 | 15.3 | 26.7 |
+  | Loop (12 ⊗ 2) | 12x / 24x | 31.5 | 55.9 | 2.0 | 47.4 | 50.2 | 18.5 | 34.3 |
+  | Regularized (k=12) | 24x / 24x | 27.4 | 54.4 | 2.7 | 43.7 | 45.9 | 19.8 | 32.3 |
+  | Base (8 ⊗ 1) | 8x / 8x | 12.9 | 32.7 | 2.0 | 19.9 | 21.9 | 13.4 | 17.1 |
+  | Loop (8 ⊗ 3) | 8x / 24x | 23.2 | 54.9 | 2.3 | 36.2 | 38.3 | 15.6 | 28.4 |
+  | Regularized (k=8) | 24x / 24x | 31.0 | 56.7 | 3.5 | 40.7 | 47.5 | 17.3 | 32.8 |
+  | Base (6 ⊗ 1) | 6x / 6x | 15.4 | 31.1 | 1.3 | 21.3 | 26.3 | 10.9 | 17.7 |
+  | Loop (6 ⊗ 4) | 6x / 24x | 24.5 | 51.6 | 0.7 | 38.0 | 47.7 | 16.3 | 29.8 |
+  | Regularized (k=6) | 24x / 24x | 32.0 | 47.1 | 3.5 | 44.9 | 42.0 | 16.8 | 31.0 |
+  | Base (4 ⊗ 1) | 4x / 4x | 7.9 | 10.4 | 1.5 | 11.0 | 19.0 | 8.3 | 9.7 |
+  | Loop (4 ⊗ 6) | 4x / 24x | 19.9 | 49.1 | 1.7 | 29.3 | 35.9 | 12.6 | 24.8 |
+  | Regularized (k=4) | 24x / 24x | 35.0 | 53.9 | 3.2 | 52.2 | 50.9 | 23.0 | 36.4 |
+
+  The 12-layer loop average 34.3 and the 6-layer loop average 29.8 are above the baseline average 29.3. The 8-layer loop average 28.4 and the 4-layer loop average 24.8 are below it. The 12-layer loop is below the baseline only on MAWPS-MultiArith, 2.0 versus 2.7, and it ties its iso-param base there at 2.0. The 6-layer loop is below its iso-param base on MAWPS-MultiArith, 0.7 versus 1.3. The four regularized averages are 32.3, 32.8, 31.0, and 36.4, all above 29.3. Table 8 was not re-copied.
 
 ## 3. Scaling up Test-Time Compute with Latent Reasoning
 
@@ -293,5 +312,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 7–8. Saunshi et al. Table 3 and Appendix Tables 5–6, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Table 8. Saunshi et al. Table 3 and Appendix Tables 5–7, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
