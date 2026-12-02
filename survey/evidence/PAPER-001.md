@@ -5,7 +5,7 @@
 - Issue: https://github.com/GitHubSummoner/looptf-survey/issues/8
 - Scope: the eight core references in `survey/README.md`
 - Sources read: arXiv HTML for the seven arXiv ids, plus the GLM-5.4 article text inside `https://z.ai/blog/assets/glm-5.4-BMkt6-kI.js`. Both were fetched on 2026-12-02. The blog HTML shell itself is empty.
-- What this note does not do: it does not transcribe every table cell, and it does not treat numbers from earlier chat as evidence.
+- What this note does not do: it does not treat numbers from earlier chat as evidence, and it does not read coordinates off figure images.
 
 Training regime is one of: from scratch, continued training of a pretrained model, or zero-training retrofit at inference.
 
@@ -14,12 +14,84 @@ Training regime is one of: from scratch, continued training of a pretrained mode
 - Citation: Mostafa Dehghani, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit, Łukasz Kaiser. arXiv:1807.03819. HTML checked at https://arxiv.org/html/1807.03819
 - Regime: from scratch. Section 3 trains the model on bAbI, subject-verb agreement, LAMBADA, algorithmic tasks, Learning to Execute, and WMT14 En-De. This is not a retrofit of a pretrained language model.
 - Architecture: Section 2.1 ties the transformer block across recurrent steps. Section 2.2 adds Adaptive Computation Time halting. Appendix A shows position and step embeddings.
-- Measurements tied to a numbered object:
-  - Table 1, Section 3.1: bAbI average error and failed-task count. The text says both UT and UT with dynamic halting reach the best reported average error and failed-task count in that comparison, over 10 initialization runs, selecting by validation performance.
-  - Table 4, Section 3.4: Copy, Reverse, and integer Addition. Models are trained on length 40 and evaluated on length 400. The caption says the compared Neural GPU used a curriculum and the other models did not.
-  - Table 7, Section 3.6: WMT14 En-De, same parameter count for the base comparison, trained on 8xP100.
-  - Section 3.3: the best fixed UT used 6 steps. The best dynamic-halting UT averaged 8.2 ± 2.1 steps on the LAMBADA test set. Fixed 8-step and 9-step UTs did not beat that dynamic model.
-- Not claimed here: the individual accuracy cells inside Tables 1–7 were not re-copied.
+- Tables 1–7 were read from the HTML on 2026-12-02. The parenthetical counts in Table 1 are failed tasks, defined as more than 5% error, out of 20. Lower is better for Table 1 error and for Table 3 perplexity. Higher is better for the other accuracy cells. A dash is an unreported cell.
+
+  Table 1, Section 3.1, bAbI. Columns are 10K train-single, 10K train-joint, 1K train-single, and 1K train-joint.
+
+  | Model | 10K single | 10K joint | 1K single | 1K joint |
+  |---|---:|---:|---:|---:|
+  | QRNet | 0.3 (0/20) | – | – | – |
+  | Sparse DNC | – | 2.9 (1/20) | – | – |
+  | GA+MAGE | – | – | 8.7 (5/20) | – |
+  | MemN2N | – | – | – | 12.4 (11/20) |
+  | Transformer | 15.2 (10/20) | 22.1 (12/20) | 21.8 (5/20) | 26.8 (14/20) |
+  | Universal Transformer | 0.23 (0/20) | 0.47 (0/20) | 5.31 (5/20) | 8.50 (8/20) |
+  | UT with dynamic halting | 0.21 (0/20) | 0.29 (0/20) | 4.55 (3/20) | 7.78 (5/20) |
+
+  The dynamic-halting row is the lowest error in every column of this table. It is not a failed-task count of 0/20 on the 1K setups.
+
+  Table 2, Section 3.2, subject-verb agreement accuracy by number of attractors.
+
+  | Model | 0 | 1 | 2 | 3 | 4 | 5 | Total |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | Best Stack-RNN | 0.994 | 0.979 | 0.965 | 0.935 | 0.916 | 0.880 | 0.992 |
+  | Best LSTM | 0.993 | 0.972 | 0.950 | 0.922 | 0.900 | 0.842 | 0.991 |
+  | Best Attention | 0.994 | 0.977 | 0.959 | 0.929 | 0.907 | 0.842 | 0.992 |
+  | Transformer | 0.973 | 0.941 | 0.932 | 0.917 | 0.901 | 0.883 | 0.962 |
+  | Universal Transformer | 0.993 | 0.971 | 0.969 | 0.940 | 0.921 | 0.892 | 0.992 |
+  | UT with ACT | 0.994 | 0.969 | 0.967 | 0.944 | 0.932 | 0.907 | 0.992 |
+  | Δ, UT with ACT minus best | 0 | -0.008 | 0.002 | 0.009 | 0.016 | 0.027 | – |
+
+  Table 3, Section 3.3, LAMBADA. Each language-modeling cell is perplexity, with accuracy in parentheses. The control, development, and test columns are printed in that order.
+
+  | Model | LM control | LM dev | LM test | RC control | RC dev | RC test |
+  |---|---|---|---|---|---|---|
+  | Neural Cache | 129 | 139 | – | – | – | – |
+  | Dhingra et al. | – | – | – | – | – | 0.5569 |
+  | Transformer | 142 (0.19) | 5122 (0.0) | 7321 (0.0) | 0.4102 | 0.4401 | 0.3988 |
+  | LSTM | 138 (0.23) | 4966 (0.0) | 5174 (0.0) | 0.1103 | 0.2316 | 0.2007 |
+  | UT base, 6 steps fixed | 131 (0.32) | 279 (0.18) | 319 (0.17) | 0.4801 | 0.5422 | 0.5216 |
+  | UT with dynamic halting | 130 (0.32) | 134 (0.22) | 142 (0.19) | 0.4603 | 0.5831 | 0.5625 |
+  | UT base, 8 steps fixed | 129 (0.32) | 192 (0.21) | 202 (0.18) | – | – | – |
+  | UT base, 9 steps fixed | 129 (0.33) | 214 (0.21) | 239 (0.17) | – | – | – |
+
+  The HTML prints the 8-step and 9-step control cells without a space, as `129(0.32)` and `129(0.33)`. Section 3.3 says the best fixed UT used 6 steps, the dynamic model averaged 8.2 ± 2.1 steps on the test set, and the fixed 8-step and 9-step models beat the 6-step model but not the dynamic model. The test perplexities above are 319, 202, 239, and 142, which matches that sentence. The dynamic model's reading-comprehension control accuracy, 0.4603, is below the fixed 6-step model's 0.4801.
+
+  Table 4, Section 3.4. Trained at length 40 and evaluated at length 400. The caption says the Neural GPU used a curriculum and the other models did not.
+
+  | Model | Copy char | Copy seq | Reverse char | Reverse seq | Addition char | Addition seq |
+  |---|---:|---:|---:|---:|---:|---:|
+  | LSTM | 0.45 | 0.09 | 0.66 | 0.11 | 0.08 | 0.0 |
+  | Transformer | 0.53 | 0.03 | 0.13 | 0.06 | 0.07 | 0.0 |
+  | Universal Transformer | 0.91 | 0.35 | 0.96 | 0.46 | 0.34 | 0.02 |
+  | Neural GPU | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+
+  Table 5, Section 3.5, Learning to Execute memorization, maximum length 55.
+
+  | Model | Copy char | Copy seq | Double char | Double seq | Reverse char | Reverse seq |
+  |---|---:|---:|---:|---:|---:|---:|
+  | LSTM | 0.78 | 0.11 | 0.51 | 0.047 | 0.91 | 0.32 |
+  | Transformer | 0.98 | 0.63 | 0.94 | 0.55 | 0.81 | 0.26 |
+  | Universal Transformer | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+
+  Table 6, Section 3.5, program evaluation, maximum nesting 2 and length 5.
+
+  | Model | Program char | Program seq | Control char | Control seq | Addition char | Addition seq |
+  |---|---:|---:|---:|---:|---:|---:|
+  | LSTM | 0.53 | 0.12 | 0.68 | 0.21 | 0.83 | 0.11 |
+  | Transformer | 0.71 | 0.29 | 0.93 | 0.66 | 1.0 | 1.0 |
+  | Universal Transformer | 0.89 | 0.63 | 1.0 | 1.0 | 1.0 | 1.0 |
+
+  Table 7, Section 3.6, WMT14 English-German BLEU. The caption says the base rows have the same parameter count and were trained on 8x P100.
+
+  | Model | BLEU |
+  |---|---:|
+  | Universal Transformer small | 26.8 |
+  | Transformer base | 28.0 |
+  | Weighted Transformer base | 28.4 |
+  | Universal Transformer base | 28.9 |
+
+  The prose says the base UT is 0.9 BLEU over the Transformer base and 0.5 BLEU over the Weighted Transformer base. Those differences match 28.9 − 28.0 and 28.9 − 28.4. The small UT, 26.8, is below the Transformer base.
 
 ## 2. Reasoning with Latent Thoughts: On the Power of Looped Transformers
 
@@ -219,7 +291,48 @@ Training regime is one of: from scratch, continued training of a pretrained mode
 - Located comparisons:
   - Figure 2, Section 4.1: initializing from Llama-3.2-1B beats a random initialization on loss and benchmark accuracy per training FLOP.
   - Figure 3, Section 4.2: a curriculum that raises the average number of recurrences during training.
-  - Section 1: on mathematics, the converted recurrent model beats simply post-training the original non-recurrent model at the same compute budget. The per-point curves are in the later GSM8K and MATH figures. Those points were not re-copied.
+  - Section 1: on mathematics, the converted recurrent model beats simply post-training the original non-recurrent model at the same compute budget. Figure 7 states that comparison at test recurrence 32. The training-step curves in Figures 5, 6, and 20–43 are images. The HTML does not list those intermediate coordinates, so they were not copied. The final-checkpoint cells that the captions point at are below.
+- Figure 7's stated setting is test recurrence 32 for every recurrent model. These GSM8K and MATH cells are the test-recurrence-32 rows, and the non-recurrent rows, of Appendix Tables 3–5. They are continued-training numbers, not frozen Qwen3-4B numbers.
+
+  | Source row | Train recurrence | GSM8K | MATH |
+  |---|---:|---:|---:|
+  | TinyLlama 4,8,4, Appendix Table 3 | 4 | 37.9 | 26.0 |
+  | TinyLlama 4,8,4, Appendix Table 3 | 8 | 41.0 | 25.9 |
+  | TinyLlama 4,8,4, Appendix Table 3 | 16 | 43.7 | 29.0 |
+  | TinyLlama 4,8,4, Appendix Table 3 | 32 | 45.0 | 27.1 |
+  | TinyLlama non-recurrent, Appendix Table 3 | – | 26.6 | 24.0 |
+  | OLMo 4,6,4, Appendix Table 4 | 4 | 40.6 | 27.6 |
+  | OLMo 4,6,4, Appendix Table 4 | 8 | 44.6 | 28.1 |
+  | OLMo 4,6,4, Appendix Table 4 | 16 | 48.3 | 29.0 |
+  | OLMo 4,6,4, Appendix Table 4 | 32 | 51.6 | 29.3 |
+  | OLMo non-recurrent, Appendix Table 4 | – | 35.3 | 25.1 |
+  | Llama 4,6,4, Appendix Table 5 | 4 | 40.0 | 28.9 |
+  | Llama 4,6,4, Appendix Table 5 | 8 | 44.7 | 29.6 |
+  | Llama 4,6,4, Appendix Table 5 | 16 | 45.3 | 28.4 |
+  | Llama 4,6,4, Appendix Table 5 | 32 | 49.4 | 31.5 |
+  | Llama non-recurrent, Appendix Table 5 | – | 37.1 | 27.4 |
+
+  At test recurrence 32, every recurrent row above is above its non-recurrent row on GSM8K. On MATH, the TinyLlama train-recurrence-8 row is 25.9 against the non-recurrent 24.0, and the Llama train-recurrence-16 row is 28.4 against the non-recurrent 27.4. The HTML prints the OLMo non-recurrent name as `Olmo-2`.
+- Table 1 and Appendix Table 6 give the TinyLlama 4,8,4 model trained at recurrence 4. Table 1 prints only test recurrences 1 and 32. Table 6 prints 1, 2, 4, 8, 16, and 32, and its 1 and 32 cells match Table 1. The caption prints "two phrase training".
+
+  | Setting | Test recurrence | GSM8K | MATH |
+  |---|---:|---:|---:|
+  | Single phase | 1 | 25.6 | 8.8 |
+  | Single phase | 2 | 44.1 | 13.8 |
+  | Single phase | 4 | 51.2 | 14.5 |
+  | Single phase | 8 | 51.8 | 14.1 |
+  | Single phase | 16 | 51.9 | 14.4 |
+  | Single phase | 32 | 52.0 | 14.5 |
+  | Two phase | 1 | 26.5 | 9.7 |
+  | Two phase | 2 | 44.6 | 12.3 |
+  | Two phase | 4 | 51.7 | 13.6 |
+  | Two phase | 8 | 52.0 | 14.3 |
+  | Two phase | 16 | 51.4 | 14.3 |
+  | Two phase | 32 | 51.2 | 14.2 |
+  | Static depth, single phase | – | 46.2 | 14.4 |
+  | Static depth, two phase | – | 45.2 | 12.8 |
+
+  On GSM8K, two-phase recurrence at test recurrence 32 is 51.2, above the two-phase static model at 45.2 and below the single-phase recurrent model at 52.0. On MATH, the two-phase recurrent model at 14.2 is above the two-phase static model at 12.8 and below the single-phase recurrent model at 14.5. Table 6 also prints the released Huginn-0125 numbers, GSM8K 42.08 and MATH 12.58 at recurrence 32, and says they were not re-evaluated under this paper's context limit.
 - Section 1 also cites Geiping et al. (2025) as the from-scratch 800-billion-token recurrent baseline. That matches paper 3 above.
 
 ## 5. Training-Free Looped Transformers
@@ -331,5 +444,6 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; McLeish et al. GSM8K and MATH curves. Saunshi et al. Table 3 and Appendix Tables 5–8, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 are now transcribed.
-- Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
+- Universal Transformer Tables 1–7 and the McLeish GSM8K and MATH cells printed in Table 1 and Appendix Tables 3–6 are now transcribed. Saunshi et al. Table 3 and Appendix Tables 5–8, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 were already transcribed.
+- The McLeish training-step curves in Figures 5, 6, and 20–43 remain image-only. Their intermediate coordinates are not a table in the HTML and were not estimated from the figure.
+- The listed table cells are ready for review. EXP-000 is still `status:review`, so EXP-001 has not been started.
