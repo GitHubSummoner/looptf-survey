@@ -119,7 +119,22 @@ Training regime is one of: from scratch, continued training of a pretrained mode
   | OLMo-2-1124-7B | 7B | 4T | 21.80 | 10.36 |
   | Ours (r=32) | 3.5B | 0.8T | 24.80 | 23.17 |
 
-  Table 5 and Figure 6 were not re-copied.
+- Table 5 was read from the HTML. It compares closed-book and open-book QA, in percent. The caption says the open exam places a relevant fact before the question. The closed column matches Table 1's OBQA column to one decimal for every model in both tables except the recurrent row: Table 1 prints 38.80 and this table prints 38.2. The open-book lift for that row is +11.0, from 38.2 to 49.2. That open score sits 0.6 below OLMo-7B and 4.2 below OLMo-2-1124. The closed gap to those two models is 4.0 and 8.0.
+
+  | Model | Closed | Open | Δ |
+  |---|---:|---:|---:|
+  | Amber | 41.0 | 46.0 | +5.0 |
+  | Pythia-2.8b | 35.4 | 44.8 | +9.4 |
+  | Pythia-6.9b | 37.2 | 44.2 | +7.0 |
+  | Pythia-12b | 35.4 | 48.0 | +12.6 |
+  | OLMo-1B | 36.4 | 43.6 | +7.2 |
+  | OLMo-7B | 42.2 | 49.8 | +7.6 |
+  | OLMo-7B-0424 | 41.6 | 50.6 | +9.0 |
+  | OLMo-7B-0724 | 41.6 | 53.2 | +11.6 |
+  | OLMo-2-1124 | 46.2 | 53.4 | +7.2 |
+  | Ours (r=32) | 38.2 | 49.2 | +11.0 |
+
+  Figure 6 was not re-copied.
 
 ## 4. Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence
 
@@ -240,5 +255,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Table 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–4, and Shapiro Tables 5–7 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
