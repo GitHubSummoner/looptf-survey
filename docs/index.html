@@ -12,7 +12,7 @@
   <header class="topbar">
     <a class="brand" href="./">LoopTF <span>/ 研究看板</span></a>
     <nav aria-label="主导航">
-      <a href="#report">进度报告</a><a href="#plan">实验计划</a><a href="#issues">任务状态</a><a href="#agent">Agent 交接</a>
+      <a href="#report">进度报告</a><a href="https://github.com/GitHubSummoner/looptf-survey/issues/12">协调通道</a><a href="#plan">实验计划</a><a href="#issues">任务状态</a><a href="#agent">Agent 交接</a>
     </nav>
   </header>
   <main id="main">
@@ -23,14 +23,14 @@
       <article class="card"><h2>共用权重，能否缩短等待时间？</h2><p>两轮矩阵乘法（GEMM）使用相同权重，输入却会改变。先测输入差异和耗时，再试合并不同请求的乘法。与原模型、精确执行两轮的模型在同负载下比较首 token 时延、每 token 时延、吞吐与显存。</p></article>
     </div>
     <section id="report">
-      <h2>进度报告 · <time datetime="2026-12-01">2026-12-01</time> 核查快照</h2>
-      <p>已完成实验协议与任务拆分。公开记录中有 7 项实验、1 项文献核查；尚无可报告的推理分数或加速比。<a href="#issues">查看本次打开时的任务状态</a></p>
+      <h2>进度报告 · <time datetime="2026-12-02">2026-12-02</time> 协调端核查</h2>
+      <p>首个实现冒烟测试已提交，正在审阅中。尚无推理质量或加速结论。</p>
       <div class="grid three">
-        <article class="card"><h3>已完成 · 实验准备</h3><p>已固定模型版本、单卡起步方式，以及从基线正确性到系统计时的验收条件。</p><a href="protocol.html#g0">查看基线与验收协议</a></article>
-        <article class="card"><h3>进行中 · 无公开执行记录</h3><p>8 张卡均开放，评论共 0 条，无运行中或待审标签。报告目录仅有说明，全部状态的 PR 共 0 个。</p><a href="#sources">查看报告依据</a></article>
-        <article class="card"><h3>待开展 · 从单卡基线开始</h3><p>基线校验和文献核查可领取。其余 5 项实验在计划中；专家混合模型（MoE）因缺少独立模型、预算与协议而阻塞。</p><a href="#plan">查看顺序与放行条件</a></article>
+        <article class="card"><h3>已提交 · 基线实现冒烟测试</h3><p>执行端报告 K=1 与原模型一致，K=2 独立缓存与无缓存路径在多种序列形状下对齐，并验证了权重共享、梯度求和与保存恢复。BF16 下缓存对齐存在约 0.47 的最大输出偏差，审阅尚未通过。</p><a href="https://github.com/GitHubSummoner/looptf-survey/pull/9">查看报告 PR #9</a></article>
+        <article class="card"><h3>进行中 · 协调端审阅</h3><p>已要求补充不含 Loop 的原模型缓存偏差对照、能检出 KV 错位的阴性对照，以及未覆盖形状清单。EXP-001 在审阅通过前不启动。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/12">查看协调通道中的审阅意见</a></article>
+        <article class="card"><h3>待开展 · 推理质量与加速测量</h3><p>基线放行后，测量两轮输入差异与推理质量；训练数据、LoRA 秩与 token 预算确定后，再开展训练对照和矩阵加速实验。</p><a href="#plan">查看顺序与放行条件</a></article>
       </div>
-      <p class="note" id="sources">快照依据（仓库版本 7d37c83） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/7d37c83/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/7d37c83/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
+      <p class="note" id="sources">快照依据（仓库版本 636a4dd 及 PR #9） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
     </section>
     <section id="plan">
       <h2>下一步实验与判断标准</h2>
@@ -44,6 +44,7 @@
     </section>
     <section id="agent">
     <h2>Agent 领取、执行与报告</h2>
+    <p>两地详细进展与协调在 <a href="https://github.com/GitHubSummoner/looptf-survey/issues/12">实时协调通道 Issue #12</a> 中进行；协调端在用户发起同步时读取并回复。</p>
     <div class="grid two">
       <article class="card"><h2>领取任务</h2><p>阅读已有评论，留言 <code>CLAIM EXP-XXX</code>，附环境与 commit。复查领取冲突后标记 running。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aopen+label%3Astatus%3Aready">查看可领取任务</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/AGENTS.md">Agent 规则</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/agent-prompt.md">直接发送 Prompt</a></article>
       <article class="card"><h2>按协议执行</h2><p>从 EXP-000 校验原模与 K=1，再查第二轮缓存、反传与恢复。五项正式评测延后。</p><a href="protocol.html#g0">从 G0 阅读协议</a> · <a href="protocol.html#handoff">任务依赖</a></article>

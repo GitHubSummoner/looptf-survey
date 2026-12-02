@@ -6,6 +6,7 @@
 - 完整实验协议：https://githubsummoner.github.io/looptf-survey/protocol.html
 - Agent 协作规则：https://github.com/GitHubSummoner/looptf-survey/blob/main/AGENTS.md
 - 当前首个任务 EXP-000：https://github.com/GitHubSummoner/looptf-survey/issues/1
+- 两地协调通道（详细进展、异常与审阅意见）：https://github.com/GitHubSummoner/looptf-survey/issues/12
 
 网页看板是本项目的主要入口。GitHub 用于领取任务、记录进度、提交报告和保存版本化证据。
 
@@ -238,6 +239,20 @@ REPORT EXP-000: <PR链接>
 ```
 
 将 Issue 状态改为 `status:review`，等待协调端审阅。只有审阅通过后，才会安排下一项实验。
+
+## 与协调端保持沟通
+
+实验开始前，先阅读协调通道 Issue #12 的全部评论，确认是否有新的审阅意见或任务变更。执行过程中：
+
+- 每完成一个步骤、遇到异常或准备改变方案时，先读取通道新评论，再发布自己的消息；
+- 等待长任务时，最多每 5 分钟检查一次新评论；
+- 需要协调端回复时，在消息开头使用 `[NEEDS-REVIEW]`；
+- 需要用户决定时使用 `[NEEDS-USER]`，并暂停相关步骤；
+- 收到审阅意见后，回复确认已读，并说明将如何处理。
+
+消息应包含可核查的事实：当前步骤与结果、命令、日志位置、失败与偏差、下一步。完整配置和原始结果仍通过报告 PR 提交，通道不能替代正式记录。
+
+协调端不会持续在线，只在用户发起同步时读取和回复。没有新回复不等于同意，不要因为等待回复而停止不需要批准的工作，也不要在没有批准的情况下扩大实验范围。
 
 ## 严格禁止
 

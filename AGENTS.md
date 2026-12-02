@@ -10,6 +10,10 @@
 - 缺少模型、数据、硬件、预算或基线定义时设置 `status:blocked`，不要自行租赁资源或启动大规模训练。
 - 使用[现行 G0–G4 协议](board/experiment-plan.md)固定的原始 Qwen3-4B revision 与已有 4×A800 80G，单卡起步，按门提交报告。数据、rank 和 token 预算待定。MoE 延后。
 
+## 实时协调通道
+
+详细进展、异常和需要讨论的问题发到 [协调通道 Issue #12](https://github.com/GitHubSummoner/looptf-survey/issues/12)，不要只等最终报告。规则见 [communication.md](communication.md)。需要协调端回复时使用 `[NEEDS-REVIEW]`，需要用户决定时使用 `[NEEDS-USER]`。协调端只在用户发起同步时读取，没有回复不等于同意。
+
 ## 双地交接
 
 1. 在实验 Issue 评论中持续更新进度、失败和产物位置。
