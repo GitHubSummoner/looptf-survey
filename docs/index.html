@@ -30,7 +30,7 @@
         <article class="card"><h3>已完成 · 两轮输入差异很大（EXP-001）</h3><p>在未经训练的模型上，第二轮与第一轮喂给同一个矩阵的输入相差很大：相对差异中位数约 0.83，差异既不稀疏也不低秩。因此“只算两轮之间的变化”目前没有数据支持。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-001">查看 EXP-001 报告</a></article>
         <article class="card"><article class="card"><h3>已完成 · 多一轮计算多花约三分之一时间（EXP-003）</h3><p>两轮计算的耗时是原模型的 1.33–1.35 倍，与层数比一致，目前没有任何节省。逐 token 生成阶段的时间主要花在读取权重上，且批量从 1 增加到 8 时单次耗时基本不变，说明有合并空间。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-003">查看 EXP-003 报告</a></article>
       </div>
-      <p class="note" id="sources">快照依据（主分支 3195865 及协调通道） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
+      <p class="note" id="sources">快照依据（主分支 d0c7b36 及协调通道） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
     </section>
     <section id="plan">
       <h2>下一步实验与判断标准</h2>
