@@ -54,7 +54,17 @@ Training regime is one of: from scratch, continued training of a pretrained mode
 - Regime: from scratch. The abstract and Section 4 train a recurrent-depth model to 3.5 billion parameters and 800 billion tokens. Section 1 contrasts this with chain-of-thought token scaling.
 - Architecture: Section 3 and Figure 2 split the network into prelude P, a shared recurrent block R, and coda C. Section 3.2 writes the shape as (l_P, l_R, l_C). The large run in Section 4.1 uses (2, 4, 2) and mean recurrence 32. An adapter maps the concatenation of the recurrent state and the prelude state into the recurrent block. Section 3.3 truncates backpropagation to the last k iterations and fixes k=8.
 - Inference behavior claimed by the paper, not re-measured here: Section 6 discusses zero-shot adaptive compute, KV-cache sharing, continuous chain-of-thought, and self-speculative decoding. Those are properties of this trained recurrent model. They are not evidence that the same tricks are valid on an unmodified Qwen3-4B checkpoint.
-- Tables 1–5 and Figure 6 report lm-eval, math, code, and the non-recurrent baseline trained in the same setup. Cells were not re-copied.
+- Table 4, Section 5.1, was read from the HTML. It compares the recurrent model with a fixed-depth baseline trained in the same setup. The GSM8K CoT cells are printed as two numbers separated by a slash; the header does not say which is strict and which is flexible, so both are copied as printed. `r` is the test-time recurrence.
+
+  | Model | Tokens | ARC-E | ARC-C | HellaSwag | MMLU | OBQA | PiQA | SciQ | WinoGrande | GSM8K CoT |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+  | Fixed-depth baseline | 0.18T | 46.42 | 26.96 | 37.34 | 24.16 | 29.60 | 64.47 | 73.20 | 51.78 | 1.82/2.20 |
+  | Ours, early checkpoint, r=32 | 0.18T | 53.62 | 29.18 | 48.80 | 25.59 | 31.40 | 68.88 | 80.60 | 52.88 | 9.02/10.24 |
+  | Ours, early checkpoint, r=1 | 0.18T | 34.01 | 23.72 | 29.19 | 23.47 | 25.60 | 53.26 | 54.10 | 53.75 | 0.00/0.15 |
+  | Ours, r=32 | 0.8T | 69.91 | 38.23 | 65.21 | 31.38 | 38.80 | 76.22 | 93.50 | 59.43 | 34.80/42.08 |
+  | Ours, r=1 | 0.8T | 34.89 | 24.06 | 29.34 | 23.60 | 26.80 | 55.33 | 47.10 | 49.41 | 0.00/0.00 |
+
+  At the same 0.18T tokens, r=32 beats the fixed-depth baseline on every column in this table, and r=1 is worse on all of them except WinoGrande. Tables 1–3 and 5, and Figure 6, were not re-copied.
 
 ## 4. Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence
 
@@ -128,5 +138,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 1–5; McLeish et al. GSM8K and MATH curves; Shapiro Tables 5–7; Saunshi et al. Appendix A.3 Tables 5–8; Chen et al. Appendix D Table 6. Saunshi et al. Table 3 and Chen et al. Table 3 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 1–3 and 5; McLeish et al. GSM8K and MATH curves; Shapiro Tables 5–7; Saunshi et al. Appendix A.3 Tables 5–8; Chen et al. Appendix D Table 6. Saunshi et al. Table 3, Chen et al. Table 3, and Geiping et al. Table 4 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
