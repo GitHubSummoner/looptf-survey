@@ -1,6 +1,10 @@
 # Experiment reports
 
-当前尚无实验结果。外部 agent 按下面模板提交独立报告到 `experiments/reports/EXP-XXX/<run-id>.md`，通过 PR 回链原 Issue。协调端在此维护审阅后的报告索引；不要多人追加同一文件。
+| 实验 | 结论 | 报告 |
+|---|---|---|
+| EXP-000 | 通过（限 FP32 eager）。BF16 SDPA 缓存路径不作为正确性证据。 | [冒烟测试](../experiments/reports/EXP-000/20261202-025309-cursor-grok47.md) · [审阅补测](../experiments/reports/EXP-000/20261202-160213-review-cursor-grok47.md) |
+
+以下为历史说明。外部 agent 按下面模板提交独立报告到 `experiments/reports/EXP-XXX/<run-id>.md`，通过 PR 回链原 Issue。协调端在此维护审阅后的报告索引；不要多人追加同一文件。
 
 ## Report template
 
