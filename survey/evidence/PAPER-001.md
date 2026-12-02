@@ -84,7 +84,24 @@ Training regime is one of: from scratch, continued training of a pretrained mode
   | Ours, r=16 | 3.5B | 0.8T | 69.49 | 37.71 | 64.67 | 31.25 | 37.60 | 75.79 | 93.90 | 57.77 |
   | Ours, r=32 | 3.5B | 0.8T | 69.91 | 38.23 | 65.21 | 31.38 | 38.80 | 76.22 | 93.50 | 59.43 |
 
-  Tables 2, 3, and 5, and Figure 6, were not re-copied.
+- Table 2 was read from the HTML. It is mathematical reasoning. The caption reports flexible and strict extract for GSM8K and GSM8K CoT, extract match for Minerva MATH, and acc norm for MathQA. The slash cells do not say which side is flexible and which is strict, so both numbers are copied as printed. The system-prompt GSM8K CoT cell, 34.80/42.08, is the same pair as Table 4's 0.8T r=32 GSM8K CoT cell. The no-system-prompt row is not in Table 4.
+
+  | Model | GSM8K | GSM8K CoT | Minerva MATH | MathQA |
+  |---|---:|---:|---:|---:|
+  | Random | 0.00 | 0.00 | 0.00 | 20.00 |
+  | Amber | 3.94/4.32 | 3.34/5.16 | 1.94 | 25.26 |
+  | Pythia-2.8b | 1.59/2.12 | 1.90/2.81 | 1.96 | 24.52 |
+  | Pythia-6.9b | 2.05/2.43 | 2.81/2.88 | 1.38 | 25.96 |
+  | Pythia-12b | 3.49/4.62 | 3.34/4.62 | 2.56 | 25.80 |
+  | OLMo-1B | 1.82/2.27 | 1.59/2.58 | 1.60 | 23.38 |
+  | OLMo-7B | 4.02/4.09 | 6.07/7.28 | 2.12 | 25.26 |
+  | OLMo-7B-0424 | 27.07/27.29 | 26.23/26.23 | 5.56 | 28.48 |
+  | OLMo-7B-0724 | 28.66/28.73 | 28.89/28.89 | 5.62 | 27.84 |
+  | OLMo-2-1124-7B | 66.72/66.79 | 61.94/66.19 | 19.08 | 37.59 |
+  | Our w/o sys. prompt (r=32) | 28.05/28.20 | 32.60/34.57 | 12.58 | 26.60 |
+  | Our w/ sys. prompt (r=32) | 24.87/38.13 | 34.80/42.08 | 11.24 | 27.97 |
+
+  Tables 3 and 5, and Figure 6, were not re-copied.
 
 ## 4. Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence
 
@@ -205,5 +222,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 2, 3, and 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1 and 4, and Shapiro Tables 5–7 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 3 and 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1, 2, and 4, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
