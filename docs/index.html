@@ -24,13 +24,13 @@
     </div>
     <section id="report">
       <h2>进度报告 · <time datetime="2026-12-02">2026-12-02</time> 协调端核查</h2>
-      <p>首个实现冒烟测试已提交，正在审阅中。尚无推理质量或加速结论。</p>
+      <p>基线实现已通过 FP32 审阅，开始测量两轮输入差异。尚无推理质量或加速结论。</p>
       <div class="grid three">
-        <article class="card"><h3>已提交 · 基线实现冒烟测试</h3><p>执行端报告 K=1 与原模型一致，K=2 独立缓存与无缓存路径在多种序列形状下对齐，并验证了权重共享、梯度求和与保存恢复。BF16 下缓存对齐存在约 0.47 的最大输出偏差，审阅尚未通过。</p><a href="https://github.com/GitHubSummoner/looptf-survey/pull/9">查看报告 PR #9</a></article>
-        <article class="card"><h3>进行中 · 协调端审阅</h3><p>已要求补充不含 Loop 的原模型缓存偏差对照、能检出 KV 错位的阴性对照，以及未覆盖形状清单。EXP-001 在审阅通过前不启动。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/12">查看协调通道中的审阅意见</a></article>
+        <article class="card"><h3>已提交 · 基线实现冒烟测试</h3><p>执行端报告 K=1 与原模型一致，K=2 独立缓存与无缓存路径在多种序列形状下对齐，并验证了权重共享、梯度求和与保存恢复。BF16 下缓存对齐偏差与原模型自身偏差同量级，尚不能作为正确性证据。</p><a href="https://github.com/GitHubSummoner/looptf-survey/pull/9">查看报告 PR #9</a></article>
+        <article class="card"><h3>进行中 · 测量两轮输入差异（EXP-001）</h3><p>基线实现的 FP32 路径已通过审阅：故意弄错缓存时误差明显变大，说明测试能发现问题。BF16 缓存路径尚不能作为正确性证据，只用于计时。现开始采集两轮在各矩阵乘法输入处的差异。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/2">查看 EXP-001</a></article>
         <article class="card"><h3>待开展 · 推理质量与加速测量</h3><p>基线放行后，测量两轮输入差异与推理质量；训练数据、LoRA 秩与 token 预算确定后，再开展训练对照和矩阵加速实验。</p><a href="#plan">查看顺序与放行条件</a></article>
       </div>
-      <p class="note" id="sources">快照依据（仓库版本 636a4dd 及 PR #9） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
+      <p class="note" id="sources">快照依据（PR #9、PR #13 及协调通道） · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
     </section>
     <section id="plan">
       <h2>下一步实验与判断标准</h2>
