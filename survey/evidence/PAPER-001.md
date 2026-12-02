@@ -103,7 +103,26 @@ Training regime is one of: from scratch, continued training of a pretrained mode
   | Loop (4 ⊗ 6) | 4x / 24x | 19.9 | 49.1 | 1.7 | 29.3 | 35.9 | 12.6 | 24.8 |
   | Regularized (k=4) | 24x / 24x | 35.0 | 53.9 | 3.2 | 52.2 | 50.9 | 23.0 | 36.4 |
 
-  The 12-layer loop average 34.3 and the 6-layer loop average 29.8 are above the baseline average 29.3. The 8-layer loop average 28.4 and the 4-layer loop average 24.8 are below it. The 12-layer loop is below the baseline only on MAWPS-MultiArith, 2.0 versus 2.7, and it ties its iso-param base there at 2.0. The 6-layer loop is below its iso-param base on MAWPS-MultiArith, 0.7 versus 1.3. The four regularized averages are 32.3, 32.8, 31.0, and 36.4, all above 29.3. Table 8 was not re-copied.
+  The 12-layer loop average 34.3 and the 6-layer loop average 29.8 are above the baseline average 29.3. The 8-layer loop average 28.4 and the 4-layer loop average 24.8 are below it. The 12-layer loop is below the baseline only on MAWPS-MultiArith, 2.0 versus 2.7, and it ties its iso-param base there at 2.0. The 6-layer loop is below its iso-param base on MAWPS-MultiArith, 0.7 versus 1.3. The four regularized averages are 32.3, 32.8, 31.0, and 36.4, all above 29.3.
+- Appendix A.3, Table 8, was read from the HTML. It is the reasoning-primitives split of the same models. The HTML header breaks the four task names across two rows; they are joined below as printed. The average column matches Table 3's reasoning column for the baseline, the base rows, and the loop rows.
+
+  | Setting | Params / FLOPs | Code Depth-0 | Math Depth-0 | Code Depth-1 | Math Depth-1 | Average |
+  |---|---|---:|---:|---:|---:|---:|
+  | Baseline | 24x / 24x | 71.1 | 72.5 | 24.2 | 22.3 | 47.5 |
+  | Base (12 ⊗ 1) | 12x / 12x | 52.2 | 51.6 | 20.7 | 18.3 | 35.7 |
+  | Loop (12 ⊗ 2) | 12x / 24x | 73.5 | 86.5 | 21.3 | 23.6 | 51.2 |
+  | Regularized (k=12) | 24x / 24x | 75.1 | 74.9 | 27.0 | 25.7 | 50.7 |
+  | Base (8 ⊗ 1) | 8x / 8x | 48.7 | 42.0 | 21.4 | 19.8 | 33.0 |
+  | Loop (8 ⊗ 3) | 8x / 24x | 88.4 | 86.9 | 23.1 | 22.9 | 55.3 |
+  | Regularized (k=8) | 24x / 24x | 92.2 | 86.7 | 23.1 | 23.3 | 56.3 |
+  | Base (6 ⊗ 1) | 6x / 6x | 26.3 | 29.7 | 20.2 | 20.1 | 24.1 |
+  | Loop (6 ⊗ 4) | 6x / 24x | 90.6 | 88.1 | 24.1 | 21.7 | 56.1 |
+  | Regularized (k=6) | 24x / 24x | 84.0 | 79.7 | 31.4 | 28.3 | 55.8 |
+  | Base (4 ⊗ 1) | 4x / 4x | 19.3 | 23.3 | 17.3 | 17.6 | 19.4 |
+  | Loop (4 ⊗ 6) | 4x / 24x | 87.9 | 90.0 | 24.8 | 24.8 | 56.9 |
+  | Regularized (k=4) | 24x / 24x | 88.0 | 86.9 | 27.9 | 25.8 | 57.2 |
+
+  Each loop row is above its iso-param base on all four tasks, and each loop average is above the 24-layer baseline average 47.5. The 12-layer and 8-layer loops are below that baseline on Code Depth-1, 21.3 and 23.1 versus 24.2. The 6-layer loop is below it on both depth-1 tasks, 24.1 versus 24.2 and 21.7 versus 22.3. The 4-layer loop is above the baseline on all four tasks. The four regularized averages are 50.7, 56.3, 55.8, and 57.2, all above 47.5. Appendix Tables 5–8 are now transcribed.
 
 ## 3. Scaling up Test-Time Compute with Latent Reasoning
 
@@ -312,5 +331,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Table 8. Saunshi et al. Table 3 and Appendix Tables 5–7, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; McLeish et al. GSM8K and MATH curves. Saunshi et al. Table 3 and Appendix Tables 5–8, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
