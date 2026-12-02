@@ -1,0 +1,2410 @@
+{
+  "agent": "cursor-grok-4.7",
+  "date": "2026-12-02 02:49:46 +0800",
+  "hardware": "4x NVIDIA A800 80GB PCIe, PCIe gen4 x16, no NVLink; smoke test uses cuda:0 only",
+  "driver_cuda": "driver 570.133.20, CUDA 12.8",
+  "repo_commit": "636a4ddb1f1bef7a5a013bfa4d6ca25e0cee5a09",
+  "command": "CUDA_VISIBLE_DEVICES=0 python -m experiments.exp000.run_exp000 --output-dir experiments/reports/EXP-000",
+  "results": [
+    {
+      "name": "qwen-fp32-eager calibration",
+      "pass": true,
+      "calibration": true,
+      "max_abs": null,
+      "rel_l2": null,
+      "notes": "{\"measurements\": [{\"name\": \"repeat_short\", \"max_abs\": 0.0, \"rel_l2\": {\"defined\": true, \"numer\": 0.0, \"denom\": 5691.80126953125, \"value\": 0.0}, \"top1_mismatch\": 0}, {\"name\": \"repeat_long\", \"max_abs\": 0.0, \"rel_l2\": {\"defined\": true, \"numer\": 0.0, \"denom\": 11402.94921875, \"value\": 0.0}, \"top1_mismatch\": 0}, {\"name\": \"incremental_short\", \"max_abs\": 6.103515625e-05, \"rel_l2\": {\"defined\": true, \"numer\": 0.008912108838558197, \"denom\": 5691.80126953125, \"value\": 1.5657800433521032e-06}, \"top1_mismatch\": 0}, {\"name\": \"incremental_long\", \"max_abs\": 4.57763671875e-05, \"rel_l2\": {\"defined\": true, \"numer\": 0.015381548553705215, \"denom\": 11402.94921875, \"value\": 1.3489096775431709e-06}, \"top1_mismatch\": 0}, {\"name\": \"chunk_short\", \"max_abs\": 6.389617919921875e-05, \"rel_l2\": {\"defined\": true, \"numer\": 0.009289405308663845, \"denom\": 5691.80126953125, \"value\": 1.632067753031173e-06}, \"top1_mismatch\": 0}], \"tol_same\": {\"name\": \"same-op\", \"atol\": 0.0, \"rtol\": 0.0, \"basis\": \"REPEAT_FACTOR x original full-forward repeat, measured before wrapper comparisons\"}, \"tol_cache\": {\"name\": \"cache-op\", \"atol\": 0.0006389617919921875, \"rtol\": 1.632067753031173e-05, \"basis\": \"REPEAT_FACTOR x max(original repeat, original incremental/chunk vs full)\"}}",
+      "tol_same": {
+        "name": "same-op",
+        "atol": 0.0,
+        "rtol": 0.0,
+        "basis": "REPEAT_FACTOR x original full-forward repeat, measured before wrapper comparisons"
+      },
+      "tol_cache": {
+        "name": "cache-op",
+        "atol": 0.0006389617919921875,
+        "rtol": 1.632067753031173e-05,
+        "basis": "REPEAT_FACTOR x max(original repeat, original incremental/chunk vs full)"
+      }
+    },
+    {
+      "name": "qwen-fp32-eager fixed original vs K=1 full forward",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 7557.37353515625,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "loss_delta=0.000e+00 top1_mismatch=0",
+      "top1_mismatch": 0,
+      "loss_delta": 0.0,
+      "per_position_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-fp32-eager fixed original vs K=1 per-layer hidden",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 91420.62543647249,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "worst_layer=35 n_layers=36"
+    },
+    {
+      "name": "qwen-fp32-eager fixed original vs K=1 decode",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 7.152557373046875e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.01445335429161787,
+        "denom": 7557.37353515625,
+        "value": 1.9124837781779757e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill 1 token then decode the rest, compared with the original full forward",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager fixed K=1 decode vs original decode",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 7557.373046875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "both paths are prefill+decode"
+    },
+    {
+      "name": "qwen-fp32-eager L17 original vs K=1 full forward",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 5691.80126953125,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "loss_delta=0.000e+00 top1_mismatch=0",
+      "top1_mismatch": 0,
+      "loss_delta": 0.0,
+      "per_position_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-fp32-eager L17 original vs K=1 per-layer hidden",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 65718.46857514116,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "worst_layer=35 n_layers=36"
+    },
+    {
+      "name": "qwen-fp32-eager L17 original vs K=1 decode",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 6.103515625e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.008912108838558197,
+        "denom": 5691.80126953125,
+        "value": 1.5657800433521032e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill 1 token then decode the rest, compared with the original full forward",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager L17 K=1 decode vs original decode",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 5691.80126953125,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "both paths are prefill+decode"
+    },
+    {
+      "name": "qwen-fp32-eager K=1 prefix-recompute vs full L=1",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 827.1559448242188,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [1] vs no-cache L=1",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 827.1559448242188,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 prefix-recompute vs full L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 1.2159347534179688e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0008324591908603907,
+        "denom": 1001.0633544921875,
+        "value": 8.31574931920942e-07
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        1.2159347534179688e-05,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [2] vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 1001.063232421875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [1, 1] vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 2.1696090698242188e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.002187214558944106,
+        "denom": 1001.063232421875,
+        "value": 2.184891511450852e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 prefix-recompute vs full L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 4.482269287109375e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.007872534915804863,
+        "denom": 4245.6982421875,
+        "value": 1.854237976118792e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        3.4332275390625e-05,
+        4.482269287109375e-05,
+        3.528594970703125e-05,
+        3.695487976074219e-05,
+        3.2901763916015625e-05,
+        3.337860107421875e-05,
+        3.147125244140625e-05,
+        3.0994415283203125e-05,
+        3.0517578125e-05,
+        3.4332275390625e-05,
+        2.765655517578125e-05,
+        2.574920654296875e-05,
+        2.574920654296875e-05,
+        3.528594970703125e-05,
+        2.765655517578125e-05,
+        2.765655517578125e-05,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [17] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4245.6982421875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [1, 16] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 4.1961669921875e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.007639513351023197,
+        "denom": 4245.6982421875,
+        "value": 1.7993538200885212e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [8, 9] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 4.291534423828125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.00824721995741129,
+        "denom": 4245.6982421875,
+        "value": 1.9424884876326247e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 prefix-recompute vs full L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 5.14984130859375e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.018067095428705215,
+        "denom": 13385.3056640625,
+        "value": 1.3497708518687477e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": null
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [128] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 13385.306640625,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [1, 127] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 3.4809112548828125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.014688026160001755,
+        "denom": 13385.306640625,
+        "value": 1.0973245928802963e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [64, 64] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 4.291534423828125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.017488962039351463,
+        "denom": 13385.306640625,
+        "value": 1.3065791101319776e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=1 cache [7, 13, 108] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 5.14984130859375e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.019422678276896477,
+        "denom": 13385.306640625,
+        "value": 1.451044701355424e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 prefix-recompute vs full L=1",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 339.7831115722656,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [1] vs no-cache L=1",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 339.7831115722656,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 prefix-recompute vs full L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 1.239776611328125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0009930080268532038,
+        "denom": 1730.1728515625,
+        "value": 5.739357347772676e-07
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        1.239776611328125e-05,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [2] vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 1730.1724853515625,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [1, 1] vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 1.239776611328125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0012763116974383593,
+        "denom": 1730.1724853515625,
+        "value": 7.376788778253048e-07
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 prefix-recompute vs full L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 5.14984130859375e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.007950584404170513,
+        "denom": 4929.9404296875,
+        "value": 1.6127140920999905e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        1.7642974853515625e-05,
+        5.14984130859375e-05,
+        3.147125244140625e-05,
+        2.8133392333984375e-05,
+        4.863739013671875e-05,
+        3.147125244140625e-05,
+        3.62396240234375e-05,
+        2.384185791015625e-05,
+        2.384185791015625e-05,
+        2.8133392333984375e-05,
+        4.38690185546875e-05,
+        4.291534423828125e-05,
+        3.0517578125e-05,
+        3.0994415283203125e-05,
+        3.1948089599609375e-05,
+        2.384185791015625e-05,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [17] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4929.9404296875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [1, 16] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 4.863739013671875e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.007743022404611111,
+        "denom": 4929.9404296875,
+        "value": 1.5706117578994613e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [8, 9] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 4.57763671875e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.007333484943956137,
+        "denom": 4929.9404296875,
+        "value": 1.4875402752931425e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 prefix-recompute vs full L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 4.0531158447265625e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.015826521441340446,
+        "denom": 9169.8427734375,
+        "value": 1.72593160344968e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": null
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [128] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 9169.841796875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [1, 127] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 3.4809112548828125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.01268555223941803,
+        "denom": 9169.841796875,
+        "value": 1.3833992472739445e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [64, 64] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 7.343292236328125e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.016977757215499878,
+        "denom": 9169.841796875,
+        "value": 1.8514776581299086e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 cache [7, 13, 108] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 6.437301635742188e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.017268819734454155,
+        "denom": 9169.841796875,
+        "value": 1.8832189384487762e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager K=2 right-pad mixed [17, 2] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 5.435943603515625e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.007991242788277975,
+        "denom": 4879.043502573019,
+        "value": 1.6378707802182337e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 right-pad mixed [17, 2] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4519.3388671875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 left-pad mixed [17, 2] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 5.435943603515625e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.007991242788277975,
+        "denom": 4879.043502573019,
+        "value": 1.6378707802182337e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 left-pad mixed [17, 2] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4519.3388671875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 right-pad mixed [128, 17] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 5.447864532470703e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.026876268135136716,
+        "denom": 11877.494011785482,
+        "value": 2.262789449396367e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 right-pad mixed [128, 17] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11181.4560546875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 left-pad mixed [128, 17] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 5.447864532470703e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.026876268135136716,
+        "denom": 11877.494011785482,
+        "value": 2.262789449396367e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 left-pad mixed [128, 17] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11181.4560546875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 right-pad mixed [1, 2] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 1.6987323760986328e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0013576786128035112,
+        "denom": 1900.1437527855624,
+        "value": 7.145136313045731e-07
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 right-pad mixed [1, 2] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 479.48870849609375,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 left-pad mixed [1, 2] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 1.6987323760986328e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0013576786128035112,
+        "denom": 1900.1437527855624,
+        "value": 7.145136313045731e-07
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 left-pad mixed [1, 2] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 479.48870849609375,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 interleaved request A",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4209.9169921875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "A slot unchanged by B=True"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 interleaved request B",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 3819.500244140625,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "separate cache object"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 clear cache then new request",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 3819.500732421875,
+        "value": 0.0
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "LoopDynamicCache.clear"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 weight sharing and KV isolation",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 1.0,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "same_module=True tied_embed=True extra_aliases=1 loop_unique=True distinct_slots=True prefix_kept=True passes_not_equal=True weights_unchanged=True n_params=399 n_unique=398"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 no future leak",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4668.37060546875,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "last-position max abs after mutating the final token=9.200e+00"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 EOS stop",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 3.719329833984375e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0039317552000284195,
+        "denom": 3598.334716796875,
+        "value": 1.092659663281226e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "produced=[6, 7, 151645] forwards=4 stopped_before_token_after_eos=True"
+    },
+    {
+      "name": "qwen-fp32-eager K=3 cache vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 1.2636184692382812e-05,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0012616529129445553,
+        "denom": 957.8138427734375,
+        "value": 1.3172214229973166e-06
+      },
+      "atol": 0.0006389617919921875,
+      "rtol": 1.632067753031173e-05,
+      "tolerance": "cache-op",
+      "notes": "calls=60 schedule_ok=True"
+    },
+    {
+      "name": "qwen-fp32-eager K=2 save/load",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 5216.3037109375,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "in-memory state_dict clone; weight_max_abs=0.000e+00; full_max_abs=0.000e+00; resume_max_abs=0.000e+00; worse=full; top1_mismatch=0; rope_inv_freq_dtype=float32",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-fp32-eager grad repeat",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 162.50336912011866,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "qwen-fp32-eager grad repeat",
+      "notes": "reference noise for the gradient gate",
+      "reference": true,
+      "calibration": true
+    },
+    {
+      "name": "qwen-fp32-eager shared grad equals pass1+pass2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 162.50336912011866,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "qwen-fp32-eager grad repeat",
+      "notes": "unshared_loss=16.213326 shared_loss=16.213326 missing=[]"
+    },
+    {
+      "name": "qwen-fp32-eager SGD resume weight match",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 829.5387846448788,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "qwen-fp32-eager grad repeat",
+      "notes": "loss_before=16.213326 loss_restored=16.213326"
+    },
+    {
+      "name": "qwen-fp32-eager checkpoint grad vs plain",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 162.50336912011866,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "qwen-fp32-eager grad repeat",
+      "notes": "missing=[] logit_max_abs=0.000e+00"
+    },
+    {
+      "name": "qwen-fp32-eager checkpoint logits vs plain",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 1764.30908203125,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "qwen-fp32-eager grad repeat",
+      "notes": "same sample, use_cache False"
+    },
+    {
+      "name": "qwen-bf16-sdpa calibration",
+      "pass": true,
+      "calibration": true,
+      "max_abs": null,
+      "rel_l2": null,
+      "notes": "{\"measurements\": [{\"name\": \"repeat_short\", \"max_abs\": 0.0, \"rel_l2\": {\"defined\": true, \"numer\": 0.0, \"denom\": 5690.85693359375, \"value\": 0.0}, \"top1_mismatch\": 0}, {\"name\": \"repeat_long\", \"max_abs\": 0.0, \"rel_l2\": {\"defined\": true, \"numer\": 0.0, \"denom\": 11371.31640625, \"value\": 0.0}, \"top1_mismatch\": 0}, {\"name\": \"incremental_short\", \"max_abs\": 0.4375, \"rel_l2\": {\"defined\": true, \"numer\": 82.61444091796875, \"denom\": 5690.85693359375, \"value\": 0.014517047587382962}, \"top1_mismatch\": 1}, {\"name\": \"incremental_long\", \"max_abs\": 0.375, \"rel_l2\": {\"defined\": true, \"numer\": 167.46240234375, \"denom\": 11371.31640625, \"value\": 0.014726738432122764}, \"top1_mismatch\": 1}, {\"name\": \"chunk_short\", \"max_abs\": 0.453125, \"rel_l2\": {\"defined\": true, \"numer\": 65.413818359375, \"denom\": 5690.85693359375, \"value\": 0.011494546273555057}, \"top1_mismatch\": 0}], \"tol_same\": {\"name\": \"same-op\", \"atol\": 0.0, \"rtol\": 0.0, \"basis\": \"REPEAT_FACTOR x original full-forward repeat, measured before wrapper comparisons\"}, \"tol_cache\": {\"name\": \"cache-op\", \"atol\": 4.53125, \"rtol\": 0.14726738432122766, \"basis\": \"REPEAT_FACTOR x max(original repeat, original incremental/chunk vs full)\"}}",
+      "tol_same": {
+        "name": "same-op",
+        "atol": 0.0,
+        "rtol": 0.0,
+        "basis": "REPEAT_FACTOR x original full-forward repeat, measured before wrapper comparisons"
+      },
+      "tol_cache": {
+        "name": "cache-op",
+        "atol": 4.53125,
+        "rtol": 0.14726738432122766,
+        "basis": "REPEAT_FACTOR x max(original repeat, original incremental/chunk vs full)"
+      }
+    },
+    {
+      "name": "qwen-bf16-sdpa fixed original vs K=1 full forward",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 7552.7802734375,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "loss_delta=0.000e+00 top1_mismatch=0",
+      "top1_mismatch": 0,
+      "loss_delta": 0.0,
+      "per_position_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-bf16-sdpa fixed original vs K=1 per-layer hidden",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 90662.10790464705,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "worst_layer=35 n_layers=36"
+    },
+    {
+      "name": "qwen-bf16-sdpa fixed original vs K=1 decode",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.53125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 141.15496826171875,
+        "denom": 7552.7802734375,
+        "value": 0.01868914004530875
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill 1 token then decode the rest, compared with the original full forward",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa fixed K=1 decode vs original decode",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 7524.38720703125,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "both paths are prefill+decode"
+    },
+    {
+      "name": "qwen-bf16-sdpa L17 original vs K=1 full forward",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 5690.85693359375,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "loss_delta=0.000e+00 top1_mismatch=0",
+      "top1_mismatch": 0,
+      "loss_delta": 0.0,
+      "per_position_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-bf16-sdpa L17 original vs K=1 per-layer hidden",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 65915.46749858401,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "worst_layer=35 n_layers=36"
+    },
+    {
+      "name": "qwen-bf16-sdpa L17 original vs K=1 decode",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.4375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 82.61444091796875,
+        "denom": 5690.85693359375,
+        "value": 0.014517047587382962
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill 1 token then decode the rest, compared with the original full forward",
+      "top1_mismatch": 1
+    },
+    {
+      "name": "qwen-bf16-sdpa L17 K=1 decode vs original decode",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 5695.46875,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "both paths are prefill+decode"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 prefix-recompute vs full L=1",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 872.1095581054688,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [1] vs no-cache L=1",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 872.1095581054688,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 prefix-recompute vs full L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.03125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 2.5813207626342773,
+        "denom": 1033.464111328125,
+        "value": 0.002497736239062014
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        0.03125,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [2] vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.25,
+      "rel_l2": {
+        "defined": true,
+        "numer": 23.958192825317383,
+        "denom": 1033.3409423828125,
+        "value": 0.02318517716918431
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [1, 1] vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.20703125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 18.533018112182617,
+        "denom": 1033.3409423828125,
+        "value": 0.017935046751797877
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 prefix-recompute vs full L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.28125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 65.80342864990234,
+        "denom": 4279.037109375,
+        "value": 0.015378092539962489
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 1,
+      "per_position_max_abs": [
+        0.125,
+        0.25,
+        0.1875,
+        0.28125,
+        0.265625,
+        0.125,
+        0.125,
+        0.25,
+        0.125,
+        0.25,
+        0.09375,
+        0.15625,
+        0.125,
+        0.1875,
+        0.259765625,
+        0.1875,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [17] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.1875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 46.67519760131836,
+        "denom": 4253.9775390625,
+        "value": 0.010972130711250706
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [1, 16] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.25,
+      "rel_l2": {
+        "defined": true,
+        "numer": 56.55058288574219,
+        "denom": 4253.9775390625,
+        "value": 0.01329357815514111
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 2
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [8, 9] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.26953125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 73.1020736694336,
+        "denom": 4253.9775390625,
+        "value": 0.017184405182718472
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 prefix-recompute vs full L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.34765625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 116.00494384765625,
+        "denom": 13366.5556640625,
+        "value": 0.008678746175392715
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 1,
+      "per_position_max_abs": null
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [128] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.203125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 124.51142120361328,
+        "denom": 13365.8525390625,
+        "value": 0.009315636308250538
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 1
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [1, 127] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 136.18226623535156,
+        "denom": 13365.8525390625,
+        "value": 0.010188820042518858
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [64, 64] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 134.54568481445312,
+        "denom": 13365.8525390625,
+        "value": 0.01006637507194063
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 1
+    },
+    {
+      "name": "qwen-bf16-sdpa K=1 cache [7, 13, 108] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.365234375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 129.63351440429688,
+        "denom": 13365.8525390625,
+        "value": 0.009698858641858812
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 prefix-recompute vs full L=1",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 370.9441223144531,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [1] vs no-cache L=1",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 370.9441223144531,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 prefix-recompute vs full L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.109375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 10.899356842041016,
+        "denom": 1735.848388671875,
+        "value": 0.006278979727244662
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 0,
+      "per_position_max_abs": [
+        0.109375,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [2] vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 11.180980682373047,
+        "denom": 1734.8369140625,
+        "value": 0.0064449750819460805
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [1, 1] vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.15625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 19.0322208404541,
+        "denom": 1734.8369140625,
+        "value": 0.010970610946873384
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 prefix-recompute vs full L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.46875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 70.74366760253906,
+        "denom": 4929.43115234375,
+        "value": 0.014351284238730718
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 1,
+      "per_position_max_abs": [
+        0.46875,
+        0.15625,
+        0.2578125,
+        0.15625,
+        0.1875,
+        0.15625,
+        0.15625,
+        0.1875,
+        0.125,
+        0.1875,
+        0.15625,
+        0.1875,
+        0.19140625,
+        0.1875,
+        0.125,
+        0.1328125,
+        0.0
+      ]
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [17] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.1875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 52.625797271728516,
+        "denom": 4931.96435546875,
+        "value": 0.010670352313754057
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 1
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [1, 16] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.46875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 80.77288055419922,
+        "denom": 4931.96435546875,
+        "value": 0.016377425855609678
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 1
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [8, 9] vs no-cache L=17",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.21875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 58.87742614746094,
+        "denom": 4931.96435546875,
+        "value": 0.011937926129205578
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 0
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 prefix-recompute vs full L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.2744140625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 120.62229919433594,
+        "denom": 9178.0419921875,
+        "value": 0.013142487177222726
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "each prefix recomputed with no KV; different sequence lengths can change the kernel",
+      "top1_mismatch": 1,
+      "per_position_max_abs": null
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [128] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.1875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 131.49942016601562,
+        "denom": 9195.392578125,
+        "value": 0.014300577060607587
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill",
+      "top1_mismatch": 3
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [1, 127] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.2421875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 142.03518676757812,
+        "denom": 9195.392578125,
+        "value": 0.015446342889749685
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "prefill+decode",
+      "top1_mismatch": 1
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [64, 64] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.25,
+      "rel_l2": {
+        "defined": true,
+        "numer": 142.844482421875,
+        "denom": 9195.392578125,
+        "value": 0.015534353885193438
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 4
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 cache [7, 13, 108] vs no-cache L=128",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.328125,
+      "rel_l2": {
+        "defined": true,
+        "numer": 143.8570098876953,
+        "denom": 9195.392578125,
+        "value": 0.01564446636350448
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "chunked",
+      "top1_mismatch": 2
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 right-pad mixed [17, 2] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.34375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 68.70178796032394,
+        "denom": 4876.213131109017,
+        "value": 0.014089168400376875
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 right-pad mixed [17, 2] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4520.5068359375,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 left-pad mixed [17, 2] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.34375,
+      "rel_l2": {
+        "defined": true,
+        "numer": 68.70178796032394,
+        "denom": 4876.213131109017,
+        "value": 0.014089168400376875
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 left-pad mixed [17, 2] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4520.5068359375,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 right-pad mixed [128, 17] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 164.9288435583661,
+        "denom": 11874.902525915739,
+        "value": 0.013888858725233835
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 right-pad mixed [128, 17] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11194.7236328125,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 left-pad mixed [128, 17] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.625,
+      "rel_l2": {
+        "defined": true,
+        "numer": 163.74317137479352,
+        "denom": 11874.902525915739,
+        "value": 0.013789011827039514
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 left-pad mixed [128, 17] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 11194.7236328125,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 right-pad mixed [1, 2] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.46875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 50.09210510789724,
+        "denom": 1896.5374370151517,
+        "value": 0.02641239984523282
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 right-pad mixed [1, 2] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 511.15411376953125,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 left-pad mixed [1, 2] vs solo",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.46875,
+      "rel_l2": {
+        "defined": true,
+        "numer": 50.09210510789724,
+        "denom": 1896.5374370151517,
+        "value": 0.02641239984523282
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid positions only"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 left-pad mixed [1, 2] cache vs no-cache",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 511.15411376953125,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "valid row 0 used for relative L2; max abs is over both rows"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 interleaved request A",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4218.4287109375,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "A slot unchanged by B=True"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 interleaved request B",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 3828.112548828125,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "separate cache object"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 clear cache then new request",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 3824.15478515625,
+        "value": 0.0
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "LoopDynamicCache.clear"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 weight sharing and KV isolation",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 1.0,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "same_module=True tied_embed=True extra_aliases=1 loop_unique=True distinct_slots=True prefix_kept=True passes_not_equal=True weights_unchanged=True n_params=399 n_unique=398"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 no future leak",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 4669.82275390625,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "last-position max abs after mutating the final token=9.250e+00"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 EOS stop",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.25,
+      "rel_l2": {
+        "defined": true,
+        "numer": 41.34848403930664,
+        "denom": 3601.1337890625,
+        "value": 0.011482073830439686
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "produced=[6, 7, 151645] forwards=4 stopped_before_token_after_eos=True"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=3 cache vs no-cache L=2",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.25,
+      "rel_l2": {
+        "defined": true,
+        "numer": 13.675741195678711,
+        "denom": 954.2110595703125,
+        "value": 0.01433198772799488
+      },
+      "atol": 4.53125,
+      "rtol": 0.14726738432122766,
+      "tolerance": "cache-op",
+      "notes": "calls=60 schedule_ok=True"
+    },
+    {
+      "name": "qwen-bf16-sdpa K=2 save/load",
+      "pass": true,
+      "blocking": true,
+      "max_abs": 0.0,
+      "rel_l2": {
+        "defined": true,
+        "numer": 0.0,
+        "denom": 5214.51953125,
+        "value": 0.0
+      },
+      "atol": 0.0,
+      "rtol": 0.0,
+      "tolerance": "same-op",
+      "notes": "torch.save bytes=8822981049; weight_max_abs=0.000e+00; full_max_abs=0.000e+00; resume_max_abs=0.000e+00; worse=full; top1_mismatch=0; rope_inv_freq_dtype=float32",
+      "top1_mismatch": 0
+    }
+  ],
+  "deviations": "The default base environment has torch 2.13.0+cu130, which refuses to initialize on driver 570.133.20 (reported driver CUDA 12.8). Measurements used the existing relay-opd environment: Python 3.12.15, torch 2.10.0+cu128, transformers 4.57.6. Only cuda:0 was requested. FP32 eager runs on that GPU when more than 20 GiB is free, and on CPU otherwise; BF16 is skipped below 9 GiB free. This run used fp32 on cuda:0. Multi-GPU restore was not run. The gradient and single SGD resume check train only the shared loop-block parameters; this is not a training experiment. DynamicCache.reset() zeroes a DynamicLayer but keeps its sequence axis, so the wrapper clears slots by dropping tensors. K=3 was checked on length 2 for the 60-call schedule and cache alignment, not on the full length matrix. The 16-token thinking sample is a generate() smoke, not an alignment or quality result. No speedup is claimed from the smoke timings. Same-shape K=1 comparisons use the repeat tolerance. Prefill, decode, chunk, and padding comparisons use the cache tolerance, 10 times the original model's own incremental or chunk error. Save/load copies the source model's fp32 RoPE inv_freq buffer after the dtype cast. from_pretrained leaves that non-persistent buffer in fp32; casting it to bf16, or recomputing the formula on CUDA, changes positions even when every weight matches.",
+  "artifacts": "Weight shards were not copied into the repository. The bf16 state_dict written for the save/load test was deleted after reload. Per-case numbers are in the JSON file beside this report.",
+  "recommendation": "K=1 matches the original model and K=2 cache matches the no-cache reference on the tested shapes. FP32 eager shared gradients match the sum of two untied passes. Ready for coordinator review. EXP-001 should wait for that review.",
+  "attention_backends": "fp32 eager on cuda:0; bf16 sdpa on cuda:0",
+  "environment": {
+    "python": "3.12.15 | packaged by Anaconda, Inc. | (main, Oct  1 2026, 20:20:25) [GCC 14.3.0]",
+    "platform": "Linux-5.15.0-124-generic-x86_64-with-glibc2.31",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "transformers": "4.57.6",
+    "attn_implementation": "sdpa",
+    "dtype": "torch.bfloat16",
+    "torch_compile": false,
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "float32_matmul_precision": "highest",
+    "gpu_name": "NVIDIA A800 80GB PCIe",
+    "gpu_total_memory": 85095874560,
+    "device_count_visible": 1,
+    "flash_sdp": true,
+    "mem_efficient_sdp": true,
+    "math_sdp": true,
+    "peak_memory_bytes": 16298208768
+  },
+  "timing": {
+    "batch": 1,
+    "prefill_tokens": 128,
+    "sync": "torch.cuda.synchronize before and after each sample",
+    "original_prefill": {
+      "warmup": 3,
+      "repeats": 10,
+      "p50_s": 0.02997346897609532,
+      "p95_s": 0.030640508979558945,
+      "min_s": 0.029852791980374604,
+      "max_s": 0.030640508979558945,
+      "samples_s": [
+        0.029852791980374604,
+        0.029861896007787436,
+        0.029872691025957465,
+        0.029949944000691175,
+        0.029963209002744406,
+        0.02997346897609532,
+        0.029999164980836213,
+        0.030021991988178343,
+        0.030065286031458527,
+        0.030640508979558945
+      ]
+    },
+    "k2_prefill": {
+      "warmup": 3,
+      "repeats": 10,
+      "p50_s": 0.039785030006896704,
+      "p95_s": 0.040145450038835406,
+      "min_s": 0.03959514305461198,
+      "max_s": 0.040145450038835406,
+      "samples_s": [
+        0.03959514305461198,
+        0.039673021994531155,
+        0.039673988008871675,
+        0.039715496997814626,
+        0.039726385031826794,
+        0.039785030006896704,
+        0.03986463602632284,
+        0.03988298901822418,
+        0.04007439699489623,
+        0.040145450038835406
+      ]
+    },
+    "original_decode": {
+      "warmup": 3,
+      "repeats": 10,
+      "p50_s": 0.028666803962551057,
+      "p95_s": 0.02876882703276351,
+      "min_s": 0.02853019896429032,
+      "max_s": 0.02876882703276351,
+      "samples_s": [
+        0.02853019896429032,
+        0.02856803999748081,
+        0.028583389008417726,
+        0.02859488397371024,
+        0.0286602700361982,
+        0.028666803962551057,
+        0.02867437998065725,
+        0.02871620998485014,
+        0.02875512099126354,
+        0.02876882703276351
+      ]
+    },
+    "k2_decode": {
+      "warmup": 3,
+      "repeats": 10,
+      "p50_s": 0.03862688201479614,
+      "p95_s": 0.03883472899906337,
+      "min_s": 0.03836676198989153,
+      "max_s": 0.03883472899906337,
+      "samples_s": [
+        0.03836676198989153,
+        0.03839632897870615,
+        0.03848280798410997,
+        0.03848716098582372,
+        0.03855443903012201,
+        0.03862688201479614,
+        0.03863629401894286,
+        0.038648154004476964,
+        0.03869809798197821,
+        0.03883472899906337
+      ]
+    },
+    "original_decode_tokens_per_s": 34.88355385924263,
+    "k2_decode_tokens_per_s": 25.888706202508065,
+    "note": "Smoke timings on one GPU. Not a speedup claim."
+  },
+  "peak_memory_gib": 15.178889751434326,
+  "checkpoint": {
+    "sha256": {
+      "config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+      "model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+      "model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+    },
+    "config_flags": {
+      "num_hidden_layers": 36,
+      "hidden_size": 2560,
+      "num_attention_heads": 32,
+      "num_key_value_heads": 8,
+      "head_dim": 128,
+      "tie_word_embeddings": true,
+      "model_type": "qwen3"
+    }
+  },
+  "fixed_prompt_token_ids": [
+    151644,
+    872,
+    198,
+    3838,
+    374,
+    220,
+    23,
+    19,
+    353,
+    220,
+    18,
+    608,
+    220,
+    17,
+    30,
+    151645,
+    198,
+    151644,
+    77091,
+    198
+  ],
+  "thinking_template": {
+    "enable_thinking": true,
+    "add_generation_prompt": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "eos_token_id": 151645
+  },
+  "gpu_free_bytes_before_fp32": 84650426368,
+  "gpu_total_bytes": 85095874560,
+  "fp32_device": "cuda:0",
+  "gpu_free_bytes_before_bf16": 84507820032,
+  "thinking_smoke": {
+    "thinking_mode": true,
+    "enable_thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "do_sample": true,
+    "max_new_tokens": 16,
+    "seed": 0,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "prompt_token_ids": [
+      151644,
+      872,
+      198,
+      3838,
+      374,
+      220,
+      23,
+      19,
+      353,
+      220,
+      18,
+      608,
+      220,
+      17,
+      30,
+      151645,
+      198,
+      151644,
+      77091,
+      198
+    ],
+    "new_token_ids": [
+      151667,
+      198,
+      32313,
+      11,
+      1077,
+      752,
+      1430,
+      311,
+      7071,
+      700,
+      1128,
+      220,
+      23,
+      19,
+      54916,
+      553
+    ],
+    "decoded_new": "<think>\nOkay, let me try to figure out what 84 multiplied by",
+    "note": "16-token sampled smoke of the original generate() path. Not a quality result and not the alignment test."
+  },
+  "failures": [],
+  "informational_failures": []
+}
