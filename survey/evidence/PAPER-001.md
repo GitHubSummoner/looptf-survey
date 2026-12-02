@@ -65,7 +65,26 @@ Training regime is one of: from scratch, continued training of a pretrained mode
   | Loop (4 ⊗ 6) | 4x / 24x | 11.8 | 8.8 | 2.4 | 3.5 | 6.7 |
   | Regularized (k=4) | 24x / 24x | 26.1 | 13.3 | 4.5 | 6.2 | 12.5 |
 
-  On every task in this table, each loop row is above its iso-param base and below the 24-layer baseline. Regularized k=8, k=6, and k=4 average 11.3, 12.0, and 12.5, against the baseline average 11.2. Regularized k=12 averages 10.1. Tables 6–8 were not re-copied.
+  On every task in this table, each loop row is above its iso-param base and below the 24-layer baseline. Regularized k=8, k=6, and k=4 average 11.3, 12.0, and 12.5, against the baseline average 11.2. Regularized k=12 averages 10.1.
+- Appendix A.3, Table 6, was read from the HTML. It is the open-book split of the same models. The average column matches Table 3's open-book column for the baseline, the base rows, and the loop rows. The HTML header prints the first task as TydiQA-NoContext, the same name as a Table 5 column, with different numbers: the baseline is 33.4 here and 10.6 in Table 5.
+
+  | Setting | Params / FLOPs | TydiQA-NoContext | SquadV2 | DROP | QuAC | CoQA | Average |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | Baseline | 24x / 24x | 33.4 | 41.3 | 23.4 | 18.6 | 52.7 | 33.9 |
+  | Base (12 ⊗ 1) | 12x / 12x | 21.8 | 34.6 | 20.0 | 17.3 | 41.1 | 26.9 |
+  | Loop (12 ⊗ 2) | 12x / 24x | 27.7 | 39.5 | 22.3 | 17.6 | 46.8 | 30.8 |
+  | Regularized (k=12) | 24x / 24x | 33.0 | 44.3 | 23.8 | 17.7 | 51.9 | 34.1 |
+  | Base (8 ⊗ 1) | 8x / 8x | 12.7 | 33.8 | 16.0 | 15.3 | 35.9 | 22.7 |
+  | Loop (8 ⊗ 3) | 8x / 24x | 29.8 | 38.1 | 21.6 | 17.6 | 46.6 | 30.8 |
+  | Regularized (k=8) | 24x / 24x | 33.0 | 41.7 | 25.2 | 19.3 | 52.9 | 34.4 |
+  | Base (6 ⊗ 1) | 6x / 6x | 8.2 | 26.8 | 14.8 | 14.4 | 32.5 | 19.3 |
+  | Loop (6 ⊗ 4) | 6x / 24x | 26.6 | 34.6 | 20.8 | 18.1 | 43.7 | 28.7 |
+  | Regularized (k=6) | 24x / 24x | 34.5 | 46.1 | 26.2 | 18.6 | 53.4 | 35.8 |
+  | Base (4 ⊗ 1) | 4x / 4x | 3.4 | 19.0 | 11.1 | 13.1 | 22.3 | 13.8 |
+  | Loop (4 ⊗ 6) | 4x / 24x | 22.0 | 32.4 | 20.1 | 15.8 | 40.7 | 26.2 |
+  | Regularized (k=4) | 24x / 24x | 33.6 | 49.4 | 24.1 | 19.8 | 54.0 | 36.2 |
+
+  On every task in this table, each loop row is above its iso-param base and below the 24-layer baseline. The four regularized averages are 34.1, 34.4, 35.8, and 36.2, all above the baseline average 33.9. Tables 7–8 were not re-copied.
 
 ## 3. Scaling up Test-Time Compute with Latent Reasoning
 
@@ -274,5 +293,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 6–8. Saunshi et al. Table 3 and Appendix Table 5, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 7–8. Saunshi et al. Table 3 and Appendix Tables 5–6, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–5, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
