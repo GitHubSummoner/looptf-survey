@@ -101,7 +101,25 @@ Training regime is one of: from scratch, continued training of a pretrained mode
   | Our w/o sys. prompt (r=32) | 28.05/28.20 | 32.60/34.57 | 12.58 | 26.60 |
   | Our w/ sys. prompt (r=32) | 24.87/38.13 | 34.80/42.08 | 11.24 | 27.97 |
 
-  Tables 3 and 5, and Figure 6, were not re-copied.
+- Table 3 was read from the HTML. It reports pass@1 on MBPP and HumanEval. The recurrent row is the same 3.5B, 0.8T, r=32 model. On HumanEval, 23.17 is the highest value outside the two starcoder2 rows. On MBPP, 24.80 is below OLMo-7B-0724 at 25.60, and both are below starcoder2-3b at 43.00 and starcoder2-7b at 43.80.
+
+  | Model | Param | Tokens | MBPP | HumanEval |
+  |---|---:|---:|---:|---:|
+  | Random |  |  | 0.00 | 0.00 |
+  | starcoder2-3b | 3B | 3.3T | 43.00 | 31.09 |
+  | starcoder2-7b | 7B | 3.7T | 43.80 | 31.70 |
+  | Amber | 7B | 1.2T | 19.60 | 13.41 |
+  | Pythia-2.8b | 2.8B | 0.3T | 6.70 | 7.92 |
+  | Pythia-6.9b | 6.9B | 0.3T | 7.92 | 5.60 |
+  | Pythia-12b | 12B | 0.3T | 5.60 | 9.14 |
+  | OLMo-1B | 1B | 3T | 0.00 | 4.87 |
+  | OLMo-7B | 7B | 2.5T | 15.6 | 12.80 |
+  | OLMo-7B-0424 | 7B | 2.05T | 21.20 | 16.46 |
+  | OLMo-7B-0724 | 7B | 2.75T | 25.60 | 20.12 |
+  | OLMo-2-1124-7B | 7B | 4T | 21.80 | 10.36 |
+  | Ours (r=32) | 3.5B | 0.8T | 24.80 | 23.17 |
+
+  Table 5 and Figure 6 were not re-copied.
 
 ## 4. Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence
 
@@ -222,5 +240,5 @@ These distinctions are supported by the sources above:
 
 ## Open checks
 
-- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Tables 3 and 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1, 2, and 4, and Shapiro Tables 5–7 are now transcribed.
+- Table cells intentionally left unread: Universal Transformer Tables 1–7 except the captions and the prose cited above; Geiping et al. Table 5; McLeish et al. GSM8K and MATH curves; Saunshi et al. Appendix A.3 Tables 5–8. Saunshi et al. Table 3, Chen et al. Table 3, Chen et al. Appendix D Table 6, Geiping et al. Tables 1–4, and Shapiro Tables 5–7 are now transcribed.
 - Issue 8 stays `status:running` until those other-paper cells are read or explicitly waived. The GLM-5.4 page text and its two images have now been read.
