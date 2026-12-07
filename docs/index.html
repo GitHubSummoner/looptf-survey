@@ -23,28 +23,28 @@
       <article class="card"><h2>共用权重，能否缩短等待时间？</h2><p>两轮矩阵乘法（GEMM）使用相同权重，输入却会改变。已测输入差异、耗时和跨请求合并，在未经训练的模型上都没有得到可用的加速。下一步在训练后的模型上重测，并研究让第二轮只做部分计算。</p></article>
     </div>
     <section id="report">
-      <h2>进度报告 · <time datetime="2026-12-06">2026-12-06</time> 协调端核查</h2>
-      <p>基线实现、文献核查和三项加速测量已完成。两个对照模型已训练完成，验证集检查已完成，数学题评测于 12 月 6 日凌晨开始，结果尚未收到。目前还没有“多算一轮更好”的证据，也没有可用的加速方法。</p>
+      <h2>进度报告 · <time datetime="2026-12-07">2026-12-07</time> 协调端核查</h2>
+      <p>基线实现、文献核查和三项加速测量已完成。目前还没有“多算一轮更好”的证据，也没有可用的加速方法。不训练直接多走一遍会让数学题正确率明显下降。带门控的改造训练已获批准，投稿目标定为先争取 ACL 2027（1 月 4 日截止），不行转投 ICML 2027。</p>
       <div class="grid three">
         <article class="card"><h3>已完成 · 基线实现通过审阅（EXP-000）</h3><p>只走一遍中间层时与原模型一致；走两遍时，带缓存与不带缓存的结果对齐，权重共享、梯度求和与保存恢复均通过。故意弄错缓存时误差明显变大，说明测试有效。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-000">查看 EXP-000 报告</a></article>
         <article class="card"><h3>已完成 · 两轮输入差异很大（EXP-001）</h3><p>在未经训练的模型上，第二轮与第一轮喂给同一个矩阵的输入相差很大：相对差异中位数约 0.83，差异既不稀疏也不低秩。“只算两轮之间的变化”没有数据支持。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-001">查看 EXP-001 报告</a></article>
         <article class="card"><h3>已完成 · 多一轮多花约三分之一时间（EXP-003）</h3><p>两轮计算的耗时是原模型的 1.33–1.35 倍，与层数比 48/36 一致，没有任何节省。逐 token 生成阶段的时间主要花在读取权重上。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-003">查看 EXP-003 报告</a></article>
         <article class="card"><h3>已完成 · 跨轮合并计算收益很小（EXP-004）</h3><p>把不同请求、不同轮次的输入合并成一次矩阵乘法，12 个循环层合计只省约 1.16 毫秒，不到一步耗时的 2%，整步时间没有变短。多请求吞吐的提升来自普通的批处理，与循环无关。此方向不再推进。</p><a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports/EXP-004">查看 EXP-004 报告</a></article>
-        <article class="card"><h3>进行中 · 训练后的能力对照（EXP-007）</h3><p>训练了两个模型：一个让中间 12 层走两遍，一个走一遍，其余条件相同，都只训练 1100 万个附加参数。固定验证集上的损失：走一遍的对照 2.121，走两遍的 2.127，原模型 2.534。走两遍训练出来的模型如果只走一遍，损失是 2.594，比原模型还差，说明它依赖第二遍，但并不比对照更好。这还不是能力结论，数学题评测结果尚未收到。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/19">查看 EXP-007</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/exp007-training-protocol.md">说明与验证集检查</a></article>
-        <article class="card"><h3>新观察 · 不训练直接走两遍没有变差</h3><p>原模型不做任何训练，把中间 12 层直接走两遍：16.5% 的位置上首选的词变了，但验证损失没有上升（2.520 对 2.534）。样本只有 24 条，差别是否可靠还不能下结论。初始讨论预期这样做会明显退化。下一项实验用更多样本和数学题复查，并换不同的层和遍数。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/22">查看 EXP-008</a></article>
-        <article class="card"><h3>阶段评估 · 2026-12-06</h3><p>加速方向的三项测量都是否定结果，共同原因是未经训练时第二轮不是对第一轮的小幅修正。回到原文核对文献后，当前训练设置与已发表做法的主要差距是：训练量约为五百分之一，只循环 2 轮，没有门控。此前写的“循环窗口偏大”证据不足，已更正。近期目标仍是先得到一个经配对检验成立的正向结果；按现在的进度，12 月 20 日前达到的可能性不高。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">查看方向评估与规划</a></article>
+        <article class="card"><h3>进行中 · 训练后的能力对照（EXP-007）</h3><p>训练了两个模型：一个让中间 12 层走两遍，一个走一遍，其余条件相同，都只训练 1100 万个附加参数。固定验证集上的损失：走一遍的对照 2.121，走两遍的 2.127，原模型 2.534。走两遍训练出来的模型如果只走一遍，损失是 2.594，说明它依赖第二遍，但并不比对照更好。数学题评测中，两个不训练的系统已完成，三个训练过的系统还在跑。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/19">查看 EXP-007</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/exp007-training-protocol.md">说明与已有结果</a></article>
+        <article class="card"><h3>新结果 · 不训练直接走两遍，数学题明显变差</h3><p>原模型不做任何训练，把中间 12 层直接走两遍：GSM8K 正确率从 87.3% 降到 76.1%，MATH 从 34.0% 降到 27.4%，差值的 95% 区间都不含 0。同样的做法在验证损失上看不出变差（2.520 对 2.534）。12 月 6 日这里曾写“直接走两遍没有变差”，依据只有损失，现已更正。输出变长、停不下来的比例也明显升高，下降有多少来自这一点还在统计。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">查看数字与说明</a></article>
+        <article class="card"><h3>阶段评估 · 2026-12-07</h3><p>初始设想里，零训练直接循环这一档没有得到支持；只训练少量参数这一档，在验证损失上没有超过对照，数学题结果未出。加门控的版本（EXP-010）已放行。离 ACL 截止还有 28 天，时间很紧，所以同一批实验准备两种写法：有正向结果就写方法论文，没有就写“什么条件下有用、什么条件下没用”的对照研究，12 月 21 日选定。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/submission-plan.md">查看投稿计划与时间表</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">方向评估</a></article>
       </div>
-      <p class="note" id="sources">快照依据：2026-12-06 的主分支与协调通道 · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
+      <p class="note" id="sources">快照依据：2026-12-07 的主分支与协调通道 · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
     </section>
     <section id="plan">
       <h2>下一步实验与判断标准</h2>
       <ol class="roadmap">
-        <li><strong>完成五个系统的数学题评测（EXP-007 阶段三）</strong><p>在 GSM8K（1319 题）和 MATH（5000 题）上比较：原模型、走一遍并训练的对照、走两遍并训练的模型（推理时分别走两遍和一遍）、不训练直接走两遍的原模型。所有系统使用相同的题目和采样种子，报告逐题配对的正确率差值和 95% 区间。评测中发现模型不会自己停止输出，已加停止规则后重跑。另请执行端补做贪心解码的 GSM8K 和一项验证集对照。</p></li>
-        <li><strong>不训练时，哪些层可以重复（EXP-008，12 月 6 日修订）</strong><p>只做推理。改变被重复的层的位置、数量和遍数，比较直接重复和减弱每一步更新两种做法。验证样本从 24 条扩到 280 条并加入数学题，报告区间。再用全量 MMLU（14042 题）独立复核已发表的零训练结果，它报告的提升是 1.3 个百分点。结果用来为后续训练选择位置和起点。</p></li>
+        <li><strong>完成五个系统的数学题评测（EXP-007 阶段三）</strong><p>在 GSM8K（1319 题）和 MATH（5000 题）上比较：原模型、走一遍并训练的对照、走两遍并训练的模型（推理时分别走两遍和一遍）、不训练直接走两遍的原模型。前两个不训练的系统已完成，其余在跑。评测程序曾停住 5 小时无人发现，已要求改为可续跑并自动重启。</p></li>
+        <li><strong>加入门控的改造训练（EXP-010，已放行）</strong><p>相对 EXP-007 一次只改一个因素：把数学数据的实际占比从约 3.6% 提高到 35%、加入门控、把“12 层走 2 遍”换成“4 层走 4 遍”（多出来的计算量相同）。每个配置都配同条件的对照，最好的一组加第二个随机种子。共 7 次训练，预算 24 小时（含评测）。判断标准：逐题配对差值的 95% 区间不含 0，且换一个随机种子后方向一致。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/exp010-training-protocol.md">查看说明</a></li>
+        <li><strong>不训练时，哪些层可以重复（EXP-008）</strong><p>只做推理。改变被重复的层的位置、数量和遍数，比较直接重复和减弱每一步更新两种做法。每个配置同时看验证损失和数学题正确率，因为损失反映不出生成题上的退化。再用全量 MMLU（14042 题）独立复核已发表的零训练结果。结果用来为改造训练选择位置。</p></li>
         <li><strong>训练后，第二轮是否更接近小幅修正（EXP-009）</strong><p>只做推理。在训练好的模型上重做两轮输入差异的测量，与未训练时的结果比较。这决定加速方向是否值得重新开始。</p></li>
-        <li><strong>加入门控的改造训练（EXP-010，草案，待确认预算）</strong><p>相对 EXP-007 一次只改一个因素：提高数学数据的实际占比、加入门控、把“12 层走 2 遍”换成“4 层走 4 遍”（多出来的计算量相同）。每个配置都配同条件的对照，最好的一组加第二个随机种子。共 7 次训练，估计 12–13 小时，评测另计。判断标准：配对差值的 95% 区间不含 0，且换一个随机种子后方向一致。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/exp010-draft.md">查看设计草案</a></li>
       </ol>
-      <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">方向评估、候选课题与里程碑</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/initial-task-tracking.md">对照初始任务的结论台账</a> · <a href="protocol.html#handoff">各任务依赖与完整协议</a>
+      <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/submission-plan.md">投稿计划、时间表与任务队列</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">方向评估、候选课题与里程碑</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/initial-task-tracking.md">对照初始任务的结论台账</a> · <a href="protocol.html#handoff">各任务依赖与完整协议</a>
     </section>
     <section id="agent">
     <h2>Agent 领取、执行与报告</h2>

@@ -31,9 +31,9 @@ Issues 是状态、领取、进度和审阅的唯一来源；网页读取公开 
 | [#19 EXP-007](https://github.com/GitHubSummoner/looptf-survey/issues/19) | K=2 + LoRA 与 K=1 + LoRA 的能力对照（[说明](exp007-training-protocol.md)） | EXP-000 |
 | [#22 EXP-008](https://github.com/GitHubSummoner/looptf-survey/issues/22) | 零训练窗口扫描与已发表结果的独立复核，只做推理 | EXP-000 |
 | [#23 EXP-009](https://github.com/GitHubSummoner/looptf-survey/issues/23) | 训练后两轮差异复测，只做推理 | EXP-007 的检查点 |
-| [#24 EXP-010](https://github.com/GitHubSummoner/looptf-survey/issues/24) | 带门控的循环改造训练（[草案](exp010-draft.md)） | 用户确认预算；EXP-007 阶段三；EXP-008 第一层 |
+| [#24 EXP-010](https://github.com/GitHubSummoner/looptf-survey/issues/24) | 带门控的循环改造训练（[说明](exp010-training-protocol.md)） | 已放行；4 层窗口的两个组依赖 EXP-008 第一层 |
 
-上表是初始依赖，当前状态以各 Issue 的标签为准。总体方向、候选 idea、里程碑和实验队列见 [方向评估与规划](research-direction.md)；初始任务的逐条对照见 [结论台账](initial-task-tracking.md)。
+上表是初始依赖，当前状态以各 Issue 的标签为准。投稿目标、时间表和当前任务队列见 [投稿计划](submission-plan.md)；总体方向、候选 idea 和里程碑见 [方向评估与规划](research-direction.md)；初始任务的逐条对照见 [结论台账](initial-task-tracking.md)。
 
 - `Inbox`: newly found papers, ideas, or measurements.
 - `Reading`: actively extracting a paper or implementation detail.

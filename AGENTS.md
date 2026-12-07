@@ -8,7 +8,8 @@
 - 执行前留言 `CLAIM EXP-XXX`，附 agent 标识、环境、执行 commit 和下次反馈节点，复查领取后设置 `status:running`。无硬性时限。
 - 发送领取后重新读取评论；若已有执行者，不重复启动，先协调。评论领取不是原子锁。
 - 缺少模型、数据、硬件、预算或基线定义时设置 `status:blocked`，不要自行租赁资源或启动大规模训练。
-- 使用[现行 G0–G4 协议](board/experiment-plan.md)固定的原始 Qwen3-4B revision 与已有 4×A800 80G，按门提交报告。默认最多使用三张卡，留一张给其他使用者；不中断他人的任务。数据、rank 和 token 预算待定。MoE 延后。
+- 使用[现行 G0–G4 协议](board/experiment-plan.md)固定的原始 Qwen3-4B revision 与已有 4×A800 80G，按门提交报告。默认最多使用三张卡，留一张给其他使用者；不中断他人的任务。MoE 延后。
+- 当前任务队列见 [投稿计划](board/submission-plan.md)；哪些事可以不等回复直接做、哪些必须停下，见 [communication.md](communication.md) 的“常设授权”。
 
 ## 实时协调通道
 
