@@ -32,8 +32,8 @@ Issues 是状态、领取、进度和审阅的唯一来源；网页读取公开 
 | [#22 EXP-008](https://github.com/GitHubSummoner/looptf-survey/issues/22) | 零训练窗口扫描与已发表结果的独立复核，只做推理。第一层完成；第二层（全量确认）进行中 | EXP-000 |
 | [#23 EXP-009](https://github.com/GitHubSummoner/looptf-survey/issues/23) | 训练后两轮差异复测，只做推理。搁置 | EXP-007 的检查点 |
 | [#24 EXP-010](https://github.com/GitHubSummoner/looptf-survey/issues/24) | 带门控的循环改造训练（[说明](exp010-training-protocol.md)）。第一个种子完成，M1 不成立；第二个种子取消 | EXP-000 |
-| [#25 EXP-012](https://github.com/GitHubSummoner/looptf-survey/issues/25) | 重复数据下的正则效应（草案） | 用户批准预算 |
-| [#26 EXP-011](https://github.com/GitHubSummoner/looptf-survey/issues/26) | 选择性共享：共享 MLP、每遍一份注意力（草案） | 用户批准预算；EXP-010 的检查点 |
+| [#25 EXP-012](https://github.com/GitHubSummoner/looptf-survey/issues/25) | 重复数据下的正则效应（[说明](exp012-training-protocol.md)） | 已放行 |
+| [#26 EXP-011](https://github.com/GitHubSummoner/looptf-survey/issues/26) | 选择性共享：共享 MLP、每遍一份注意力 | 已放行，先训练；EXP-010 的检查点 |
 
 上表是初始依赖，当前状态以各 Issue 的标签为准。投稿目标、时间表和当前任务队列见 [投稿计划](submission-plan.md)；总体方向、候选 idea 和里程碑见 [方向评估与规划](research-direction.md)；初始任务的逐条对照见 [结论台账](initial-task-tracking.md)。
 
