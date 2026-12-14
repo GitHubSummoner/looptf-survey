@@ -20,28 +20,30 @@
     <p>原模型依次执行 36 层。实验让它走完中间 12 层后，用同一组权重再走一遍，再进入最后 12 层。这样仍只存 36 层权重，每个 token 实际经过 48 次层计算。</p>
     <div class="grid two">
       <article class="card"><h2>多算一轮，能否答对更多题？</h2><p>对同一批题比较原模型、直接重复中间层的模型，以及经过相同训练量、可训练参数量相同的“走一遍”和“走两遍”两个版本。看逐题正确率差及置信区间，同时记录生成长度和截断率。</p></article>
-      <article class="card"><h2>共用权重，能否缩短等待时间？</h2><p>两轮矩阵乘法（GEMM）使用相同权重，输入却会改变。已测输入差异、耗时和跨请求合并，在未经训练的模型上都没有得到可用的加速。下一步在训练后的模型上重测，并研究让第二轮只做部分计算。</p></article>
+      <article class="card"><h2>共用权重，能否缩短等待时间？</h2><p>两轮矩阵乘法（GEMM）使用相同权重，输入却会改变。已测输入差异、耗时和跨请求合并，在未经训练的模型上都没有得到可用的加速。12 月 14 日找到的约 10 倍加速来自不填充的解码路径，对原模型同样适用，不是循环带来的。下一步在训练后的模型上重测。</p></article>
     </div>
     <section id="report">
-      <h2>进度报告 · <time datetime="2026-12-13">2026-12-13</time> 协调端核查</h2>
-      <p>训练后的循环没有超过同条件对照，四个循环组的差值区间都含 0 或显著变差。零训练的全量确认已完成：直接重复在三项评测上都显著变差；阻尼的窄窗口在 MATH 上有小幅提高，在 GSM8K 上没有，在 MMLU 上有得有失。开发题上那个 +10.5 个百分点没有在测试集上复现。检验小米论文机制的训练已跑完，数字待报。</p>
+      <h2>进度报告 · <time datetime="2026-12-14">2026-12-14</time> 协调端核查</h2>
+      <p>零训练的主结果已经确认：阻尼的 4 层窗口走 4 轮，在 MATH 全量 5000 题上比原模型高 4.6 到 5.2 个百分点（两个采样种子，区间都不含 0），在 GSM8K 上没有，在 MMLU 上略降；直接重复在三项评测上都显著变差。训练后的循环没有超过同条件对照。重复数据上的正则效应方向一致但幅度小，逐题区间待补。这一轮还查清了一个影响所有配对比较的方法问题：bf16 下单题输出依赖批组成。</p>
       <div class="grid three">
         <article class="card"><h3>已完成 · 训练后的循环没有超过对照（EXP-007、EXP-010）</h3><p>四个循环组相对各自的对照：共享 LoRA 走两轮，GSM8K −0.9 个百分点、MATH −1.1 个百分点；提高数学占比后，直接重复、门控、4 层 4 轮门控三组里，五项区间含 0，一项显著变差（MATH −2.2 个百分点）。门控组在推理时换轮数，正确率几乎不变（85.6% / 83.9% / 83.4%），说明它学到的第二轮只是小修正。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">查看全部数字</a></article>
         <article class="card"><h3>已完成 · 不训练直接走两遍，数学题明显变差（EXP-007）</h3><p>原模型不做任何训练，把中间 12 层直接走两遍：GSM8K 从 87.3% 降到 76.1%，MATH 从 34.0% 降到 27.4%，差值的 95% 区间都不含 0。MATH 上的下降几乎全部来自没有停下来：两边都答完的 2462 题上，差值是 +0.4 个百分点（−1.2 到 +2.1）。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/exp007-training-protocol.md">查看说明与结果</a></article>
-        <article class="card"><h3>已完成 · 零训练的全量确认（EXP-008 第二层）</h3><p>阻尼、4 层、4 轮、窗口取第 8–11 层：MATH 1000 题比原模型高 6.3 个百分点（区间 +3.3 到 +9.2），GSM8K 高 0.5 个百分点（区间含 0），MMLU 低 1.8 个百分点。阻尼、4 层、3 轮、窗口取第 15–18 层：MMLU 高 0.6 个百分点，GSM8K 低 5.0 个百分点。直接重复 12 层两轮在三项上都变差。没有一个配置在三项评测上都提高。开发题上的 +10.5 个百分点没有在 GSM8K 测试集上复现，主要是选择效应。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/22">查看 EXP-008</a></article>
-        <article class="card"><h3>进行中 · MATH 正向结果的复现和窗口扫描</h3><p>MATH 上的 +6.3 个百分点是唯一剩下的零训练正向结果。先在 MATH 全量 5000 题上用两个采样种子加贪心解码复现（约 1.5 小时），再做 4 层阻尼的窗口扫描：8 个窗口 × 2、3、4 轮共 24 个配置，在 1000 题子集上跑（约 2 小时），看它是这一个窗口的偶然还是普遍现象。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/22">查看任务</a></article>
+        <article class="card"><h3>已完成 · 零训练的全量确认（EXP-008 第二层）</h3><p>阻尼、4 层、4 轮、窗口取第 8–11 层：MATH 1000 题比原模型高 6.3 个百分点（区间 +3.3 到 +9.2），GSM8K 高 0.5 个百分点（区间含 0），MMLU 低 1.8 个百分点。阻尼、4 层、3 轮、窗口取第 15–18 层：MMLU 高 0.6 个百分点，GSM8K 低 5.0 个百分点。直接重复 12 层两轮在三项上都变差。没有一个配置在三项评测上都提高。MATH 上的 6.3 个百分点偏高，原因是这一层两个系统的成批规则不同，全量同规则下是 4.6 到 5.2 个百分点。</p><a href="https://github.com/GitHubSummoner/looptf-survey/issues/22">查看 EXP-008</a></article>
+        <article class="card"><h3>已完成 · MATH 全量复现（两个采样种子）</h3><p>阻尼 4 层 4 轮对原模型，MATH 全量 5000 题，同一套成批规则（79 个 batch 的成员完全相同）：种子 20261204 是 39.3% 对 34.1%，+5.16 个百分点（+3.88 到 +6.44）；种子 20261214 是 38.8% 对 34.3%，+4.58 个百分点（+3.32 到 +5.84）。两个区间都不含 0。贪心解码的配对差还在跑。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">查看全部数字</a></article>
+        <article class="card"><h3>方法 · 单题输出依赖批组成</h3><p>bf16 下同一道题、同一个种子，只换同批的邻居或有没有填充，输出就不同（第一步 logits 差 0.25 到 0.38，fp32 下 8e-5）。等长分桶下批大小不影响（0/120 改变），左填充规则下 69/120 改变。不填充的 ragged 解码路径把评测快了约 10 倍（阻尼系统 38 到 400 token/秒），但它不是严格批不变的，配对仍要靠登记的成批规则。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">查看方法与影响范围</a></article>
         <article class="card"><h3>阶段评估 · 2026-12-10</h3><p>小米 12 月 8 日的论文把循环推到 700B 参数，只在数据被重复读约 7 遍的微调里看到收益，机制是权重共享起正则作用；它最好的变体只共享专家，注意力每遍各一份。我们的训练数据几乎不重复，两遍完全共享。这两条正好对应我们的零结果，方向因此从“加深度”转向“什么条件下有用”。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">查看方向评估与文献摘要</a></article>
-        <article class="card"><h3>已放行 · 两个新实验（EXP-012、EXP-011）</h3><p>EXP-012 在 GSM8K 和 MATH 训练集上重复 1、4、8 遍，比较循环组和对照组的留出损失，检验“权重共享在重复数据上起正则作用”。EXP-011 检验“共享 MLP、每遍一份注意力是否比完全共享更好”。训练合计约 4 小时，累计 GPU 时间上限 32 小时。4090 服务器暂不启用。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/submission-plan.md">查看投稿计划与任务队列</a></article>
+        <article class="card"><h3>待确认 · 重复数据下的正则效应（EXP-012）</h3><p>在 GSM8K 和 MATH 训练集上重复 1、4、8 遍，循环组的训练损失一直比对照高 0.045 到 0.052，留出损失差是 +0.0025、−0.0028、−0.0092，方向和小米的机制一致。但 8 遍时的 1.7% 大约只有一个标准误，逐题区间还没出，现在不能说成立。EXP-011（共享 MLP、每遍一份注意力）已放行，排在后面。</p><a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/exp012-training-protocol.md">查看 EXP-012 说明与结果</a></article>
       </div>
-      <p class="note" id="sources">快照依据：2026-12-13 的主分支与协调通道 · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
+      <p class="note" id="sources">快照依据：2026-12-14 的主分支与协调通道 · <a href="https://github.com/GitHubSummoner/looptf-survey/issues?q=is%3Aissue">Issue 标签与评论</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/tree/main/experiments/reports">报告目录</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/experiment-reports.md">审阅索引</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/pulls?q=is%3Apr">全部 PR</a></p>
     </section>
     <section id="plan">
       <h2>下一步实验与判断标准</h2>
       <ol class="roadmap">
-        <li><strong>零训练结果的全量确认（EXP-008 第二层，进行中）</strong><p>在 GSM8K 全量、MATH 随机 1000 题和 MMLU 全量上比较原模型、直接重复和两种阻尼配置。判断标准：阻尼 4 层 4 轮相对原模型的逐题配对差值，95% 区间是否不含 0。区间含 0 意味着开发题上的 10 个百分点是噪声，论文的写法随之调整。</p></li>
-        <li><strong>三份报告和代码（逾期）</strong><p>EXP-007 阶段三、EXP-008 第一层、EXP-010 第一个种子的结果目前只存在于协调通道的消息里，仓库里没有证据。需要各交一个 PR，包含报告、逐题结果和代码。</p></li>
-        <li><strong>重复数据下的正则效应（EXP-012，已放行）</strong><p>在 GSM8K 和 MATH 训练集上重复 1、4、8 遍，各训练对照和循环组，比较留出题上的损失。判断标准：重复 8 遍时循环组的留出损失是否低于对照组，且差距随重复次数增大。训练约 2.2 小时，留出损失约 1 小时。</p></li>
-        <li><strong>选择性共享（EXP-011，已放行）</strong><p>加一个组：共享 MLP 的 LoRA，每遍一份注意力的 LoRA，与现有各组用同样的数据和步数比较。判断标准：相对门控组的配对差值区间是否不含 0。训练约 4 小时，评测约 3 小时。</p></li>
+        <li><strong>MATH 贪心解码的配对差（进行中）</strong><p>阻尼贪心还在跑，原模型已完成。目的是排除采样噪声，两个系统用同一套成批规则。</p></li>
+        <li><strong>EXP-012 的逐题留出损失和区间</strong><p>把六个检查点的留出前向重跑一遍并逐题记录，给出配对差值的区间。约半小时。这是判断“重复数据上的正则效应”是否成立的唯一依据。</p></li>
+        <li><strong>MMLU 的稳健性检查</strong><p>换一个批大小重跑全量 14042 题，看 +0.6 和 −1.8 个百分点是否还在，并报告前两名选项差小于 0.3 的题数。约 5 分钟。</p></li>
+        <li><strong>MATH 上的 4 层阻尼窗口扫描</strong><p>10 个配置（8 个窗口 × 4 轮，加第 8–11 层的 2 轮和 3 轮），外加同一规则下的原模型一遍，1000 题子集。约 4.8 小时。看 +5 个百分点是这一个配置的偶然，还是 4 层阻尼在 MATH 上的普遍现象。</p></li>
+        <li><strong>报告和代码（逾期六天）</strong><p>EXP-007 阶段三、EXP-008 第一层和第二层（含 ragged 解码路径）、EXP-010 第一个种子、EXP-012 的结果目前只存在于协调通道的消息里，仓库里没有证据。每个实验一个 PR，报告里写明每张表的成批规则。</p></li>
       </ol>
       <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/submission-plan.md">投稿计划、时间表与任务队列</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/research-direction.md">方向评估、候选课题与里程碑</a> · <a href="https://github.com/GitHubSummoner/looptf-survey/blob/main/board/initial-task-tracking.md">对照初始任务的结论台账</a> · <a href="protocol.html#handoff">各任务依赖与完整协议</a>
     </section>
