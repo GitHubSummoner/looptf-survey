@@ -77,7 +77,16 @@ def fetch(repo, issue):
         page += 1
     fresh = [c for c in comments if c["id"] > last]
     if not fresh:
-        print("No new comments since the last check.")
+        # Always name the newest comment, even when nothing is new: a lost read can
+        # advance the cursor past messages that were never actually seen.
+        if comments:
+            newest = comments[-1]
+            print(
+                "No new comments since the last check. Newest comment: "
+                f"{newest['created_at']} id={newest['id']}."
+            )
+        else:
+            print("No new comments since the last check.")
         return
     for item in fresh:
         print(f"\n[{item['created_at']}] {item['user']['login']} (comment {item['id']})")
